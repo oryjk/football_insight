@@ -22,3 +22,5 @@ data_upload_test/
 data_db_test/
 .squad_sync.lock
 squad_sync.log
+.transfermarkt_sync.lock
+transfermarkt_sync.log
