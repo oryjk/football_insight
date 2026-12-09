@@ -1001,7 +1001,7 @@ _CSL_CLUB_ALIAS_GROUPS: dict[str, tuple[str, ...]] = {
     "wuhan_three_towns": ("武汉三镇", "wuhan three towns", "wh three towns"),
     "qingdao_west_coast": ("青岛西海岸", "qingdao west coast", "qd west coast"),
     "qingdao_hainiu": ("青岛海牛", "qingdao hainiu", "qd hainiu"),
-    "shenzhen_peng_city": ("深圳新鹏城", "shenzhen peng city", "sz peng city"),
+    "shenzhen_peng_city": ("深圳新鹏城", "深圳新鵬城", "shenzhen peng city", "sz peng city"),
     "yunnan_yukun": ("云南玉昆", "yunnan yukun", "yn yukun"),
     "dalian_yingbo": ("大连英博", "dalian yingbo", "dl yingbo"),
     "liaoning_tieren": ("辽宁铁人", "liaoning tieren", "ln tieren"),

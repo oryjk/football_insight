@@ -647,6 +647,8 @@ def test_match_squad_player_falls_back_to_english_club_and_shirt_number() -> Non
     assert canonicalize_csl_club("成都蓉城") == "chengdu_rongcheng"
     assert canonicalize_csl_club("Shanghai Port") == "shanghai_port"
     assert canonicalize_csl_club("上海海港") == "shanghai_port"
+    assert canonicalize_csl_club("深圳新鵬城") == "shenzhen_peng_city"
+    assert canonicalize_csl_club("深圳新鹏城") == "shenzhen_peng_city"
 
     inactive_old_no9 = SquadPlayerRecord(
         team_id=77680,
