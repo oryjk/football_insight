@@ -60,11 +60,14 @@
 
 ## 当前部署约定
 
-- 线上域名入口：`match.oryjk.cn` 的 A 记录指向 `local109`。小程序使用 `https://oryjk.cn:18443/football-api/v1`，由 local109 去掉专用前缀后经 WireGuard 转到 jd 的 `match.oryjk.cn/api/v1`；jd 的 Nginx 把 `/api/v1/`、`/football/wechat/webhook` 反代到 `peiqian`（内网 10.8.10.2:8092），`/football/` 静态资源由 jd 服务。旧小程序、web-view 和公众号 HTTPS webhook 仍依赖公网 443。
+- 线上域名与流量路径：
+  - 小程序 API：`https://oryjk.cn:18443/football-api/v1`。`oryjk.cn` 的 A 记录直指 `jd`（`117.72.164.211`），由 `jd` 的 `oryjk-https18443` 容器（18443 TCP stream 透传至同机 `nginx-server:443`）匹配 `location /football-api/`，经 WireGuard 直接反代到 `peiqian`（`10.8.10.2:8092/api/`），**不经过 `local109`**。
+  - H5 / web-view / 公众号 webhook：`match.oryjk.cn` 的 A 记录指向 `local109`，经 `local109` 转发到 `jd` 的 `nginx-server`；`jd` 将 `/api/v1/`、`/football/wechat/webhook` 经 WireGuard 反代到 `peiqian`（`10.8.10.2:8092`），`/football/` 静态资源由 `jd` 本地直接服务。旧小程序、web-view 和公众号 HTTPS webhook 仍依赖公网 443。
 - 真正承接线上 API / 公众号 webhook 流量的后端是 `peiqian` 上的 Docker 容器；发版 `peiqian` 即对线上生效。jd 上也保留一个后端容器但不在流量路径上（备用，无需每次同步发版）
 - 「最佳盯盘时段」离线统计在 `peiqian` 以独立镜像、独立容器和 systemd timer 运行，不改动 monitor 抢票容器；部署、验证和回滚见 `DEPLOYMENT.md`「最佳盯盘时段（离线统计）部署」
 - 生产数据库 `football-data-postgres` 运行在 `peiqian`；后端迁移在 `peiqian` 上用本次新镜像里的 `/usr/local/bin/run_migrations` 应用（`docker run --rm --network host --env-file <生产 env> --entrypoint /usr/local/bin/run_migrations <新镜像>`，迁移在编译时嵌入，不依赖 peiqian 源码；`_sqlx_migrations` 表记账；命令见 `DEPLOYMENT.md`「3. 数据库迁移」），部署脚本不会自动跑迁移
 - 今日话题自动采集与正文/语音更新在 local233 用户 crontab 运行：每天北京时间 07:00–22:30 每半小时检查，23:00 截止自动执行；入口 `sina_csl_scraper/update_daily_topics.sh --scheduled`。无新文章或失败保留已发布内容。
+- 德转（Transfermarkt）中超球员身价自动同步在 local233 用户 crontab 运行：每周一北京时间 04:15 执行；入口 `sina_csl_scraper/sync_transfermarkt_weekly.sh`（`--live --leagues csl --write-db`），日志位于 `sina_csl_scraper/transfermarkt_sync.log`。
 - 生产 monorepo 目录：`/root/projects/football_insight`
 - 后端项目目录：`/root/projects/football_insight/football_insight_service_backend_rs`
 - 前端静态目录：`/root/docker_data/nginx/html/football/`

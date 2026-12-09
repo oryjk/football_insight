@@ -4,12 +4,14 @@
 
 ## 生产环境
 
-- 线上域名入口机：`local109`。`match.oryjk.cn` 的 AliDNS A 记录指向 local109，由 local109 的 Nginx 经 WireGuard 转发至 jd 的 HTTPS 82 入口。公网 82 已验证。旧小程序、H5 和公众号 HTTPS webhook 仍需要公网 443。
-- jd 登录：`ssh jd`；jd 上的 Nginx 把 `/api/v1/` 和 `/football/wechat/webhook` 反代到 `peiqian` 的 `10.8.10.2:8092`（WireGuard），`/football/` 前端静态资源由 jd 本地直接服务
+- 线上域名与流量路径：
+  - 小程序 API：`https://oryjk.cn:18443/football-api/v1/`。`oryjk.cn` 的 AliDNS A 记录直指 `jd`（`117.72.164.211`），由 `jd` 的 `oryjk-https18443` 容器将 18443 端口 TCP stream 透传到同机 `nginx-server:443`，经 `server_name oryjk.cn` 的 `location /football-api/` 去掉前缀后经 WireGuard 直接反代到 `peiqian` 的 `10.8.10.2:8092/api/`（不经过 `local109`）。
+  - H5 / web-view / 公众号 webhook：`match.oryjk.cn` 的 AliDNS A 记录指向 `local109`，由 `local109` 经 WireGuard 转发至 `jd` 的 `nginx-server`；`jd` 将 `/api/v1/` 和 `/football/wechat/webhook` 反代到 `peiqian` 的 `10.8.10.2:8092`（WireGuard），`/football/` 前端静态资源由 `jd` 本地直接服务。旧小程序、H5 和公众号 HTTPS webhook 仍需要公网 443。
+- jd 登录：`ssh jd`
 - 真正承接线上 API/webhook 流量的后端：`peiqian`（`ssh peiqian`）上的 Docker 容器；发版 peiqian 即对线上生效
 - jd 上也保留一个后端容器，但不在流量路径上（备用，无需每次同步发版）
 - 前端访问地址：`https://match.oryjk.cn/football/`
-- 后端接口前缀：H5 使用 `https://match.oryjk.cn/api/v1/`；微信小程序使用 `https://oryjk.cn:18443/football-api/v1/`，local109 将该路径转到 jd 的 `match.oryjk.cn/api/v1/`。
+- 后端接口前缀：H5 使用 `https://match.oryjk.cn/api/v1/`；微信小程序使用 `https://oryjk.cn:18443/football-api/v1/`（直达 `jd` 后反代至 `peiqian` `10.8.10.2:8092/api/v1/`）。
 - 结论：后端发版发 `peiqian` 即生效；`jd` 容器为备用，无需每次同步发版
 
 ## 生产目录
