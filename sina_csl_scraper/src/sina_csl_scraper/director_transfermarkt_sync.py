@@ -206,6 +206,9 @@ TRANSFERMARKT_LEAGUE_SLUGS: dict[str, str] = {
 }
 
 
+_RETRYABLE_STATUS_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
+
+
 class HttpTransfermarktClient:
     """HTTP client for fetching Transfermarkt league and squad HTML pages."""
 
@@ -213,21 +216,63 @@ class HttpTransfermarktClient:
         self,
         *,
         base_url: str = DEFAULT_BASE_URL,
-        timeout: float = 20.0,
+        timeout: float = 30.0,
+        max_retries: int = 3,
+        retry_backoff: float = 2.0,
         session: requests.Session | None = None,
+        sleep_fn: Callable[[float], None] = time.sleep,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
+        self.max_retries = max(0, max_retries)
+        self.retry_backoff = max(0.0, retry_backoff)
         self.session = session or requests.Session()
         self.session.headers.update(DEFAULT_HEADERS)
+        self.sleep_fn = sleep_fn
 
     def _get(self, path: str) -> str:
         url = f"{self.base_url}{path}"
-        response = self.session.get(url, timeout=self.timeout)
-        response.raise_for_status()
-        if not response.encoding or response.encoding.lower() == "iso-8859-1":
-            response.encoding = response.apparent_encoding or "utf-8"
-        return response.text
+        last_error: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                response = self.session.get(url, timeout=self.timeout)
+                if (
+                    response.status_code in _RETRYABLE_STATUS_CODES
+                    and attempt < self.max_retries
+                ):
+                    wait = self.retry_backoff * (2**attempt)
+                    logger.warning(
+                        "Transfermarkt HTTP %s for %s (attempt %d/%d); retrying in %.1fs",
+                        response.status_code,
+                        url,
+                        attempt + 1,
+                        self.max_retries + 1,
+                        wait,
+                    )
+                    if wait > 0:
+                        self.sleep_fn(wait)
+                    continue
+                response.raise_for_status()
+                if not response.encoding or response.encoding.lower() == "iso-8859-1":
+                    response.encoding = response.apparent_encoding or "utf-8"
+                return response.text
+            except (requests.Timeout, requests.ConnectionError) as error:
+                last_error = error
+                if attempt >= self.max_retries:
+                    raise
+                wait = self.retry_backoff * (2**attempt)
+                logger.warning(
+                    "Transfermarkt request failed for %s (%s, attempt %d/%d); retrying in %.1fs",
+                    url,
+                    error,
+                    attempt + 1,
+                    self.max_retries + 1,
+                    wait,
+                )
+                if wait > 0:
+                    self.sleep_fn(wait)
+        assert last_error is not None
+        raise last_error
 
     def fetch_league_html(self, tm_code: str) -> str:
         slug = TRANSFERMARKT_LEAGUE_SLUGS.get(tm_code, "jumplist")

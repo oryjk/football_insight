@@ -614,6 +614,7 @@ def test_cli_sync_director_transfermarkt(monkeypatch: pytest.MonkeyPatch) -> Non
     # --write-db without DATABASE_URL fails fast
     monkeypatch.delenv("FI_DATABASE_URL", raising=False)
     monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setattr("sina_csl_scraper.cli._read_database_url_from_dotenv_files", lambda: None)
     no_db_res = runner.invoke(app, ["sync-director-transfermarkt", "--leagues", "csl", "--write-db"])
     assert no_db_res.exit_code != 0
 
@@ -772,7 +773,10 @@ def test_parse_local_html_dir_and_sync_with_sina_english_names(tmp_path) -> None
     assert by_pid[102]["market_value_eur"] == 350_000
 
 
-def test_cli_sync_director_transfermarkt_from_csv(tmp_path) -> None:
+def test_cli_sync_director_transfermarkt_from_csv(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("FI_DATABASE_URL", raising=False)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setattr("sina_csl_scraper.cli._read_database_url_from_dotenv_files", lambda: None)
     csv_path = tmp_path / "manual.csv"
     csv_path.write_text(
         "player_name,club_name,market_value_eur,birth_date,contract_until\n"
@@ -823,6 +827,109 @@ def test_precision_guards_reject_diacritic_single_word_and_country_position_mism
     assert summary["rejected_ambiguous"] >= 3
     assert store.updated_squad_rows[0]["player_id"] == 102
     assert store.updated_squad_rows[0]["market_value_eur"] == 1_500_000
+
+
+def test_http_transfermarkt_client_retries_timeout_and_503() -> None:
+    import requests
+    from sina_csl_scraper.director_transfermarkt_sync import HttpTransfermarktClient
+
+    class FakeResponse:
+        def __init__(self, status_code: int, text: str = "ok") -> None:
+            self.status_code = status_code
+            self.text = text
+            self.encoding = "utf-8"
+            self.apparent_encoding = "utf-8"
+
+        def raise_for_status(self) -> None:
+            if self.status_code >= 400:
+                raise requests.HTTPError(f"HTTP {self.status_code}")
+
+    class FakeSession:
+        def __init__(self, outcomes: list[Any]) -> None:
+            self.headers: dict[str, str] = {}
+            self.outcomes = list(outcomes)
+            self.calls = 0
+
+        def get(self, url: str, timeout: float) -> FakeResponse:
+            self.calls += 1
+            outcome = self.outcomes.pop(0)
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+
+    sleeps: list[float] = []
+    session = FakeSession(
+        [
+            requests.ReadTimeout("timed out"),
+            FakeResponse(503, "busy"),
+            FakeResponse(200, "<html>squad</html>"),
+        ]
+    )
+    client = HttpTransfermarktClient(
+        max_retries=3,
+        retry_backoff=1.5,
+        session=session,  # type: ignore[arg-type]
+        sleep_fn=sleeps.append,
+    )
+    html = client.fetch_club_squad_html(9982)
+    assert html == "<html>squad</html>"
+    assert session.calls == 3
+    assert sleeps == [1.5, 3.0]
+
+
+def test_http_transfermarkt_client_does_not_retry_403_and_raises_after_exhausting_retries() -> None:
+    import requests
+    from sina_csl_scraper.director_transfermarkt_sync import HttpTransfermarktClient
+
+    class FakeResponse:
+        def __init__(self, status_code: int) -> None:
+            self.status_code = status_code
+            self.text = "forbidden"
+            self.encoding = "utf-8"
+            self.apparent_encoding = "utf-8"
+
+        def raise_for_status(self) -> None:
+            raise requests.HTTPError(f"HTTP {self.status_code}")
+
+    class FakeSession:
+        def __init__(self, outcome: Any) -> None:
+            self.headers: dict[str, str] = {}
+            self.outcome = outcome
+            self.calls = 0
+
+        def get(self, url: str, timeout: float) -> FakeResponse:
+            self.calls += 1
+            if isinstance(self.outcome, Exception):
+                raise self.outcome
+            return self.outcome
+
+    # 403 should fail immediately without retries
+    sleeps: list[float] = []
+    s403 = FakeSession(FakeResponse(403))
+    c403 = HttpTransfermarktClient(
+        max_retries=3,
+        retry_backoff=1.0,
+        session=s403,  # type: ignore[arg-type]
+        sleep_fn=sleeps.append,
+    )
+    with pytest.raises(requests.HTTPError):
+        c403.fetch_club_squad_html(8536)
+    assert s403.calls == 1
+    assert sleeps == []
+
+    # Timeout exhausts max_retries + 1 attempts
+    s_timeout = FakeSession(requests.ReadTimeout("read timed out"))
+    c_timeout = HttpTransfermarktClient(
+        max_retries=2,
+        retry_backoff=0.5,
+        session=s_timeout,  # type: ignore[arg-type]
+        sleep_fn=sleeps.append,
+    )
+    with pytest.raises(requests.ReadTimeout):
+        c_timeout.fetch_club_squad_html(8536)
+    assert s_timeout.calls == 3
+    assert sleeps == [0.5, 1.0]
+
 
 
 
