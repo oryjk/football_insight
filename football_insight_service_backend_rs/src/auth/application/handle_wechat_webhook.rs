@@ -5,6 +5,7 @@ use crate::auth::{
     ports::{
         auth_repository::AuthRepository, current_standard_match_port::CurrentStandardMatchPort,
         official_account_match_id_access_port::OfficialAccountMatchIdAccessPort,
+        strategy_shelf_invite_port::StrategyShelfInvitePort,
         wechat_crypto_port::WechatCryptoPort,
     },
 };
@@ -14,6 +15,8 @@ const PRODUCT_INTRO_ARTICLE_URL: &str = "https://mp.weixin.qq.com/s?__biz=MzA3Nz
 const WECHAT_INVITE_REPLY_TEMPLATE_KEY: &str = "wechat_invite_reply_template";
 const WECHAT_NEXT_MATCH_REPLY_ENABLED_KEY: &str = "wechat_next_match_reply_enabled";
 const WECHAT_AI_REPLY_TEMPLATE_KEY: &str = "wechat_ai_reply_template";
+const STRATEGY_SHELF_INVITE_FALLBACK_REPLY: &str =
+    "策略家+ 邀请码服务暂时繁忙，请稍后重新回复数字 8 获取～";
 
 #[derive(Debug, Clone)]
 pub struct WechatVerificationInput {
@@ -39,6 +42,7 @@ pub struct HandleWechatWebhookUseCase {
     official_account_access_port: Arc<dyn OfficialAccountMatchIdAccessPort>,
     official_bind_use_case:
         Option<Arc<crate::auth::application::official_bind::CompleteOfficialBindUseCase>>,
+    strategy_shelf_invite_port: Option<Arc<dyn StrategyShelfInvitePort>>,
 }
 
 impl HandleWechatWebhookUseCase {
@@ -56,6 +60,7 @@ impl HandleWechatWebhookUseCase {
             system_config_port,
             official_account_access_port,
             official_bind_use_case: None,
+            strategy_shelf_invite_port: None,
         }
     }
 
@@ -73,6 +78,14 @@ impl HandleWechatWebhookUseCase {
         use_case: Arc<crate::auth::application::official_bind::CompleteOfficialBindUseCase>,
     ) -> Self {
         self.official_bind_use_case = Some(use_case);
+        self
+    }
+
+    pub fn with_strategy_shelf_invite(
+        mut self,
+        port: Arc<dyn StrategyShelfInvitePort>,
+    ) -> Self {
+        self.strategy_shelf_invite_port = Some(port);
         self
     }
 
@@ -176,6 +189,28 @@ impl HandleWechatWebhookUseCase {
                 );
 
                 let reply_content = self.next_match_reply(&incoming.from_user_name).await;
+
+                let encrypted = self.build_text_reply(
+                    message_mode,
+                    &incoming.from_user_name,
+                    &incoming.to_user_name,
+                    &input.timestamp,
+                    &input.nonce,
+                    &incoming.app_id,
+                    reply_content,
+                )?;
+                return Ok(Some(encrypted));
+            }
+
+            if normalized_command == "8" || normalized_command == "８" {
+                tracing::info!(
+                    open_id = %incoming.from_user_name,
+                    "wechat strategy-shelf invite keyword 8 received"
+                );
+
+                let reply_content = self
+                    .strategy_shelf_invite_reply(&incoming.from_user_name)
+                    .await;
 
                 let encrypted = self.build_text_reply(
                     message_mode,
@@ -319,6 +354,28 @@ impl HandleWechatWebhookUseCase {
         };
         tracing::info!(decision = %decision.as_str(), "wechat_bind");
         official_bind_message(decision)
+    }
+
+    async fn strategy_shelf_invite_reply(&self, official_open_id: &str) -> String {
+        let Some(port) = &self.strategy_shelf_invite_port else {
+            tracing::warn!("strategy-shelf invite port is not configured");
+            return STRATEGY_SHELF_INVITE_FALLBACK_REPLY.to_string();
+        };
+
+        match port.issue_invite_reply(official_open_id).await {
+            Ok(reply_text) if !reply_text.trim().is_empty() => reply_text,
+            Ok(_) => {
+                tracing::warn!("strategy-shelf invite issuer returned empty reply_text");
+                STRATEGY_SHELF_INVITE_FALLBACK_REPLY.to_string()
+            }
+            Err(err) => {
+                tracing::warn!(
+                    error = %err,
+                    "failed to issue strategy-shelf invite reply"
+                );
+                STRATEGY_SHELF_INVITE_FALLBACK_REPLY.to_string()
+            }
+        }
     }
 
     async fn next_match_reply(&self, official_open_id: &str) -> String {
@@ -2306,5 +2363,244 @@ mod tests {
                     && !logs.contains("user_id")
             );
         }
+    }
+
+    struct FakeStrategyShelfInvitePort {
+        result: Mutex<Result<String, String>>,
+        calls: Mutex<Vec<String>>,
+    }
+
+    impl FakeStrategyShelfInvitePort {
+        fn ok(reply: &str) -> Self {
+            Self {
+                result: Mutex::new(Ok(reply.to_string())),
+                calls: Mutex::new(Vec::new()),
+            }
+        }
+
+        fn err(message: &str) -> Self {
+            Self {
+                result: Mutex::new(Err(message.to_string())),
+                calls: Mutex::new(Vec::new()),
+            }
+        }
+    }
+
+    #[async_trait]
+    impl crate::auth::ports::strategy_shelf_invite_port::StrategyShelfInvitePort
+        for FakeStrategyShelfInvitePort
+    {
+        async fn issue_invite_reply(&self, official_open_id: &str) -> anyhow::Result<String> {
+            self.calls
+                .lock()
+                .unwrap()
+                .push(official_open_id.to_string());
+            match self.result.lock().unwrap().clone() {
+                Ok(reply) => Ok(reply),
+                Err(msg) => Err(anyhow::anyhow!("{msg}")),
+            }
+        }
+    }
+
+    #[tokio::test]
+    async fn keyword_8_and_full_width_8_forward_strategy_shelf_reply_text() {
+        let expected_reply = "感谢关注【何止编程】！\n\n您的策略家+ 内测邀请码：CLJ99ABC";
+        for command in ["8", " 8 ", "８", " ８ "] {
+            for plain in [false, true] {
+                let port = Arc::new(FakeStrategyShelfInvitePort::ok(expected_reply));
+                let use_case = HandleWechatWebhookUseCase::new(
+                    Arc::new(FakeRepository::default()),
+                    Arc::new(FakeCryptoPort),
+                    Arc::new(FakeCurrentStandardMatchPort),
+                    Arc::new(FakeSystemConfigPort::default()),
+                    Arc::new(GateAccessFake::granted()),
+                )
+                .with_strategy_shelf_invite(port.clone());
+
+                let body = if plain {
+                    format!("<xml><Content><![CDATA[{command}]]></Content></xml>")
+                } else {
+                    command.to_string()
+                };
+
+                let result = use_case
+                    .handle_message(WechatMessageInput {
+                        signature: "sig".into(),
+                        timestamp: "1".into(),
+                        nonce: "2".into(),
+                        body,
+                    })
+                    .await
+                    .unwrap()
+                    .unwrap();
+
+                let prefix = if plain { "plain::" } else { "encrypted::" };
+                assert_eq!(result, format!("{prefix}{expected_reply}"));
+                assert_eq!(*port.calls.lock().unwrap(), vec!["openid_123".to_string()]);
+            }
+        }
+    }
+
+    #[tokio::test]
+    async fn keyword_8_returns_graceful_fallback_on_upstream_error_empty_or_unconfigured() {
+        let fallback = super::STRATEGY_SHELF_INVITE_FALLBACK_REPLY;
+
+        // 1. Upstream error
+        let err_port = Arc::new(FakeStrategyShelfInvitePort::err("upstream 503"));
+        let err_use_case = HandleWechatWebhookUseCase::new(
+            Arc::new(FakeRepository::default()),
+            Arc::new(FakeCryptoPort),
+            Arc::new(FakeCurrentStandardMatchPort),
+            Arc::new(FakeSystemConfigPort::default()),
+            Arc::new(GateAccessFake::granted()),
+        )
+        .with_strategy_shelf_invite(err_port);
+
+        let reply = err_use_case
+            .handle_message(WechatMessageInput {
+                signature: "sig".into(),
+                timestamp: "1".into(),
+                nonce: "2".into(),
+                body: "8".into(),
+            })
+            .await
+            .unwrap()
+            .unwrap();
+        assert_eq!(reply, format!("encrypted::{fallback}"));
+
+        // 2. Empty reply_text
+        let empty_port = Arc::new(FakeStrategyShelfInvitePort::ok("   "));
+        let empty_use_case = HandleWechatWebhookUseCase::new(
+            Arc::new(FakeRepository::default()),
+            Arc::new(FakeCryptoPort),
+            Arc::new(FakeCurrentStandardMatchPort),
+            Arc::new(FakeSystemConfigPort::default()),
+            Arc::new(GateAccessFake::granted()),
+        )
+        .with_strategy_shelf_invite(empty_port);
+
+        let reply = empty_use_case
+            .handle_message(WechatMessageInput {
+                signature: "sig".into(),
+                timestamp: "1".into(),
+                nonce: "2".into(),
+                body: "８".into(),
+            })
+            .await
+            .unwrap()
+            .unwrap();
+        assert_eq!(reply, format!("encrypted::{fallback}"));
+
+        // 3. Unconfigured (None)
+        let none_use_case = HandleWechatWebhookUseCase::new(
+            Arc::new(FakeRepository::default()),
+            Arc::new(FakeCryptoPort),
+            Arc::new(FakeCurrentStandardMatchPort),
+            Arc::new(FakeSystemConfigPort::default()),
+            Arc::new(GateAccessFake::granted()),
+        );
+        let reply = none_use_case
+            .handle_message(WechatMessageInput {
+                signature: "sig".into(),
+                timestamp: "1".into(),
+                nonce: "2".into(),
+                body: "<xml><Content><![CDATA[8]]></Content></xml>".into(),
+            })
+            .await
+            .unwrap()
+            .unwrap();
+        assert_eq!(reply, format!("plain::{fallback}"));
+
+        // 4. Disabled adapter
+        let disabled_use_case = HandleWechatWebhookUseCase::new(
+            Arc::new(FakeRepository::default()),
+            Arc::new(FakeCryptoPort),
+            Arc::new(FakeCurrentStandardMatchPort),
+            Arc::new(FakeSystemConfigPort::default()),
+            Arc::new(GateAccessFake::granted()),
+        )
+        .with_strategy_shelf_invite(Arc::new(
+            crate::auth::adapters::integration::strategy_shelf_invite_port::DisabledStrategyShelfInviteAdapter,
+        ));
+        let reply = disabled_use_case
+            .handle_message(WechatMessageInput {
+                signature: "sig".into(),
+                timestamp: "1".into(),
+                nonce: "2".into(),
+                body: "8".into(),
+            })
+            .await
+            .unwrap()
+            .unwrap();
+        assert_eq!(reply, format!("encrypted::{fallback}"));
+    }
+
+    #[tokio::test]
+    async fn keyword_8_does_not_interfere_with_existing_commands() {
+        let port = Arc::new(FakeStrategyShelfInvitePort::ok("SHOULD_NOT_BE_CALLED"));
+        let bind_repo = Arc::new(WebhookBindFake {
+            outcome: ConsumeBindCodeOutcome::Success,
+            fail: false,
+            calls: std::sync::atomic::AtomicUsize::new(0),
+        });
+        let use_case = HandleWechatWebhookUseCase::new(
+            Arc::new(FakeRepository::default()),
+            Arc::new(FakeCryptoPort),
+            Arc::new(FakeCurrentStandardMatchPort),
+            Arc::new(next_match_enabled_config()),
+            Arc::new(GateAccessFake::granted()),
+        )
+        .with_official_bind(Arc::new(CompleteOfficialBindUseCase::new(bind_repo)))
+        .with_strategy_shelf_invite(port.clone());
+
+        let invite_reply = use_case
+            .handle_message(WechatMessageInput {
+                signature: "sig".into(),
+                timestamp: "1".into(),
+                nonce: "2".into(),
+                body: "邀请码".into(),
+            })
+            .await
+            .unwrap()
+            .unwrap();
+        assert!(invite_reply.contains("FI-TEST-01"));
+
+        let next_match_reply = use_case
+            .handle_message(WechatMessageInput {
+                signature: "sig".into(),
+                timestamp: "1".into(),
+                nonce: "2".into(),
+                body: "下一场".into(),
+            })
+            .await
+            .unwrap()
+            .unwrap();
+        assert!(next_match_reply.contains("MATCH_2026_001"));
+
+        let ai_reply = use_case
+            .handle_message(WechatMessageInput {
+                signature: "sig".into(),
+                timestamp: "1".into(),
+                nonce: "2".into(),
+                body: "ai".into(),
+            })
+            .await
+            .unwrap()
+            .unwrap();
+        assert!(ai_reply.contains("AI 工程工作流"));
+
+        let bind_reply = use_case
+            .handle_message(WechatMessageInput {
+                signature: "sig".into(),
+                timestamp: "1".into(),
+                nonce: "2".into(),
+                body: "绑定 ABC234".into(),
+            })
+            .await
+            .unwrap()
+            .unwrap();
+        assert!(bind_reply.contains("绑定成功"));
+
+        assert!(port.calls.lock().unwrap().is_empty());
     }
 }

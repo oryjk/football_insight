@@ -258,7 +258,7 @@ mod tests {
     #[test]
     fn set_status_updates_text_and_flag() {
         let mut status = reviewing_status("1.0.55", true);
-        status.set_status(false, "已过审", fixed_now());
+        status.set_status(false, "已过审", fixed_now()).unwrap();
 
         assert!(!status.is_reviewing);
         assert_eq!(status.status_text, "已过审");

@@ -11,6 +11,9 @@ use crate::{
             integration::{
                 current_standard_match_port::HttpCurrentStandardMatchPort,
                 minio_avatar_storage_port::MinioOrInlineAvatarStoragePort,
+                strategy_shelf_invite_port::{
+                    DisabledStrategyShelfInviteAdapter, HttpStrategyShelfInviteAdapter,
+                },
                 wechat_crypto_port::OfficialWechatCryptoPort,
                 wechat_oauth_port::OfficialWechatOauthPort,
             },
@@ -42,6 +45,7 @@ use crate::{
             reset_password_with_invite::ResetPasswordWithInviteUseCase,
             update_user_profile::UpdateUserProfileUseCase,
         },
+        ports::strategy_shelf_invite_port::StrategyShelfInvitePort,
     },
     config::AppConfig,
     content_security::ContentSecurityPort,
@@ -168,6 +172,16 @@ pub fn build_auth(
         token_port.clone(),
         Arc::new(SecureOfficialBindCodeGenerator),
     ));
+    let strategy_shelf_invite_port: Arc<dyn StrategyShelfInvitePort> = match (
+        config.strategy_shelf_invite_api_url.clone(),
+        config.strategy_shelf_invite_issuer_token.clone(),
+    ) {
+        (Some(api_url), Some(issuer_token)) => Arc::new(HttpStrategyShelfInviteAdapter::new(
+            api_url,
+            issuer_token,
+        )),
+        _ => Arc::new(DisabledStrategyShelfInviteAdapter),
+    };
     let wechat_webhook_use_case = Arc::new(
         HandleWechatWebhookUseCase::new(
             auth_repository.clone(),
@@ -178,7 +192,8 @@ pub fn build_auth(
         )
         .with_official_bind(Arc::new(CompleteOfficialBindUseCase::new(
             official_bind_repository,
-        ))),
+        )))
+        .with_strategy_shelf_invite(strategy_shelf_invite_port),
     );
     let auth_web_config = Arc::new(AuthWebConfig {
         wechat_app_id: config.wechat_app_id.clone(),

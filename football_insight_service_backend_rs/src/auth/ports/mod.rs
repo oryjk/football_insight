@@ -7,6 +7,7 @@ pub mod official_account_match_id_access_port;
 pub mod official_bind_code_generator;
 pub mod official_bind_repository;
 pub mod password_port;
+pub mod strategy_shelf_invite_port;
 pub mod token_port;
 pub mod user_membership_port;
 pub mod wechat_crypto_port;

@@ -106,6 +106,8 @@ pub struct AppConfig {
     pub mini_review_api_key: Option<String>,
     pub mini_review_control_user_ids: Vec<Uuid>,
     pub h5_test_login_user_ids: Vec<Uuid>,
+    pub strategy_shelf_invite_api_url: Option<String>,
+    pub strategy_shelf_invite_issuer_token: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -208,6 +210,15 @@ impl AppConfig {
             .filter(|value| !value.is_empty());
         let mini_review_control_user_ids = parse_uuid_list_env("MINI_REVIEW_CONTROL_USER_IDS")?;
         let h5_test_login_user_ids = parse_uuid_list_env("H5_TEST_LOGIN_USER_IDS")?;
+        let strategy_shelf_invite_api_url = std::env::var("STRATEGY_SHELF_INVITE_API_URL")
+            .ok()
+            .map(|value| value.trim().to_string())
+            .filter(|value| !value.is_empty());
+        let strategy_shelf_invite_issuer_token =
+            std::env::var("STRATEGY_SHELF_INVITE_ISSUER_TOKEN")
+                .ok()
+                .map(|value| value.trim().to_string())
+                .filter(|value| !value.is_empty());
 
         Ok(Self {
             port,
@@ -243,6 +254,8 @@ impl AppConfig {
             mini_review_api_key,
             mini_review_control_user_ids,
             h5_test_login_user_ids,
+            strategy_shelf_invite_api_url,
+            strategy_shelf_invite_issuer_token,
         })
     }
 }

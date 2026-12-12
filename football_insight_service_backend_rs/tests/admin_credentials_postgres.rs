@@ -930,6 +930,8 @@ fn empty_bootstrap_config() -> AppConfig {
         mini_review_api_key: None,
         mini_review_control_user_ids: Vec::new(),
         h5_test_login_user_ids: Vec::new(),
+        strategy_shelf_invite_api_url: None,
+        strategy_shelf_invite_issuer_token: None,
     }
 }
 
