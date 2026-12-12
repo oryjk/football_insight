@@ -27,9 +27,9 @@
         <view class="invite-step__body">
           <text class="invite-step__text">好友第一次登录时会看到两个输入框：</text>
           <text class="invite-step__text"><text class="invite-step__strong">「推荐码」</text>填你的邀请码，这一步才算你邀请成功；</text>
-          <text class="invite-step__text"><text class="invite-step__strong">「邀请码」</text>填好友自己的邀请码，可不填。好友关注公众号「何止编程」回复“邀请码”就能领取，填了好友自己直接是 V3。</text>
+          <text class="invite-step__text"><text class="invite-step__strong">「邀请码」</text>填好友自己的邀请码，可不填。好友关注公众号「最灵活的胖纸」回复“邀请码”就能领取，填了好友自己直接是 V3。</text>
           <view class="invite-step__action" @tap="emit('open-official')">
-            <text>打开公众号「何止编程」</text>
+            <text>打开公众号「最灵活的胖纸」</text>
             <text class="invite-step__arrow">›</text>
           </view>
         </view>
@@ -61,7 +61,7 @@
       <text class="invite-note">· 只有好友第一次登录时填写的推荐码才算，登录后不能补填；每位好友只算一次。</text>
       <text class="invite-note">· 升级后有效期一年，从升级当天算起；到期后回到 V3。</text>
       <text class="invite-note">· 你已经是更高等级（比如已开通会员）时，邀请人数不会让等级降低。</text>
-      <text class="invite-note">· 邀请升级的会员权益，需要绑定并关注公众号「何止编程」后才生效。</text>
+      <text class="invite-note">· 邀请升级的会员权益，需要绑定并关注公众号「最灵活的胖纸」后才生效。</text>
     </view>
   </FiBottomSheet>
 </template>

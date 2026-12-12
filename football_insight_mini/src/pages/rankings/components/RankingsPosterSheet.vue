@@ -97,7 +97,7 @@ const emit = defineEmits<{
 }>()
 
 const posterTitleText = '中超积分榜'
-const posterBrandText = '足球洞察 · 何止编程'
+const posterBrandText = '足球洞察 · 最灵活的胖纸'
 const posterSourceText = '数据来自当前抓取时点的赛季累计值'
 const posterQrCaption = '微信扫码查看'
 const posterQrModules = [

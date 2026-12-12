@@ -524,7 +524,7 @@ fn build_invite_code_message(invite_code: &str, template: Option<&str>) -> Strin
 }
 
 fn default_ai_reply_message() -> String {
-    r#"【何止编程 · AI 工程工作流实战清单】
+    r#"【最灵活的胖纸 · AI 工程工作流实战清单】
 
 感谢来聊！这次一个人用 AI 把「记金（Sumly）」从 0 磨到 App Store 上线（原生 iOS + Go 后端 + React 配置后台），核心踩坑与落地心法总结为 4 条：
 
@@ -2404,7 +2404,7 @@ mod tests {
 
     #[tokio::test]
     async fn keyword_8_and_full_width_8_forward_strategy_shelf_reply_text() {
-        let expected_reply = "感谢关注【何止编程】！\n\n您的策略家+ 内测邀请码：CLJ99ABC";
+        let expected_reply = "感谢关注【最灵活的胖纸】！\n\n您的策略家+ 内测邀请码：CLJ99ABC";
         for command in ["8", " 8 ", "８", " ８ "] {
             for plain in [false, true] {
                 let port = Arc::new(FakeStrategyShelfInvitePort::ok(expected_reply));

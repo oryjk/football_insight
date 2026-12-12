@@ -9,7 +9,7 @@
     </view>
 
     <text class="membership-lock-panel__copy">
-      {{ bindingRequired ? '绑定「何止编程」公众号后，可使用对应等级的回流看板功能。有效付费会员无需绑定。' : '回流看板属于会员权益。你当前的会员等级不会变化，也不会影响你已推荐的人；重新关注公众号后，返回小程序刷新即可恢复。' }}
+      {{ bindingRequired ? '绑定「最灵活的胖纸」公众号后，可使用对应等级的回流看板功能。有效付费会员无需绑定。' : '回流看板属于会员权益。你当前的会员等级不会变化，也不会影响你已推荐的人；重新关注公众号后，返回小程序刷新即可恢复。' }}
     </text>
 
     <button class="membership-lock-panel__action" @tap="emit('login')">

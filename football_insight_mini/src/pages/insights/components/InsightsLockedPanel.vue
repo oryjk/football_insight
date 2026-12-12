@@ -52,7 +52,7 @@
           <text class="section-kicker">{{ mode === 'binding' ? '公众号绑定' : '会员权益已暂停' }}</text>
           <text class="insights-lock-overlay__title">{{ mode === 'binding' ? '请先绑定公众号' : '当前账号已取关公众号' }}</text>
           <text class="insights-lock-overlay__copy">
-            {{ mode === 'binding' ? '绑定「何止编程」公众号后，即可使用对应等级的会员功能。有效付费会员无需绑定。' : '洞察页和回流看板属于会员权益。重新关注公众号后，回到小程序刷新即可恢复；会员等级和你已推荐的人不会受影响。' }}
+            {{ mode === 'binding' ? '绑定「最灵活的胖纸」公众号后，即可使用对应等级的会员功能。有效付费会员无需绑定。' : '洞察页和回流看板属于会员权益。重新关注公众号后，回到小程序刷新即可恢复；会员等级和你已推荐的人不会受影响。' }}
           </text>
           <button class="insights-lock-overlay__action" @click="emit('action')">{{ mode === 'binding' ? '绑定公众号' : '去我的页查看' }}</button>
         </view>

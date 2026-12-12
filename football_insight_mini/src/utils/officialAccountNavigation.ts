@@ -7,8 +7,8 @@ type OfficialAccountApi = {
 
 function showManualOpenGuide(): void {
   uni.showModal({
-    title: '打开何止编程',
-    content: '请在微信中搜索公众号「何止编程」，进入公众号后发送已复制的绑定指令。',
+    title: '打开最灵活的胖纸',
+    content: '请在微信中搜索公众号「最灵活的胖纸」，进入公众号后发送已复制的绑定指令。',
     showCancel: false,
     confirmText: '知道了',
   })
