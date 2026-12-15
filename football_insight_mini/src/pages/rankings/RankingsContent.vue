@@ -37,7 +37,7 @@
               @select-match="showGoalMatchDetail"
             >
               <MarketValueBoard
-                v-if="scope === 'player' && activeCategorySlug === VALUE_SLUG"
+                v-if="showValueBoard"
                 :value-request="valueRequest"
                 :teams="standingsTables[0]?.entries ?? []"
                 @lock="emit('value-lock', $event)"
@@ -150,6 +150,11 @@ const loading = ref(true)
 const errorMessage = ref('')
 const rankings = ref<RankingsViewResponse | null>(null)
 const activeCategorySlug = ref('')
+const showValueBoard = computed(() => scope.value === 'player' && activeCategorySlug.value === VALUE_SLUG)
+// 微信切榜时会复用事件绑定，身价榜卸载时再发 lock 可能命中 open-team。
+watch(showValueBoard, visible => {
+  if (!visible) emit('value-lock', false)
+})
 const selectedStandingsPosterSlug = ref<string | null>(null)
 const latestPosterImagePath = ref('')
 const rounds = ref<RoundReference[]>([])
@@ -324,6 +329,7 @@ async function ensureAllSeasonMatchesLoaded(): Promise<void> {
 }
 
 async function openRankingTeamSheet(entry: TeamRankingEntry): Promise<void> {
+  if (scope.value !== 'team' || !Number.isInteger(entry?.team_id) || entry.team_id <= 0) return
   selectedRankingTeam.value = {
     team: entry,
     categoryLabel: activeTeamCategoryLabel(),

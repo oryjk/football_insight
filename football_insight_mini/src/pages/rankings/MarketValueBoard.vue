@@ -88,7 +88,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 import { onHide } from '@dcloudio/uni-app'
 import FiAvatar from '../../components/FiAvatar.vue'
 import FiBottomSheet from '../../components/FiBottomSheet.vue'
@@ -151,6 +151,7 @@ function open(kind: keyof typeof titles) {
 }
 
 function close() {
+  if (!visible.value) return
   visible.value = false
   emit('lock',false)
 }
@@ -178,7 +179,6 @@ watch(() => props.valueRequest, () => {
   if (!loading.value) void load()
 })
 onHide(close)
-onBeforeUnmount(close)
 </script>
 <style scoped>
 .values { min-width: 0; color: var(--fi-color-text-strong); }
