@@ -74,3 +74,19 @@ pub struct PlayerRankingEntry {
     pub avatar_storage_url: Option<String>,
     pub recent_goals: Vec<PlayerMatchGoals>,
 }
+
+/// Public read model shared by the home preview and the full league ranking.
+#[derive(Debug, serde::Serialize)]
+pub struct PlayerValue {
+    pub player_id: i64,
+    pub player_name: String,
+    pub team_id: i64,
+    pub team_name: String,
+    pub position: Option<String>,
+    pub country: Option<String>,
+    pub shirt_number: Option<i32>,
+    pub market_value_eur: i32,
+    pub avatar_url: Option<String>,
+    pub age: Option<i32>,
+    pub synced_on: Option<String>,
+}

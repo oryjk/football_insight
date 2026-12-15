@@ -28,3 +28,11 @@ pub trait InsightQueryRepository: Send + Sync {
         round_number: i32,
     ) -> anyhow::Result<MatchListView>;
 }
+
+#[async_trait]
+pub trait PlayerValueRepository: Send + Sync {
+    async fn list_player_values(
+        &self,
+        limit: Option<i64>,
+    ) -> anyhow::Result<Vec<crate::insight::domain::rankings::PlayerValue>>;
+}

@@ -30,7 +30,7 @@ use crate::insight::{
 
 #[derive(Clone)]
 pub struct PostgresInsightQueryRepository {
-    pool: PgPool,
+    pub(super) pool: PgPool,
 }
 
 impl PostgresInsightQueryRepository {

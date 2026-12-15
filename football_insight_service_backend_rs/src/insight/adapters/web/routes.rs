@@ -5,21 +5,23 @@ use axum::{Router, routing::get};
 use crate::insight::application::{
     get_live_matches::GetLiveMatchesUseCase, get_live_overview::GetLiveOverviewUseCase,
     get_live_rankings::GetLiveRankingsUseCase, get_live_team_insights::GetLiveTeamInsightsUseCase,
-    get_overview::GetOverviewUseCase, get_round_matches::GetRoundMatchesUseCase,
-    get_round_overview::GetRoundOverviewUseCase, get_round_rankings::GetRoundRankingsUseCase,
-    list_available_rounds::ListAvailableRoundsUseCase,
+    get_overview::GetOverviewUseCase, get_player_values::GetPlayerValues,
+    get_round_matches::GetRoundMatchesUseCase, get_round_overview::GetRoundOverviewUseCase,
+    get_round_rankings::GetRoundRankingsUseCase, list_available_rounds::ListAvailableRoundsUseCase,
 };
 
 use super::handlers::{
     get_live_matches_handler, get_live_overview_handler, get_live_rankings_handler,
-    get_live_team_insights_handler, get_overview_handler, get_round_matches_handler,
-    get_round_overview_handler, get_round_rankings_handler, list_available_rounds_handler,
+    get_live_team_insights_handler, get_overview_handler, get_player_values_handler,
+    get_round_matches_handler, get_round_overview_handler, get_round_rankings_handler,
+    list_available_rounds_handler,
 };
 
 pub fn insight_routes(
     overview_use_case: Arc<GetOverviewUseCase>,
     live_use_case: Arc<GetLiveOverviewUseCase>,
     live_rankings_use_case: Arc<GetLiveRankingsUseCase>,
+    player_values: Arc<GetPlayerValues>,
     live_team_insights_use_case: Arc<GetLiveTeamInsightsUseCase>,
     live_matches_use_case: Arc<GetLiveMatchesUseCase>,
     round_use_case: Arc<GetRoundOverviewUseCase>,
@@ -39,6 +41,10 @@ pub fn insight_routes(
         .route(
             "/api/v1/live/rankings",
             get(move || get_live_rankings_handler(live_rankings_use_case.clone())),
+        )
+        .route(
+            "/api/v1/live/player-values",
+            get(move |query| get_player_values_handler(query, player_values.clone())),
         )
         .route(
             "/api/v1/live/team-insights",

@@ -16,8 +16,8 @@ use crate::insight::{
         get_live_matches::GetLiveMatchesUseCase, get_live_overview::GetLiveOverviewUseCase,
         get_live_rankings::GetLiveRankingsUseCase,
         get_live_team_insights::GetLiveTeamInsightsUseCase, get_overview::GetOverviewUseCase,
-        get_round_matches::GetRoundMatchesUseCase, get_round_overview::GetRoundOverviewUseCase,
-        get_round_rankings::GetRoundRankingsUseCase,
+        get_player_values::GetPlayerValues, get_round_matches::GetRoundMatchesUseCase,
+        get_round_overview::GetRoundOverviewUseCase, get_round_rankings::GetRoundRankingsUseCase,
         list_available_rounds::ListAvailableRoundsUseCase,
     },
 };
@@ -140,4 +140,24 @@ pub async fn get_overview_handler(
         "概览数据查询完成"
     );
     Ok(Json(dto))
+}
+
+#[derive(Deserialize)]
+pub struct PlayerValueQuery {
+    #[serde(default)]
+    preview: bool,
+}
+
+pub async fn get_player_values_handler(
+    Query(query): Query<PlayerValueQuery>,
+    use_case: Arc<GetPlayerValues>,
+) -> Result<Json<Vec<crate::insight::domain::rankings::PlayerValue>>, StatusCode> {
+    use_case
+        .execute(query.preview)
+        .await
+        .map(Json)
+        .map_err(|error| {
+            tracing::error!(?error, "failed to load live player values");
+            StatusCode::INTERNAL_SERVER_ERROR
+        })
 }
