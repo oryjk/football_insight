@@ -11,7 +11,9 @@
       </view>
       <text v-if="team.points_adjustment < 0" class="muted">积分已扣除 {{ -team.points_adjustment }} 分罚分</text>
       <view class="heading">
-        <text>赛季战绩</text><text class="muted">{{ team.wins }} 胜　{{ team.draws }} 平　{{ team.losses }} 负</text>
+        <text>赛季战绩</text><view class="muted">
+          <text class="win">{{ team.wins }} 胜</text>　<text class="draw">{{ team.draws }} 平</text>　<text class="loss">{{ team.losses }} 负</text>
+        </view>
       </view>
       <FiResultDots v-if="team.recent_form?.length" :items="buildSeasonDots(team.recent_form)" :per-row="15" />
       <button class="cta" @tap="emit('squad')">查看主队阵容</button>
@@ -51,6 +53,10 @@ const metrics = computed(() => props.team ? [
 .logo { height:var(--fi-space-56); width:var(--fi-space-56); }
 .muted { color:var(--fi-color-text-muted); font-size:var(--fi-font-24); font-weight:var(--fi-weight-medium); }
 .heading .muted { margin-left:auto; }
+.win::before,.draw::before,.loss::before { content:''; display:inline-block; width:var(--fi-space-12); height:var(--fi-space-12); border-radius:var(--fi-radius-round); margin-right:var(--fi-space-6); }
+.win::before { background:var(--fi-color-result-win); }
+.draw::before { background:var(--fi-color-result-draw); }
+.loss::before { background:var(--fi-color-result-loss); }
 .metrics { background:var(--fi-gradient-arena); color:var(--fi-color-night-muted); border-radius:var(--fi-radius-md); padding:var(--fi-space-28) 0; }
 .metric { flex:1; text-align:center; font-size:var(--fi-font-24); }
 .number { display:block; color:var(--fi-color-lime); font-size:var(--fi-font-48); font-style:italic; font-weight:var(--fi-weight-black); }

@@ -151,7 +151,14 @@ describe('mini-program style token & architecture audit', () => {
   }
 
   test('shared design tokens have a single definition', () => {
-    const names = [...TOKENS.matchAll(/(--fi-[\w-]+)\s*:/g)].map(match => match[1])
+    // FiLayoutBlock 在局部覆盖面板样式。这里只查 page 和 :root 上的全局声明。
+    const globals = listFiles(SRC, /\.css$/).flatMap(path => {
+      const css = readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+      return [...css.matchAll(/(?:^|})\s*(?:(?:page|:root)\s*,\s*)*(?:page|:root)\s*\{([^}]*)/g)]
+        .map(match => match[1])
+    })
+    const names = [...globals.join('\n').matchAll(/(--fi-[\w-]+)\s*:/g)].map(match => match[1])
+    expect(names).toContain('--fi-color-primary')
     expect(names.filter((name, index) => names.indexOf(name) !== index)).toEqual([])
   })
 

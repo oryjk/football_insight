@@ -116,16 +116,6 @@ function isHomePulseResultFresh(
   return nowAt <= Math.max(...kickoffs) + LIVE_INFERENCE_WINDOW_MS + HOME_PULSE_RESULT_FRESH_WINDOW_MS
 }
 
-export function formatHomePulseCornerText(
-  match: Pick<HomePulseLeadMatch, 'home_corners' | 'away_corners'>,
-): string {
-  if (match.home_corners === null || match.away_corners === null) {
-    return ''
-  }
-
-  return `角球 ${match.home_corners} : ${match.away_corners}`
-}
-
 export function resolveHomePulseTechStats(
   match: Pick<HomePulseLeadMatch, 'technical_stats' | 'home_corners' | 'away_corners'>,
 ): HomePulseTechStat[] {

@@ -316,7 +316,7 @@ onBeforeUnmount(() => {
   background: var(--fi-color-page-soft);
   color: var(--fi-color-text-secondary);
 }
-.team-season-match-row__result--win,
+.team-season-match-row__result--loss,
 .team-season-match-row__result--live {
   background: var(--fi-color-danger-soft);
   color: var(--fi-color-danger);
@@ -325,7 +325,7 @@ onBeforeUnmount(() => {
   background: var(--fi-color-amber-soft);
   color: var(--fi-color-amber);
 }
-.team-season-match-row__result--loss {
+.team-season-match-row__result--win {
   background: var(--fi-color-pitch-soft);
   color: var(--fi-color-pitch);
 }

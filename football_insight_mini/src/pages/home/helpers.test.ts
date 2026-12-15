@@ -3,19 +3,14 @@ import { ApiRequestError } from '../../utils/apiError'
 import type { MatchCard, OverviewMatch } from '../../types/insight'
 import {
   formatHomeTeamSeasonRecord,
-  formatHomePulseCornerText,
   resolveHomePulseTechStats,
   resolveHomeTeamSeasonMatches,
   resolveHomePulseLeadMatch,
   resolveHomePulseMatches,
-  resolveHomeSupportNextMatchLabel,
   resolveHomeSupportMatchCountdownClock,
   resolveHomeSupportMatchDaysRemaining,
   resolveHomeTicketSaleCountdownClock,
   resolveHomeTicketSaleDaysRemaining,
-  resolveHomeSupportTeamRankLabel,
-  resolveHomeSupportMatchWeekdayLabel,
-  resolveHomeSupportWindowShortLabel,
   isHomeAuthExpiredError,
 } from './helpers'
 
@@ -59,47 +54,6 @@ function createRecentMatch(overrides: Partial<OverviewMatch> = {}): OverviewMatc
     ...overrides,
   }
 }
-
-describe('resolveHomeSupportWindowShortLabel', () => {
-  test('does not expose voting window restrictions for upcoming matches on the home card', () => {
-    expect(resolveHomeSupportWindowShortLabel({ support_window_status: 'locked' })).toBe('VS')
-    expect(resolveHomeSupportWindowShortLabel({ support_window_status: 'open' })).toBe('VS')
-  })
-})
-
-describe('resolveHomeSupportNextMatchLabel', () => {
-  test('uses entry guidance instead of vote-window timing for upcoming matches on the home card', () => {
-    expect(resolveHomeSupportNextMatchLabel({ support_window_status: 'locked', status: 'scheduled' })).toBe('随时进入助力页')
-    expect(resolveHomeSupportNextMatchLabel({ support_window_status: 'open', status: 'scheduled' })).toBe('随时进入助力页')
-  })
-
-  test('keeps finished or started copy when the match is already closed', () => {
-    expect(resolveHomeSupportNextMatchLabel({ support_window_status: 'closed', status: 'finished' })).toBe('比赛已完赛')
-    expect(resolveHomeSupportNextMatchLabel({ support_window_status: 'closed', status: 'live' })).toBe('比赛已开始')
-  })
-})
-
-describe('resolveHomeSupportTeamRankLabel', () => {
-  test('formats league ranks for the favorite-team next-match card', () => {
-    expect(resolveHomeSupportTeamRankLabel(1)).toBe('积分榜第 1')
-    expect(resolveHomeSupportTeamRankLabel(8)).toBe('积分榜第 8')
-    expect(resolveHomeSupportTeamRankLabel(null)).toBe('排名待同步')
-    expect(resolveHomeSupportTeamRankLabel(0)).toBe('排名待同步')
-  })
-})
-
-describe('resolveHomeSupportMatchWeekdayLabel', () => {
-  test('formats fixture dates as fan-friendly weekdays', () => {
-    expect(resolveHomeSupportMatchWeekdayLabel('2026-05-30')).toBe('周六')
-    expect(resolveHomeSupportMatchWeekdayLabel('2026-05-27')).toBe('周三')
-  })
-
-  test('returns empty text for missing or invalid dates', () => {
-    expect(resolveHomeSupportMatchWeekdayLabel(null)).toBe('')
-    expect(resolveHomeSupportMatchWeekdayLabel('')).toBe('')
-    expect(resolveHomeSupportMatchWeekdayLabel('not-a-date')).toBe('')
-  })
-})
 
 describe('resolveHomePulseLeadMatch', () => {
   test('prefers a live match for the realtime pulse area', () => {
@@ -240,22 +194,6 @@ describe('resolveHomePulseMatches', () => {
     expect(resolveHomePulseMatches(live, [], '2026-04-18T22:00:00+08:00').length).toBe(1)
     expect(resolveHomePulseMatches(live, [], '2026-04-19T00:00:00+08:00')).toEqual([])
     expect(resolveHomePulseMatches([], [createRecentMatch()], '2026-04-30T00:00:00+08:00')).toEqual([])
-  })
-})
-
-describe('formatHomePulseCornerText', () => {
-  test('shows corner text when both sides have corner counts', () => {
-    expect(formatHomePulseCornerText({
-      home_corners: 4,
-      away_corners: 8,
-    })).toBe('角球 4 : 8')
-  })
-
-  test('hides corner text when either side is missing', () => {
-    expect(formatHomePulseCornerText({
-      home_corners: 4,
-      away_corners: null,
-    })).toBe('')
   })
 })
 

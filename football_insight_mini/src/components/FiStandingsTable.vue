@@ -140,12 +140,12 @@ const emit = defineEmits<{ (event: 'select', row: { key: number }): void }>()
   border-radius: var(--fi-radius-round);
 }
 .standings__legend-item--win::before {
-  background: var(--fi-color-primary);
+  background: var(--fi-color-result-win);
 }
 .standings__legend-item--draw::before {
-  background: var(--fi-color-team-form-line);
+  background: var(--fi-color-result-draw);
 }
 .standings__legend-item--loss::before {
-  background: var(--fi-color-success-accent);
+  background: var(--fi-color-result-loss);
 }
 </style>

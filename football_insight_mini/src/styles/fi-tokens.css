@@ -162,7 +162,7 @@ page {
   --fi-primitive-weight-black: 900;
 
   /* ===== Semantic：颜色 ===== */
-  /* 兼容 uni.css 时代的既有语义名（值保持不变） */
+  /* 全局语义色与竞技主题 */
   --fi-color-danger: var(--fi-primitive-red-deep);
   --fi-color-danger-soft: var(--fi-primitive-red-soft);
   --fi-color-blue: var(--fi-primitive-blue);
