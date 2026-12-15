@@ -1,0 +1,45 @@
+.quiz { padding:calc(var(--fi-brand-nav-height) + var(--fi-space-32)) var(--fi-space-28) var(--fi-space-64); text-align:center; color:var(--fi-color-night); }
+.hero { display:flex; flex-direction:column; gap:var(--fi-space-16); padding:var(--fi-space-40) var(--fi-space-20); border-radius:var(--fi-radius-lg); background:var(--fi-gradient-arena); color:var(--fi-color-on-night); }
+.kicker { color:var(--fi-color-lime); font-size:var(--fi-font-26); font-weight:var(--fi-weight-bold); }
+.headline,.title,.score { transform:var(--fi-component-sport-tilt); font-size:var(--fi-font-44); font-weight:var(--fi-weight-black); }
+.score { font-size:var(--fi-font-60); color:var(--fi-color-lime); }
+.duo,.two,.actions,.top,.team,.review,.themes,.steps { display:flex; align-items:center; gap:var(--fi-space-16); }
+.top,.team { justify-content:space-between; margin:var(--fi-space-24) 0; font-weight:var(--fi-weight-bold); }
+.steps { gap:var(--fi-space-8); margin-bottom:var(--fi-space-48); }
+.step { flex:1; height:8rpx; border-radius:var(--fi-radius-round); background:var(--fi-color-divider); }
+.active { background:var(--fi-color-night); }
+.right { background:var(--fi-color-result-win); }
+.wrong { background:var(--fi-color-result-loss); }
+.duo { position:relative; margin:var(--fi-space-32) 0; }
+.hero .duo { margin:var(--fi-space-20) 0 0; }
+.sample,.option { flex:1; position:relative; min-width:0; display:flex; flex-direction:column; gap:var(--fi-space-12); align-items:center; line-height:var(--fi-leading-normal); font-size:var(--fi-font-30); font-weight:var(--fi-weight-bold); overflow-wrap:anywhere; }
+.option,.option[disabled] { margin:0; padding:var(--fi-space-44) var(--fi-space-12) var(--fi-space-28); border-radius:var(--fi-radius-lg); background:var(--fi-gradient-arena); color:var(--fi-color-on-night); }
+.portrait { width:152rpx; height:152rpx; border-radius:var(--fi-radius-round); overflow:hidden; border:var(--fi-border-width) solid var(--fi-color-lime); background:var(--fi-color-on-night); }
+.vs,.flag { position:absolute; background:var(--fi-color-lime); color:var(--fi-color-night); font-size:var(--fi-font-28); font-style:italic; font-weight:var(--fi-weight-black); border-radius:var(--fi-radius-xs); padding:var(--fi-space-6) var(--fi-space-12); }
+.vs { left:50%; top:40%; transform:translate(-50%,-50%); pointer-events:none; }
+.flag { right:var(--fi-space-12); top:var(--fi-space-8); font-size:var(--fi-font-22); }
+.name { width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.club { color:var(--fi-color-night-muted); font-size:var(--fi-font-24); font-weight:var(--fi-weight-medium); }
+.value { padding:var(--fi-space-12) 0; width:85%; border-radius:var(--fi-radius-sm); background:var(--fi-color-light-glass); color:var(--fi-color-lime); }
+.winner .value { background:var(--fi-color-lime); color:var(--fi-color-night); }
+.note { color:var(--fi-color-text-muted); font-size:var(--fi-font-26); margin-top:var(--fi-space-20); line-height:var(--fi-leading-normal); }
+.feedback,.pick { font-weight:var(--fi-weight-bold); padding:var(--fi-space-20); }
+.primary,.secondary,.themes button { margin:var(--fi-space-20) 0 0; padding:var(--fi-space-24) var(--fi-space-12); border-radius:var(--fi-radius-md); background:var(--fi-color-lime); color:var(--fi-color-night); font-weight:var(--fi-weight-bold); font-size:var(--fi-font-30); line-height:var(--fi-leading-normal); }
+.secondary { flex:1; background:var(--fi-color-ice); }
+.team .secondary { margin:0; flex:none; width:49%; }
+button::after { border:0; }
+.review { padding:var(--fi-space-20) 0; border-top:var(--fi-border-divider); font-size:var(--fi-font-26); }
+.review-player { flex:1; color:var(--fi-color-text-muted); }
+.higher { color:var(--fi-color-night); font-weight:var(--fi-weight-bold); }
+.hit { color:var(--fi-color-result-win); }
+.miss { color:var(--fi-color-result-loss); }
+.canvas { position:fixed; left:-3200rpx; top:0; pointer-events:none; }
+.preview { width:100%; height:53vh; }
+.image,.waiting { width:100%; height:100%; }
+.waiting { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--fi-color-text-muted); }
+.waiting .secondary { flex:none; }
+.themes { justify-content:center; font-size:var(--fi-font-26); }
+.themes button { padding:0 var(--fi-space-28); font-size:var(--fi-font-44); margin:0; background:transparent; }
+.actions { gap:var(--fi-space-10); }
+.actions button { flex:1; margin:0; padding:var(--fi-space-22) 0; font-size:var(--fi-font-24); }
+.actions button[disabled] { opacity:var(--fi-opacity-pressed); }

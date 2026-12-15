@@ -38,3 +38,10 @@ export function playerRanks(players: PlayerValue[], player: PlayerValue) {
     ...(player.position ? [{ label: '同位置', rank: ahead.filter(p => p.position === player.position).length + 1 }] : []),
   ]
 }
+
+export function playerGroup(country: string | null) {
+  const name = country?.trim()
+  if (!name) return null
+  return ['中国', '中国香港', '香港', '中国澳门', '澳门', '中国台湾', '中国台北', '中华台北', '台湾'].includes(name)
+    ? '本土' : '外援'
+}

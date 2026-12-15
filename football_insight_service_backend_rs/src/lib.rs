@@ -28,6 +28,7 @@ pub mod system_config;
 pub mod team_board;
 pub mod ticket_watch;
 pub mod transfer;
+pub mod value_challenge;
 
 pub mod lineup;
 pub mod match_outlook;

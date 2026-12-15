@@ -24,6 +24,7 @@ pub fn build_router(pool: PgPool, config: &AppConfig) -> Router {
     let match_outlook_routes =
         crate::match_outlook::bootstrap::build_match_outlook_routes(pool.clone());
     let insight = build_insight(pool.clone());
+    let challenges = crate::value_challenge::routes(pool.clone(), config);
     let admin_routes = build_admin_routes(pool.clone(), config);
     let health_routes = build_health_routes(pool.clone());
     let system_config = build_system_config_routes(pool.clone(), insight.repository.clone());
@@ -145,6 +146,7 @@ pub fn build_router(pool: PgPool, config: &AppConfig) -> Router {
         .route("/", get(|| async { "football insight service" }))
         .merge(health_routes)
         .merge(match_outlook_routes)
+        .merge(challenges)
         .merge(lineup_routes)
         .merge(transfer_routes)
         .merge(daily_topics_routes)

@@ -22,6 +22,7 @@ pub struct WechatMiniCode {
     api_base: String,
     scene: String,
     page: String,
+    env_version: &'static str,
 }
 
 /// Preserve the ticket poster's existing constructor and port contract.
@@ -49,6 +50,7 @@ impl WechatMiniCode {
             api_base: "https://api.weixin.qq.com".into(),
             scene,
             page,
+            env_version: "release",
         }
     }
 
@@ -71,7 +73,7 @@ impl WechatMiniCode {
         let response = self.client
             .post(format!("{}/wxa/getwxacodeunlimit", self.api_base))
             .query(&[("access_token", token)])
-            .json(&json!({"scene":self.scene,"page":self.page,"check_path":false,"env_version":"release","width":280}))
+            .json(&json!({"scene":self.scene,"page":self.page,"check_path":false,"env_version":self.env_version,"width":280}))
             .send().await.map_err(|_| ShareCodeError::Unavailable)?
             .error_for_status().map_err(|_| ShareCodeError::Unavailable)?;
         let bytes = response
@@ -145,6 +147,17 @@ async fn per_code_image(
     if code.len() != 8 || !code.bytes().all(|b| b.is_ascii_alphanumeric()) {
         return Err(PerCodeError::Invalid);
     }
+    cached_target(codes, template, code, scene, page, "release").await
+}
+
+async fn cached_target(
+    codes: &Mutex<HashMap<String, Arc<WechatMiniCode>>>,
+    template: (&str, &str, &reqwest::Client, &str),
+    code: &str,
+    scene: String,
+    page: &str,
+    env: &'static str,
+) -> Result<CodeImage, PerCodeError> {
     let (app_id, secret, client, api_base) = template;
     let adapter = {
         let mut codes = codes.lock().await;
@@ -161,6 +174,7 @@ async fn per_code_image(
             }
             let mut adapter =
                 WechatMiniCode::for_target(app_id.into(), secret.into(), scene, page.into());
+            adapter.env_version = env;
             adapter.client = client.clone();
             adapter.api_base = api_base.into();
             let adapter = Arc::new(adapter);
@@ -269,6 +283,34 @@ impl crate::transfer::ports::TransferCodePort for WechatTransferCode {
             image_base64: image.image_base64,
             mime_type: image.mime_type,
         })
+    }
+}
+
+pub struct ChallengeCodes {
+    template: WechatMiniCode,
+    codes: Mutex<HashMap<String, Arc<WechatMiniCode>>>,
+}
+
+impl ChallengeCodes {
+    pub fn new(app_id: String, secret: String) -> Self {
+        Self {
+            template: WechatMiniCode::new(app_id, secret),
+            codes: Mutex::default(),
+        }
+    }
+
+    pub async fn image(&self, code: &str, env: &'static str) -> Result<CodeImage, ShareCodeError> {
+        let t = &self.template;
+        cached_target(
+            &self.codes,
+            (&t.app_id, &t.secret, &t.client, &t.api_base),
+            &format!("{env}:{code}"),
+            format!("s=share&c=quiz_{code}"),
+            "pages/value-challenge/index",
+            env,
+        )
+        .await
+        .map_err(|_| ShareCodeError::Unavailable)
     }
 }
 

@@ -22,7 +22,7 @@
         />
         <view class="feed" :class="{ overlap:heroBlock, translucent:pageBackgroundImageUrl }">
           <view v-if="errorMessage" class="error" @tap="loadPage">{{ errorMessage }} · 点击重试</view>
-          <HomeValueEntry v-if="!isBlockVisible('daily_topics')" :players="leaders" @open="openPlayerValues" />
+          <HomeValueEntry :team-id="fanEntriesTeam.teamId" v-if="!isBlockVisible('daily_topics')" :players="leaders" @open="openPlayerValues" />
           <template v-for="block in feedBlocks" :key="block.key">
             <FiLayoutBlock :background-image-url="block.background_image_url">
               <HomeDailyTopics v-if="block.key==='daily_topics'"
@@ -60,7 +60,7 @@
                 <FiPlayerGoalsTable v-else :players="scorers" @select-match="showScorerMatch" />
               </view>
             </FiLayoutBlock>
-            <HomeValueEntry v-if="block.key==='daily_topics'" :players="leaders" @open="openPlayerValues" />
+            <HomeValueEntry :team-id="fanEntriesTeam.teamId" v-if="block.key==='daily_topics'" :players="leaders" @open="openPlayerValues" />
           </template>
         </view>
       </template>

@@ -1,6 +1,6 @@
 import type { DirectorPosition } from '../../types/director'
 import type { PlayerValue } from '../../types/playerValue'
-import { formatValue } from '../../utils/playerValues'
+import { formatValue, playerGroup } from '../../utils/playerValues'
 
 export const positions: DirectorPosition[] = ['FW', 'MF', 'DF', 'GK']
 export const groups = ['全部', '本土', '外援'] as const
@@ -12,13 +12,6 @@ export interface ValueFilters {
 
 export function defaultFilters(): ValueFilters {
   return { group: '全部', teamId: null, position: null }
-}
-
-function playerGroup(country: string | null) {
-  const name = country?.trim()
-  if (!name) return null
-  return ['中国', '中国香港', '香港', '中国澳门', '澳门', '中国台湾', '中国台北', '中华台北', '台湾'].includes(name)
-    ? '本土' : '外援'
 }
 
 export function rankedValues(players: PlayerValue[], filters: ValueFilters) {

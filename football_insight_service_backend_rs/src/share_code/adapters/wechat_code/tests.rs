@@ -321,3 +321,28 @@ async fn transfer_codes_use_their_own_scene_and_cap_the_cache() {
     );
     server.abort();
 }
+
+#[tokio::test]
+async fn challenge_code_routes_to_same_question_set_and_isolates_trial_from_release() {
+    let calls = Arc::new(Calls {
+        lineup: true,
+        ..Default::default()
+    });
+    let (template, server) = fixture(calls.clone()).await;
+    let adapter = ChallengeCodes {
+        template,
+        codes: Mutex::default(),
+    };
+    for env in ["trial", "trial", "release"] {
+        adapter.image("0123456789abcdef", env).await.unwrap();
+    }
+    let payloads = calls.payloads.lock().unwrap();
+    assert_eq!(payloads.len(), 2);
+    for (payload, env) in payloads.iter().zip(["trial", "release"]) {
+        assert_eq!(payload["page"], "pages/value-challenge/index");
+        assert_eq!(payload["scene"], "s=share&c=quiz_0123456789abcdef");
+        assert!(payload["scene"].as_str().unwrap().len() <= 32);
+        assert_eq!(payload["env_version"], env);
+    }
+    server.abort();
+}

@@ -76,7 +76,7 @@ pub struct PlayerRankingEntry {
 }
 
 /// Public read model shared by the home preview and the full league ranking.
-#[derive(Debug, serde::Serialize)]
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
 pub struct PlayerValue {
     pub player_id: i64,
     pub player_name: String,

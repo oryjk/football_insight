@@ -96,6 +96,18 @@
 	],
 	"subPackages": [
 		{
+			"root": "pages/value-challenge",
+			"pages": [
+				{
+					"path": "index",
+					"style": {
+						"navigationBarTitleText": "中超身价挑战",
+						"navigationStyle": "custom"
+					}
+				}
+			]
+		},
+		{
 			"root": "pages/ticket-watch",
 			"pages": [
 				{

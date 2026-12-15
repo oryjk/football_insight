@@ -9,6 +9,7 @@
       {{ failed ? '加载失败，点击重试' : '暂无身价数据，点击刷新' }}
     </view>
     <template v-else>
+      <button class="quiz-entry" @tap="openQuiz">谁的身价更高？　来挑战 ›</button>
       <view class="filters">
         <view v-for="g in groups" :key="g" class="chip" :class="{ active: filters.group === g }" @tap="apply({ group: g })">{{ g }}</view>
         <view class="chip picker end" :class="{ active: !!filters.teamId }" @tap="open('team')">{{ teamLabel }}<text class="caret" /></view>
@@ -97,6 +98,9 @@ const batch = 30
 const limit = ref(batch)
 const filters = ref(defaultFilters())
 const filtered = computed(() => filters.value.group !== '全部' || !!filters.value.teamId || !!filters.value.position)
+function openQuiz() {
+  uni.navigateTo({ url: '/pages/value-challenge/index' + (filters.value.teamId ? '?team=' + filters.value.teamId : '') })
+}
 const board = computed(() => rankedValues(players.value, filters.value))
 const rows = computed(() => board.value.rows.slice(0,limit.value))
 const latest = computed(() => players.value.reduce((date,p) => p.synced_on && p.synced_on > date ? p.synced_on : date,''))
@@ -162,6 +166,7 @@ watch(() => props.valueRequest, () => {
 onHide(close)
 </script>
 <style scoped>
+.quiz-entry { margin:var(--fi-space-16) 0; padding:var(--fi-space-16); border-radius:var(--fi-radius-md); background:var(--fi-color-lime); color:var(--fi-color-night); font-size:var(--fi-font-26); line-height:var(--fi-leading-normal); font-weight:var(--fi-weight-bold); }
 .values { min-width: 0; color: var(--fi-color-text-strong); }
 /* 数据到达前为列表保留一屏，使首页跳转时的锚点不受页面最大滚动距离限制。 */
 .loading { min-height: calc(100vh - var(--fi-brand-nav-height)); }
