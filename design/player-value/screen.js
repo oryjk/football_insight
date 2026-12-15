@@ -1,4 +1,5 @@
 const $ = selector => document.querySelector(selector)
+const fromHome = new URLSearchParams(location.search).get('from') === 'home'
 const sheet = $('dialog')
 const main = $('main')
 const content = $('#content')
@@ -175,6 +176,7 @@ function pick(key) {
 }
 
 function scene(name,team = '') {
+  if (name === 'entry' && fromHome) return location.replace('../home/')
   sheet.close()
   const home = name === 'entry'
   $('#home').hidden = !home
@@ -243,4 +245,4 @@ window.addEventListener('message',event => {
       ['entry','rank','detail'].includes(event.data?.scene)) scene(event.data.scene)
 })
 launchers()
-scene(location.hash === '#home' ? 'entry' : 'rank')
+scene(location.hash === '#home' ? 'entry' : location.hash === '#boards' ? 'boards' : 'rank')

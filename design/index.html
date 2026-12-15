@@ -1,72 +1,82 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>足球洞察 · 设计预览</title>
+<title>足球洞察 · 首页设计预览</title>
 <link rel="icon" href="assets/logo.png">
 <style>
-  * { box-sizing: border-box }
-  body { margin: 0; font: 14px/1.55 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif; color: #181b22; background: #f6f7f9 radial-gradient(#dfe2e7 .8px, transparent .9px) center/18px 18px }
-  header, a, main, button, .steps { display: flex; align-items: center }
-  header { height: 64px; padding: 0 4vw; gap: 12px; background: #fff; border-bottom: 1px solid #e6e7ea; font-size: 16px }
-  header img { width: 34px }
-  header span { font-size: 14px; border-left: 1px solid #ddd; padding-left: 14px; color: #676d77 }
-  a { margin-left: auto; gap: 7px; color: #353c48; text-decoration: none; font-size: 13px; font-weight: 600 }
-  main { justify-content: center; gap: clamp(42px,10vw,160px); min-height: calc(100dvh - 64px); padding: 24px }
-  section { width: min(356px,40vw) }
-  small { font: 700 12px/1.4 system-ui; color: #c42e33; letter-spacing: 1.2px }
-  h1 { font-size: clamp(30px,3vw,42px); margin: 8px 0; line-height: 1.4; letter-spacing: -.04em }
-  p { color: #5b6270; margin: 0 0 36px }
-  .steps { flex-direction: column; gap: 8px }
-  button { text-align: left; width: 100%; font: inherit; color: inherit; gap: 16px; border-radius: 16px; border: 1px solid transparent; background: transparent; padding: 17px 14px; cursor: pointer }
-  button:hover { background: #ffffffa8 }
-  button[aria-current=true] { background: white; border-color: #e0e2e7; box-shadow: 0 5px 16px #26304509 }
-  button strong { font-size: 16px }
-  button span { display: block; font-size: 13px; color: #676d77; margin-top: 4px }
-  button i { font: 700 13px system-ui; color: #777d88; border-radius: 50%; border: 1px solid #d8dce3; width: 32px; line-height: 30px; text-align: center; flex-shrink: 0 }
-  button[aria-current=true] i { background: #df3237; color: white; border-color: transparent }
-  footer { margin-top: 34px; font-size: 12px; color: #656c78; border-top: 1px solid #dcdfe4; padding-top: 16px }
-  iframe { display: block; background: white; width: 404px; height: clamp(650px,calc(100dvh - 112px),858px); border-radius: 42px; border: 7px solid #22252a; box-shadow: 0 2px 0 2px #686b70,0 30px 68px -22px #1a263f4d }
-  @media(max-width:800px) {
-    body { background: #fff }
-    header,section > :not(.steps),button i,button span { display: none }
-    main, section { display: block; width: 100%; padding: 0 }
-    .steps { flex-direction: row; height: 46px; padding: 0 12px; gap: 0; border-bottom: 1px solid #ddd }
-    button, button[aria-current=true] { justify-content: center; height: 100%; padding: 0; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none }
-    button strong { font-size: 14px }
-    button[aria-current=true] { color: #ce292f; border-bottom-color: currentColor }
-    iframe { width: 100%; height: calc(100dvh - 46px); border: none; border-radius: 0; box-shadow: none }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#0b1727;background:#f4f6f8}
+  main{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:clamp(40px,9vw,155px);height:100dvh;min-height:640px}
+  main:after,main:before{position:absolute;content:"";z-index:-1}
+  main:before{inset:0;background:linear-gradient(110deg,transparent calc(50% + 48px),#bffd3e calc(50% + 48px) calc(50% + 56px),transparent calc(50% + 56px) calc(50% + 63px),#0a192b calc(50% + 63px) 75%,#0e2137 75% 76%,#0a192b 76%)}
+  main:after{inset:0;background:radial-gradient(#6689a57d 1px,transparent 1.2px) center/9px 9px;mask-image:linear-gradient(148deg,transparent 64%,black)}
+  article{width:352px}
+  h1,.brand,.brand a,button,footer,a{display:flex;align-items:center}
+  .brand{gap:9px;font-weight:850;font-size:17px}
+  .brand img{width:37px}
+  .brand span{font-size:13px;color:#607086;border-left:1px solid #c6ced7;padding-left:15px;margin-left:5px;font-weight:500}
+  h1{font-size:44px;letter-spacing:-1px;transform:skew(-9deg);font-weight:900;line-height:1.25;margin:48px 0 12px}
+  h1 i{width:13px;height:32px;background:#a8e927;box-shadow:18px 0 #a8e92780,36px 0 #a8e92733;transform:skew(-14deg);margin-left:23px}
+  p{color:#586577;font-size:14px;margin:0 0 30px}
+  nav{display:grid;gap:6px}
+  button{gap:17px;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;padding:15px 17px;border:0;border-radius:13px;background:none}
+  button:hover{background:#fff}
+  button[aria-current=true]{background:#0b1727;color:#fff;box-shadow:0 8px 20px #0b17271a}
+  button>i{color:#677789;font:italic 900 18px/1 Arial}
+  button[aria-current=true]>i{color:#bffd3e}
+  button b{display:block;font-size:16px}
+  button small{font-size:12px;color:#697487;display:block;margin-top:4px}
+  button[aria-current=true] small{color:#c2ccdb}
+  footer{gap:24px;margin-top:38px;border-top:1px solid #d4dae1;padding-top:18px}
+  a{gap:6px;text-decoration:none;color:inherit;font-size:13px;font-weight:650}
+  a+a{color:#626e7c}
+  .note{font-size:11px;color:#657284;margin-top:18px}
+  iframe{display:block;background:white;width:404px;height:clamp(588px,calc(100dvh - 54px),858px);border-radius:39px;border:7px solid #09111d;box-shadow:0 0 0 2px #65707e,0 25px 66px -10px #03162a55}
+  @media(max-width:900px){
+    article{display:none}
+    main{display:block;min-height:0}
+    iframe{width:100%;height:100dvh;border:none;border-radius:0;box-shadow:none}
   }
 </style>
-<header>
-  <img src="assets/logo.png" alt=""><b>足球洞察</b><span>设计预览</span>
-  <a href="player-value/" target="_blank" rel="noopener">单独打开原型
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2H2v12h12V8M7 9l7-7M9 2h5v5"/></svg>
-  </a>
-</header>
+</head>
+<body>
 <main>
-  <section>
-    <small>微信小程序　/　V1</small>
-    <h1>中超球员身价榜</h1>
-    <p>首页　›　中超球员身价榜</p>
-    <nav class="steps" aria-label="预览场景">
-      <button data-scene="entry" aria-current="true"><i>01</i><div><strong>首页入口</strong><span>「每日电报」下方，点卡片直达身价榜。</span></div></button>
-      <button data-scene="rank"><i>02</i><div><strong>身价榜</strong><span>切换本土、外援，按球队和位置筛选。</span></div></button>
-      <button data-scene="detail"><i>03</i><div><strong>球员详情</strong><span>点球员，比较中超、队内和同位置排名。</span></div></button>
+  <article>
+    <div class="brand"><img src="assets/logo.png" alt="">足球洞察<span>微信小程序 · 设计预览</span></div>
+    <h1>首页设计<i></i></h1>
+    <p>第一屏看主队比分、今日快讯和中超球员身价。</p>
+    <nav aria-label="预览场景">
+      <button data-view="home" aria-current="true"><i>01</i><span><b>首页</b><small>下滑查看球迷主场、本轮战报和中超榜单</small></span></button>
+      <button data-view="pick"><i>02</i><span><b>切换主队</b><small>从 16 支球队中选一支，查看对应赛况</small></span></button>
+      <button data-view="stats"><i>03</i><span><b>比赛数据</b><small>对比控球率、进攻、射正和角球</small></span></button>
+      <button data-view="rank"><i>04</i><span><b>中超球员身价榜</b><small>点球员查看身价和队内排名</small></span></button>
     </nav>
-    <footer>德转身价快照　·　2026 年 12 月 9 日　·　16 队 431 人</footer>
-  </section>
-  <iframe src="player-value/#home" title="中超球员身价榜交互原型"></iframe>
+    <footer>
+      <a href="home/" target="_blank" rel="noopener">单独打开首页 ↗</a>
+      <a href="player-value/#home" target="_blank" rel="noopener">对比上一版 ↗</a>
+    </footer>
+    <div class="note">中超第 30 轮赛果　·　德转身价快照 2026.12.09</div>
+  </article>
+  <iframe src="home/" title="足球洞察小程序首页"></iframe>
 </main>
 <script>
-  const preview = document.querySelector('iframe')
-  const buttons = document.querySelectorAll('[data-scene]')
-  for (const button of buttons) {
-    button.onclick = () => preview.contentWindow.postMessage({scene: button.dataset.scene}, location.origin)
+  const preview=document.querySelector('iframe')
+  const buttons=document.querySelectorAll('[data-view]')
+  for(const button of buttons){
+    button.onclick=()=>{
+      const view=button.dataset.view
+      if(view==='rank')preview.src='player-value/?from=home'
+      else if(preview.contentWindow.location.pathname.endsWith('/home/'))preview.contentWindow.postMessage({view},location.origin)
+      else preview.src='home/#'+view
+    }
   }
-  window.addEventListener('message', event => {
-    if (event.origin !== location.origin || event.source !== preview.contentWindow) return
-    for (const button of buttons) button.setAttribute('aria-current', String(button.dataset.scene === event.data.scene))
+  window.addEventListener('message',event=>{
+    if(event.origin!==location.origin||event.source!==preview.contentWindow)return
+    const view=event.data.view||(event.data.scene==='entry'?'home':'rank')
+    for(const button of buttons)button.setAttribute('aria-current',String(button.dataset.view===view))
   })
 </script>
+</body>
 </html>

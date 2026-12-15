@@ -1,0 +1,199 @@
+{
+  "season": 2026,
+  "round": 30,
+  "date": "2026-11-08",
+  "matches": [
+    {
+      "home": 41300,
+      "away": 507,
+      "score": [
+        6,
+        1
+      ],
+      "possession": [
+        64,
+        36
+      ],
+      "target": [
+        8,
+        4
+      ],
+      "attacks": [
+        94,
+        80
+      ],
+      "corners": [
+        5,
+        3
+      ]
+    },
+    {
+      "home": 144,
+      "away": 123380,
+      "score": [
+        4,
+        0
+      ],
+      "possession": [
+        59,
+        41
+      ],
+      "target": [
+        6,
+        2
+      ],
+      "attacks": [
+        77,
+        75
+      ],
+      "corners": [
+        5,
+        5
+      ]
+    },
+    {
+      "home": 500,
+      "away": 110645,
+      "score": [
+        2,
+        1
+      ],
+      "possession": [
+        43,
+        57
+      ],
+      "target": [
+        5,
+        3
+      ],
+      "attacks": [
+        84,
+        101
+      ],
+      "corners": [
+        1,
+        5
+      ]
+    },
+    {
+      "home": 136,
+      "away": 502,
+      "score": [
+        1,
+        0
+      ],
+      "possession": [
+        65,
+        35
+      ],
+      "target": [
+        3,
+        2
+      ],
+      "attacks": [
+        102,
+        58
+      ],
+      "corners": [
+        11,
+        3
+      ]
+    },
+    {
+      "home": 501,
+      "away": 148,
+      "score": [
+        3,
+        1
+      ],
+      "possession": [
+        52,
+        48
+      ],
+      "target": [
+        6,
+        5
+      ],
+      "attacks": [
+        51,
+        40
+      ],
+      "corners": [
+        5,
+        4
+      ]
+    },
+    {
+      "home": 153,
+      "away": 77680,
+      "score": [
+        3,
+        2
+      ],
+      "possession": [
+        49,
+        51
+      ],
+      "target": [
+        6,
+        4
+      ],
+      "attacks": [
+        82,
+        68
+      ],
+      "corners": [
+        6,
+        4
+      ]
+    },
+    {
+      "home": 264,
+      "away": 178,
+      "score": [
+        4,
+        0
+      ],
+      "possession": [
+        47,
+        53
+      ],
+      "target": [
+        8,
+        4
+      ],
+      "attacks": [
+        77,
+        81
+      ],
+      "corners": [
+        8,
+        5
+      ]
+    },
+    {
+      "home": 143,
+      "away": 87942,
+      "score": [
+        2,
+        2
+      ],
+      "possession": [
+        34,
+        66
+      ],
+      "target": [
+        4,
+        6
+      ],
+      "attacks": [
+        53,
+        84
+      ],
+      "corners": [
+        3,
+        5
+      ]
+    }
+  ]
+}

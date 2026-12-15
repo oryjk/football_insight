@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>足球洞察 · 首页设计</title>
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 19v-6m5 6V4m6 15V9m5 10V6" stroke-width="3"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-8v6" stroke-width="2.8"/></symbol>
+</svg>
+<header>
+  <img src="../assets/logo.png" alt=""><b>足球洞察</b><i class="slashes"></i>
+  <span class="capsule" aria-hidden="true"><em>•••</em><i></i></span>
+</header>
+<main>
+  <section class="arena">
+    <div class="match-top">
+      <span><i></i>主队赛况</span>
+      <button data-do="pick"><svg><use href="#swap"/></svg>切换主队</button>
+    </div>
+    <button class="game" data-do="stats">
+      <span class="meta">中超 · 第 30 轮<span></span>11 月 8 日</span>
+      <span id="score"></span>
+      <span class="match-link"><svg><use href="#chart"/></svg>比赛数据<svg><use href="#arrow"/></svg></span>
+    </button>
+  </section>
+  <div class="feed">
+    <section class="news">
+      <div class="heading">
+        <h2>每日电报</h2><time>12/15</time>
+        <button class="listen" data-do="listen"><svg><use href="#sound"/></svg><span>听电报</span></button>
+        <button class="link" data-do="news">全部<svg><use href="#arrow"/></svg></button>
+      </div>
+      <div id="headlines"></div>
+    </section>
+    <a class="values" href="../player-value/?from=home">
+      <span class="speed"></span>
+      <span class="value-title">中超球员身价榜<svg><use href="#arrow"/></svg></span>
+      <span class="lead"><b>400</b> 万欧 <small>克雷桑领跑</small></span>
+      <span class="players"><img src="jiang.png" alt=""><img src="zhang.png" alt=""><img src="crysan.png" alt="克雷桑"></span>
+    </a>
+    <section class="fan">
+      <div class="heading"><h2>球迷主场</h2><span id="club"></span></div>
+      <div class="tools">
+        <button data-do="lineup"><img src="tactic.svg" alt="">排阵容</button>
+        <button data-do="fans"><img src="kit.svg" alt="">球员点赞</button>
+        <button data-do="director"><img src="contract.svg" alt="">我来当总监</button>
+      </div>
+    </section>
+    <section class="round">
+      <div class="heading"><h2>本轮战报</h2><button data-do="round" class="link">全部 8 场<svg><use href="#arrow"/></svg></button></div>
+      <div id="recap"></div>
+    </section>
+    <section class="leaders">
+      <div class="heading"><h2>中超榜单</h2><a class="link" href="../player-value/?from=home#boards">全部榜单<svg><use href="#arrow"/></svg></a></div>
+      <div class="tabs"><button data-do="table" aria-pressed="true">积分榜</button><button data-do="goals" aria-pressed="false">射手榜</button></div>
+      <div id="standings"></div>
+    </section>
+  </div>
+</main>
+<nav>
+  <button data-do="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M2 10 12 2l10 8v11h-7v-7H9v7H2Z" fill="currentColor"/></svg>首页</button>
+  <a href="../player-value/?from=home#boards"><svg viewBox="0 0 24 24"><path d="M5 18v-7m7 7V4m7 14V8M2 22h20" stroke-width="2.6"/></svg>榜赛</a>
+  <button data-do="insight"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="m16 7-2 7-6 3 2-7Z"/></svg>洞察</button>
+  <button data-do="seat"><svg viewBox="0 0 24 24"><path d="M7 14 5 5q0-2 2-2h10q2 0 2 2l-2 9M3 11l2 7h14l2-7M7 18l-1 3m11-3 1 3M8 14h8"/></svg>换座</button>
+  <button data-do="user"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><path d="M3.5 21a8.5 7.4 0 0 1 17 0Z"/></svg>我的</button>
+</nav>
+<dialog aria-labelledby="sheet-title">
+  <div class="bar"><h2 id="sheet-title"></h2><button data-do="close" aria-label="关闭">×</button></div>
+  <div id="body"></div>
+</dialog>
+<script type="module" src="home.js"></script>
+</body>
+</html>
