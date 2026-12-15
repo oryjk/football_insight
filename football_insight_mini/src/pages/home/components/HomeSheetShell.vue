@@ -49,6 +49,7 @@ const emit = defineEmits<{
 .sheet-mask {
   position: fixed;
   inset: 0;
+  bottom: var(--window-bottom, 0px);
   z-index: 40;
   background: rgba(var(--fi-primitive-ink-rgb), 0.36);
   backdrop-filter: blur(8rpx);

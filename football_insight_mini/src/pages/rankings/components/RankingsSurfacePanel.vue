@@ -1,5 +1,5 @@
 <template>
-  <view class="panel ranking-surface">
+  <view class="ranking-surface">
     <view class="surface-anchor" />
     <view class="rankings-controls">
       <FiSegmented :model-value="scope" :items="scopeItems" aria-label="榜单类型" @update:model-value="onScopeChange" />
@@ -114,6 +114,10 @@ async function focusValues() {
   if (!instance) return
   selectedSlugs.player = VALUE_SLUG
   await nextTick()
+  // #ifdef H5
+  // 等 switchTab 恢复缓存页的滚动位置后再测量锚点。
+  await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+  // #endif
   const query = uni.createSelectorQuery().in(instance)
   query.select('.surface-anchor').boundingClientRect()
   query.selectViewport().scrollOffset(() => {})
@@ -204,14 +208,6 @@ async function centerActiveCategory(): Promise<void> {
 </script>
 
 <style scoped lang="css">
-.panel {
-  background: rgba(255, 255, 255, 0.94);
-  border-radius: var(--fi-component-panel-radius);
-  padding: var(--fi-space-20);
-  border: var(--fi-border-card);
-  box-shadow: var(--fi-shadow-card);
-}
-
 .rankings-controls {
   display: grid;
   gap: var(--fi-space-14);
@@ -266,7 +262,12 @@ async function centerActiveCategory(): Promise<void> {
   text-align: center;
 }
 
+/* 身价弹层基于视窗定位，避开全局 .panel 入场动画保留的 transform。 */
 .ranking-surface {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: var(--fi-component-panel-radius);
+  border: var(--fi-border-card);
+  box-shadow: var(--fi-shadow-card);
   position: relative;
   display: grid;
   gap: var(--fi-space-22);
@@ -274,7 +275,7 @@ async function centerActiveCategory(): Promise<void> {
   padding: var(--fi-space-20);
   overflow: hidden;
 }
-.surface-anchor { position: absolute; top: calc(0rpx - var(--fi-brand-nav-height) - var(--fi-space-16)); height: 1rpx; width: 1rpx; }
+.surface-anchor { position: absolute; bottom: calc(100% + var(--fi-brand-nav-height) + var(--fi-space-16)); height: 1rpx; width: 1rpx; }
 
 .ranking-surface__body {
   min-width: 0;
