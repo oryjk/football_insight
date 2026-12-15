@@ -91,6 +91,7 @@
       <text>{{ presets[style].name }}　{{ style+1 }} / {{ presets.length }}</text>
       <button aria-label="下一个样式" @tap="select((style+1)%presets.length)">›</button>
     </view>
+    <view class="caption">同题挑战 30 天内有效 · 轻触海报查看大图</view>
     <template #footer>
       <view class="actions">
         <!-- #ifdef MP-WEIXIN -->

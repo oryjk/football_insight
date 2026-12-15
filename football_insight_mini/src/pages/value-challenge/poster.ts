@@ -1,57 +1,93 @@
 import type { Round } from '../../types/valueChallenge'
 import { labels } from './helpers'
 
-// Canvas artwork palettes, independent of page theme.
+// 海报画布只负责可变的文字、球员和微信码。原画按索引从 MinIO 加载。
 export const presets = [
-  { name:'夜场绿茵', bg:'#061727', panel:'#14344b', ink:'#ffffff', accent:'#c1fc39', soft:'#bfd2e2' },
-  { name:'蓉城红', bg:'#6e0b22', panel:'#9f1731', ink:'#fff9f0', accent:'#ffdc91', soft:'#ffe3db' },
-  { name:'蓝白看台', bg:'#e1edff', panel:'#c9dcfc', ink:'#0b2145', accent:'#154eb9', soft:'#304d77' },
+  { name:'凌空', bg:'#05101b', accent:'#cbff39', soft:'#bed0d4' },
+  { name:'锦城', bg:'#150e1d', accent:'#ffcf80', soft:'#ebcfc4' },
+  { name:'破浪', bg:'#020f26', accent:'#83e6ff', soft:'#bad5ee' },
 ]
 export const poster = { canvasId:'challenge-poster', width:750, height:1120 }
 export const card = { canvasId:'challenge-card', width:750, height:600 }
 export type Result = Round & { score:number; longest:number }
+export interface Artwork { path:string; width:number; height:number }
 
 export function drawChallenge(ctx:UniApp.CanvasContext, game:Result, style:number,
-  faces:string[], kind:'card'|'poster', codePath='') {
+  faces:string[], kind:'card'|'poster', codePath:string, art:Artwork) {
   if (kind==='poster' && !codePath) throw Error('缺少小程序码')
+  if (!art?.path || !art.width || !art.height) throw Error('底图未就绪')
   const theme=presets[style]
   const full=kind==='poster'
   const h=full?poster.height:card.height
-  function rect(x:number,y:number,w:number,height:number,fill:string) {
-    ctx.setFillStyle(fill);ctx.fillRect(x,y,w,height)
+  const white='#ffffff'
+  const text=(value:string,x:number,y:number,size:number,color=white,bold=true,limit=690)=>{
+    ctx.font=(bold?'bold ':'')+size+'px sans-serif'
+    let width=ctx.measureText(value).width
+    if(width>limit) {
+      ctx.font=(bold?'bold ':'')+Math.floor(size*limit/width)+'px sans-serif'
+      width=ctx.measureText(value).width
+    }
+    ctx.setTextAlign('left')
+    ctx.setFillStyle(color)
+    ctx.fillText(value,x,y)
+    return width
   }
-  function text(value:string,x:number,y:number,size:number,color=theme.ink,align:'left'|'center'|'right'='center') {
-    ctx.setTextAlign(align);ctx.setFillStyle(color);ctx.setFontSize(size);ctx.fillText(value,x,y)
+  const tilted=(s:string,x:number,y:number,size:number,color:string)=>{
+    ctx.save()
+    ctx.setTransform(1,0,-0.13,1,x,y)
+    const width=text(s,0,0,size,color)
+    ctx.restore()
+    return width
   }
-  rect(0,0,750,h,theme.bg)
+  const veil=(start:number,end:number,from:string,to:string)=>{
+    const grad=ctx.createLinearGradient(0,start,0,end)
+    grad.addColorStop(0,from);grad.addColorStop(1,to)
+    ctx.setFillStyle(grad);ctx.fillRect(0,start,750,end-start)
+  }
+  const disc=(x:number,y:number,r:number)=>{
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2)
+    ctx.setFillStyle(white);ctx.fill()
+  }
+  const scale=Math.max(750/art.width,1120/art.height)
+  ctx.drawImage(art.path,(750-art.width*scale)/2,full||style===0?0:-86,art.width*scale,art.height*scale)
+  veil(0,150,'rgba(1,6,16,0.72)','rgba(1,6,16,0)')
+  veil(full?385:245,h,'rgba(2,7,17,0)',theme.bg)
   ctx.save()
-  ctx.translate(640,0);ctx.rotate(Math.PI/7)
-  for(let i=0;i<3;i++)rect(i*54,-350,32,1250,theme.panel)
+  ctx.setTransform(1,0,-0.36,1,50,43)
+  ctx.setFillStyle(theme.accent)
+  for(let i=0;i<3;i++)ctx.fillRect(i*13,0,8,27)
   ctx.restore()
-  for(let i=0;i<3;i++) rect(42+13*i,41,7,28,theme.accent)
-  text('足球洞察',94,68,30,theme.ink,'left')
-  text(labels[game.mode],708,68,28,theme.soft,'right')
-  text('中超身价挑战',375,full?163:138,full?61:48)
-  text(game.score+' / '+game.pairs.length,375,full?325:262,full?146:110,theme.accent)
-  if (full)text('我答对了 '+game.score+' 题　·　最长连对 '+game.longest+' 题',375,390,33,theme.soft)
-  const cy=full?616:422
-  text('第一题，谁的身价更高？',375,cy-(full?132:111),full?40:32)
-  text('VS',375,cy+14,46,theme.accent)
+  tilted('足球洞察',94,70,31,white)
+  if(full)text('懂 球 挑 战',558,68,26,white,true,150)
+  const title=game.mode==='club'?game.pairs[0][0].team_name:labels[game.mode]
+  if(!full){
+    veil(320,600,"rgba(2,7,17,0)",theme.bg)
+    text(title+'   /   中超身价挑战',42,436,32,theme.accent)
+    const n=tilted(game.score+' / '+game.pairs.length,38,556,106,white)
+    text('来答同一套题 ›',80+n,541,40,white,true,625-n)
+    return
+  }
+  veil(465,810,"rgba(2,7,17,0)","rgba(2,7,17,0.65)")
+  veil(810,h,"rgba(2,7,17,0.65)","rgba(2,7,17,0)")
+  text('中 超 身 价 挑 战     /     '+title,43,622,31,white,true,660)
+  const w=tilted(String(game.score).padStart(2,'0'),32,806,186,theme.accent)
+  tilted('/ '+game.pairs.length,w+65,798,77,white)
+  text('最长连对',535,714,29,theme.soft)
+  text(game.longest+' 题',535,785,56,white,true,174)
+  ctx.setFillStyle('rgba(255,255,255,0.28)');ctx.fillRect(43,849,664,2)
+  text('第一题，谁的身价更高？',43,918,35,white,true,423)
   game.pairs[0].forEach((player,i)=>{
-    const x=i?553:197,r=full?94:74
-    ctx.save();ctx.beginPath();ctx.arc(x,cy,r,0,Math.PI*2);ctx.clip()
-    rect(x-r,cy-r,2*r,2*r,'#ffffff')
-    if(faces[i])ctx.drawImage(faces[i],x-r,cy-r,2*r,2*r)
-    else text(player.player_name.slice(0,1),x,cy+24,72,'#061727')
+    const x=i?291:77,y=983
+    ctx.save();disc(x,y,32);ctx.clip()
+    if(faces[i])ctx.drawImage(faces[i],x-32,y-32,64,64)
+    else text(player.player_name.slice(0,1),x-16,y+12,32,theme.bg)
     ctx.restore()
     const chars=Array.from(player.player_name)
-    text(chars.length>8?chars.slice(0,7).join('')+'…':player.player_name,x,cy+r+48,34)
-    if(full)text(player.team_name,x,cy+r+88,26,theme.soft)
+    text(chars.length>5?chars.slice(0,4).join('')+'…':player.player_name,x+44,y+10,28,white,true,130)
   })
-  if(!full) {text('点开卡片，和我答同一套题',375,582,27,theme.soft);return}
-  rect(0,844,750,276,'#ffffff')
-  text('微信扫码，挑战我的成绩',42,955,36,'#061727','left')
-  text('长按识别小程序码 · 同题挑战',42,1010,27,'#536579','left')
-  text('分享后 30 天内有效',42,1060,24,'#536579','left')
-  ctx.drawImage(codePath,492,873,218,218)
+  text('长按识别小程序码，和我答同一套题',44,1070,25,theme.accent,true,435)
+  // 保留完整方形白底，避免裁掉小程序码右下角标识。
+  ctx.setFillStyle(white)
+  ctx.fillRect(499,877,208,208)
+  ctx.drawImage(codePath,505,883,196,196)
 }

@@ -40,6 +40,7 @@ button::after { border:0; }
 .waiting .secondary { flex:none; }
 .themes { justify-content:center; font-size:var(--fi-font-26); }
 .themes button { padding:0 var(--fi-space-28); font-size:var(--fi-font-44); margin:0; background:transparent; }
-.actions { gap:var(--fi-space-10); }
+.actions { width:100%; gap:var(--fi-space-10); }
 .actions button { flex:1; margin:0; padding:var(--fi-space-22) 0; font-size:var(--fi-font-24); }
 .actions button[disabled] { opacity:var(--fi-opacity-pressed); }
+.caption { text-align:center; font-size:var(--fi-font-22); color:var(--fi-color-text-muted); }

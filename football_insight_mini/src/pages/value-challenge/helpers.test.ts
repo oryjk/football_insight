@@ -45,12 +45,13 @@ test('re-share uses new answers, same order, score and streak',()=>{
 })
 test('every poster includes code, card does not, missing code blocks export',()=>{
   const game={...makeRound(pool,'league',0),score:9,longest:5}
+  const art={path:"art.jpg",width:1024,height:1536}
   const calls:string[]=[]
-  const ctx=new Proxy({}, {get:(_,key)=> (path:string)=>{if(key==='drawImage')calls.push(path)}}) as UniApp.CanvasContext
-  expect(()=>drawChallenge(ctx,game,0,[],'poster')).toThrow()
+  const ctx=new Proxy({}, {get:(_,key)=> (path:string)=>{if(key==="drawImage"&&path!==art.path)calls.push(path);return {width:80,addColorStop:()=>{}}}}) as UniApp.CanvasContext
+  expect(()=>drawChallenge(ctx,game,0,[],'poster',"",art)).toThrow()
   presets.forEach((_,i)=>{
-    drawChallenge(ctx,game,i,[],'card')
-    drawChallenge(ctx,game,i,[],'poster','code.png')
+    drawChallenge(ctx,game,i,[],'card',"",art)
+    drawChallenge(ctx,game,i,[],'poster','code.png',art)
   })
   expect(calls).toEqual(presets.map(()=>'code.png'))
 })

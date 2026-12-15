@@ -2,17 +2,30 @@ import { computed, getCurrentInstance, nextTick, onScopeDispose, ref } from 'vue
 import { getChallengeCode, publishChallenge } from '../../api/valueChallenge'
 import type { Submission } from '../../types/valueChallenge'
 import { exportCanvasToTempFile, flushCanvas, materializePosterCode, savePosterWithPermission } from '../../utils/canvasPoster'
-import { avatarThumbUrl } from '../../utils/avatarThumb'
+import { CHALLENGE_BACKGROUNDS } from '../../config/assets'
+import { avatarCandidates } from '../../utils/avatarThumb'
 import { extractApiErrorMessage } from '../../utils/apiError'
 import { validCode } from './helpers'
-import { card, drawChallenge, poster, presets, type Result } from './poster'
+import { card, drawChallenge, poster, presets, type Artwork, type Result } from './poster'
 
-function image(src:string):Promise<string> {
+function image(src:string,timeout=3500):Promise<Artwork|null> {
   return new Promise(resolve=>{
-    if(!src) return resolve('')
-    const timer=setTimeout(()=>resolve(''),3500)
-    uni.getImageInfo({src,success:r=>{clearTimeout(timer);resolve(r.path)}, fail:()=>{clearTimeout(timer);resolve('')}})
+    if(!src) return resolve(null)
+    const timer=setTimeout(()=>resolve(null),timeout)
+    uni.getImageInfo({src,success:r=>{
+      clearTimeout(timer)
+      resolve(r.path&&r.width>0&&r.height>0?r:null)
+    }, fail:()=>{clearTimeout(timer);resolve(null)}})
   })
+}
+
+async function portrait(url:string|null){
+  const candidates=avatarCandidates(url,240)
+  for(let i=0;i<candidates.length;i++){
+    const result=await image(candidates[i],2000)
+    if(result)return result.path
+  }
+  return ''
 }
 
 function environment() {
@@ -30,6 +43,15 @@ export function useChallengeShare(){
   const current=computed(()=>posters.value[style.value]||'')
   const cover=computed(()=>cards.value[style.value]||'')
   let revision=0, faces:string[]|undefined, game:Result|undefined, input:Submission|undefined
+  const artwork=new Map<number,Artwork>()
+  async function background(style:number) {
+    const cached=artwork.get(style)
+    if(cached)return cached
+    const art=await image(CHALLENGE_BACKGROUNDS[style],9000)
+    if(!art)throw Error('海报背景加载失败')
+    artwork.set(style,art)
+    return art
+  }
   let queue=Promise.resolve()
   let miniCode:Awaited<ReturnType<typeof getChallengeCode>>|undefined
 
@@ -40,11 +62,11 @@ export function useChallengeShare(){
   }
   onScopeDispose(clear)
 
-  async function render(result:Result,theme:number,photos:string[],kind:'poster'|'card',path=''){
+  async function render(result:Result,theme:number,photos:string[],art:Artwork,kind:'poster'|'card',path=''){
     const spec=kind==='poster'?poster:card
     await nextTick()
     const ctx=uni.createCanvasContext(spec.canvasId,instance)
-    drawChallenge(ctx,result,theme,photos,kind,path)
+    drawChallenge(ctx,result,theme,photos,kind,path,art)
     await flushCanvas(ctx)
     return exportCanvasToTempFile({...spec,fileType:'png',instance})
   }
@@ -65,14 +87,17 @@ export function useChallengeShare(){
           code.value=data.code
         }
         if(!faces){
-          const loaded=await Promise.all(result.pairs[0].map(p=>image(avatarThumbUrl(p.avatar_url,240))))
+          const loaded=await Promise.all(result.pairs[0].map(p=>portrait(p.avatar_url)))
           if(!active())return
           faces=loaded
         }
         while(active()&&!current.value){
           const theme=style.value
+          const art=await background(theme)
+          if(!active())return
+          if(theme!==style.value)continue
           if(!cards.value[theme]){
-            const url=await render(result,theme,faces,'card').catch(()=>'')
+            const url=await render(result,theme,faces,art,'card').catch(()=>'')
             if(!active())return
             cards.value[theme]=url
           }
@@ -88,7 +113,7 @@ export function useChallengeShare(){
             if(!await image(local.path))throw Error('小程序码加载失败')
             // #endif
             if(!active())return
-            const url=await render(result,theme,faces,'poster',local.path)
+            const url=await render(result,theme,faces,art,'poster',local.path)
             if(!active())return
             posters.value[theme]=url
           } finally {local.cleanup()}

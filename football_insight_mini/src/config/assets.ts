@@ -20,3 +20,10 @@ export const SEASON_RECAP_POSTER_BACKGROUNDS = {
   dark: `${publicAssetOrigin}/minio/football-insight/static/season-recap/poster-dark-v2.jpg`,
   light: `${publicAssetOrigin}/minio/football-insight/static/season-recap/poster-light-v2.jpg`,
 } as const
+
+// 与挑战分享面板的「凌空、锦城、破浪」一一对应。仅在用户选择该款时加载。
+export const CHALLENGE_BACKGROUNDS = [
+  `${publicAssetOrigin}/minio/football-insight/static/value-challenge/volley-e1adb437c7ff.jpg`,
+  `${publicAssetOrigin}/minio/football-insight/static/value-challenge/phoenix-333119d04f83.jpg`,
+  `${publicAssetOrigin}/minio/football-insight/static/value-challenge/wave-30a1b2af35fb.jpg`,
+] as const
