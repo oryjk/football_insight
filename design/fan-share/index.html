@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>中超身价挑战 · 足球洞察分享预览</title>
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<nav aria-label="切换原型">
+  <a href="./" aria-current="page">身价挑战</a><a href="team.html">蓉城三人组</a>
+  <button id="reset">重来 ↻</button>
+</nav>
+<main aria-live="polite">正在读取球员资料…</main>
+<script type="module">
+import { player, face, sendCard, show, action, compare, date, reset } from './preview.js'
+
+// 同一张卡片固定三道题和估值日期。示例好友答对第 1、3 题。
+const questions = [
+  [[184911,580152], '成都蓉城 · 本土球员', '胡荷韬本赛季有 43 次拦截，韦世豪有 76 次射门。你更看重哪项表现？'],
+  [[209273,456290], '中超 · 射手对决', '奥斯卡进了 23 球，比克雷桑多 3 球。进球更多，身价也未必更高。'],
+  [[198252,204211], '成都蓉城 · 外援', '费利佩打进 18 球，罗慕洛送出 69 次关键传球。你会把赛季最佳给谁？']
+]
+const pair = i => questions[i][0].map(player)
+const correct = (i, id) => player(id).value === Math.max(...pair(i).map(p => p.value))
+const score = ids => ids.filter((id,i) => correct(i,id)).length
+let friend, answers
+function invite(ids, mine = false) {
+  const n = score(ids)
+  const title = n === 3 ? '我三题全对！看你能不能打个平手？' : '中超身价我猜对 '+n+'/3，能赢我吗？'
+  sendCard({
+    mine, title, people:pair(0), label:'中超身价挑战', text:'韦世豪和胡荷韬，谁的身价更高？',
+    start:() => {friend=ids; answers=[]; question()},
+    back: mine ? result : null
+  })
+}
+function question(choice) {
+  const i = answers.length
+  const locked = choice !== undefined
+  const players = pair(i)
+  const win = locked && correct(i,choice)
+  const item = p => `<button data-id="${p.id}" class="candidate ${locked && correct(i,p.id)?'best':''}" ${locked?'disabled':''}>
+    ${face(p)}<b>${p.name}</b><small>${p.club} · ${p.age} 岁</small>
+    <strong>${locked ? p.value/10000+' 万欧' : '选他'}</strong>
+    ${p.id === choice ? '<em>我选的</em>' : ''}
+  </button>`
+  show(`<header>中超身价挑战 <i>0${i+1} / 03</i></header>
+    <div class="progress">${questions.map((_,k)=>`<span class="${k<=i?'lit':''}"></span>`).join('')}</div>
+    <h1>谁的身价更高？</h1><p>${questions[i][1]}</p>
+    <div class="duel">${players.map(item).join('')}<i>VS</i></div>
+    ${locked ? `<aside><b>${win?'猜对了！':'这题猜错了'} · 相差 ${Math.abs(players[0].value-players[1].value)/10000} 万欧</b>
+      <p>${questions[i][2]}</p></aside>${action(i===2?'和好友比成绩':'下一题')}`
+      : `<aside>好友答对了 ${score(friend)} 道，你能答对几道？<p>点球员看答案。共 3 题，无需登录。</p></aside>`}
+    <footer>德转估值 · ${date} 快照 · 非实际转会费</footer>`)
+  document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>question(Number(b.dataset.id)))
+  if(locked) document.querySelector('.action').onclick=()=>{
+    answers.push(choice)
+    if(answers.length===3)result()
+    else question()
+  }
+}
+function result(){
+  const difference=score(answers)-score(friend)
+  const line=i=>`<article><b>0${i+1}</b>${[answers,friend].map(ids=>`<span>${player(ids[i]).name} <strong>${correct(i,ids[i])?'✓':'×'}</strong></span>`).join('')}</article>`
+  show(`<header>中超身价挑战 <i>FT</i></header>
+    <h1>${difference===0?'打成平手！':difference>0?'这轮你赢了！':'好友赢了这轮'}</h1>
+    ${compare(score(answers),score(friend))}
+    <section>${questions.map((_,i)=>line(i)).join('')}</section>
+    <p>✓ 猜对　× 猜错　·　${date} 身价快照</p>
+    ${action('拿我的成绩挑战好友')}
+    <a class="more" href="../player-value/">查看中超身价榜 ↗</a>
+    <footer>下期预告 · 谁是中超本土射手王？</footer>`)
+  document.querySelector('.action').onclick=()=>invite(answers,true)
+}
+reset(()=>invite([580152,456290,198252]))
+</script>
+</body>
+</html>

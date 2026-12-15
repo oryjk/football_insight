@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>蓉城三人组 · 足球洞察分享预览</title>
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<nav aria-label="切换原型">
+  <a href="./">身价挑战</a><a href="team.html" aria-current="page">蓉城三人组</a>
+  <button id="reset">重来 ↻</button>
+</nav>
+<main aria-live="polite">正在读取球员资料…</main>
+<script type="module">
+import { player, face, sendCard, show, action, reset } from './preview.js'
+
+const shortlist = [
+  [204211,'18 进球'], [198252,'69 关键传球'], [184911,'31 射正'],
+  [580152,'43 拦截'], [113495,'63 扑救'], [8107740,'130 解围']
+]
+let friend, picks
+function invite(ids,mine=false){
+  sendCard({
+    mine, title:'蓉城这赛季，咱俩的前三能重合几个？',
+    people:ids.map(player), label:'2026 · 成都蓉城', text:'我的赛季三人组',
+    start:()=>{friend=ids; picks=[]; pick()},
+    back:mine?result:null
+  })
+}
+function pick(focus){
+  const full=picks.length===3
+  function tile([id, stat]){
+    const p=player(id), active=picks.includes(id)
+    return `<button class="candidate" data-id="${id}" aria-pressed="${active}" ${full&&!active?'disabled':''}>
+      ${face(p)}<b>${p.name}</b><small>${stat}</small>${active?'<em>✓</em>':''}</button>`
+  }
+  show(`<header>成都蓉城 · 2026 <i>${picks.length} / 3</i></header>
+    <h1>谁是你的赛季最佳？</h1><p>本期六位候选，选出你最认可的三人。</p>
+    <div class="grid">${shortlist.map(tile).join('')}</div>
+    ${action(full?'对比我和好友的选择':'还差 '+(3-picks.length)+' 人',!full)}
+    <p>${full?'再点一次已选球员可以换人。':'选完就能比，无需登录。'}</p>
+    <footer>球迷个人选择 · 仅作对比，不计入转会投票</footer>`)
+  document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
+    const id=Number(b.dataset.id)
+    if(picks.includes(id))picks=picks.filter(x=>x!==id)
+    else if(!full)picks.push(id)
+    pick(id)
+  })
+  if(focus)document.querySelector('[data-id="'+focus+'"]').focus({preventScroll:true})
+  document.querySelector('.action').onclick=result
+}
+function result(){
+  const same=picks.filter(id=>friend.includes(id))
+  const row=(label,ids)=>`<section class="group"><b>${label}</b><div class="people">${ids.map(id=>{
+    const p=player(id)
+    return `<span>${face(p)}${p.name}</span>`
+  }).join('')}</div></section>`
+  show(`<header>2026 · 成都蓉城 <i>3 / 3</i></header>
+    <h1>${['一个都没撞上！','咱俩只看中了同一个人','咱俩就差一个人！','三个人全一样！'][same.length]}</h1>
+    ${same.length?row('共同选择',same):''}
+    ${same.length<3?row('我选了',picks.filter(id=>!same.includes(id)))+row('好友选了',friend.filter(id=>!same.includes(id))):''}
+    <aside>${same.length===3?'如果只能留一个当队长，你会选谁？':'如果你当主教练，首发名单上第一个写谁？'}</aside>
+    ${action('晒我的三人组')}<button class="more">重新选人</button>
+    <footer>下期预告 · 你心中的蓉城最佳拍档</footer>`)
+  document.querySelector('.action').onclick=()=>invite(picks,true)
+  document.querySelector('.more').onclick=()=>pick()
+}
+reset(()=>invite([204211,198252,580152]))
+</script>
+</body>
+</html>

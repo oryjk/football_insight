@@ -79,6 +79,8 @@ football_insight/
 
 ## 设计预览
 
+球迷群分享原型可体验[中超身价挑战](http://172.16.60.233/football-design/fan-share/)和[蓉城三人组](http://172.16.60.233/football-design/fan-share/team.html)。使用示例好友记录，支持模拟下一位好友打开，不会发送微信消息。详见[分享与回访设计](docs/fan-share-design.md)。
+
 [内网设计入口](http://172.16.60.233/football-design/) 从小程序首页开始预览。点击「每日电报」下方的身价卡片，或从「榜赛 → 球员榜 → 身价」进入[中超球员身价榜](http://172.16.60.233/football-design/player-value/)。预览使用静态快照，不需要登录，不会写入业务数据。
 
 设计稿放在 `design/<功能名>/`，使用相对路径引用资源，在 `design/index.html` 提供入口。local233 网关 `~/services/betalpha-internal-gateway/` 的 Compose 将 `design/` 只读挂载到 `/usr/share/nginx/football-design/`，Nginx 通过 `/football-design/` 提供访问。目录中的修改会直接在内网生效，只放可分享的静态文件。
