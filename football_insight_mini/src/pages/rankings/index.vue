@@ -9,6 +9,8 @@
         <RankingsContent
           ref="rankingsContentRef"
           :embedded="true"
+          :value-request="valueRequest"
+          @value-lock="valueLocked = $event"
           @page-scroll-lock-change="handlePageScrollLockChange"
         />
       </view>
@@ -21,6 +23,7 @@
 
 <script setup lang="ts">
 import { buildSharePath } from '../../utils/shareSource'
+import { takePlayerValueIntent } from '../../utils/playerValues'
 import { useNavigationLayout } from '../../composables/useNavigationLayout'
 import { computed, nextTick, ref } from 'vue'
 import { onLoad, onShareAppMessage, onShow } from '@dcloudio/uni-app'
@@ -45,7 +48,9 @@ const visibleSections = computed<Array<'rankings' | 'matches'>>(() => {
 const rankingsContentRef = ref<InstanceType<typeof RankingsContent> | null>(null)
 const pendingSharedPosterSlug = ref<string | null>(null)
 const pageScrollLocked = ref(false)
-const pageLockStyle = computed(() => pageScrollLocked.value ? 'overflow: hidden;' : '')
+const valueRequest = ref(0)
+const valueLocked = ref(false)
+const pageLockStyle = computed(() => pageScrollLocked.value || valueLocked.value ? 'overflow: hidden;' : 'overflow: visible;')
 
 async function openPendingSharedPoster(): Promise<void> {
   if (!pendingSharedPosterSlug.value) {
@@ -68,6 +73,7 @@ onLoad((query) => {
 })
 
 onShow(() => {
+  if (takePlayerValueIntent()) valueRequest.value++
   void refreshLayout()
 })
 

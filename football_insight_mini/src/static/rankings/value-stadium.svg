@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 172" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#bfd7ff" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#cde5ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="stand" x2="0" y2="1">
+      <stop stop-color="#c7d0db" stop-opacity=".18"/>
+      <stop offset=".65" stop-color="#9ba2b5" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="crowd" width="11" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#fff" opacity=".21"/>
+      <circle cx="5" cy="6" r="1" fill="#fff" opacity=".12"/>
+    </pattern>
+    <g id="side">
+      <path d="M0 8L38 18L141 149H0Z" fill="url(#beam)"/>
+      <path d="M0 0L63 18" stroke="#f9fbff" stroke-width="30" opacity=".04"/>
+      <path d="M0 6L54 21" stroke="#cbdcf6" stroke-dasharray="4 2" stroke-width="4" opacity=".6"/>
+      <path d="M0 10L54 25" stroke="#fff" stroke-dasharray="4 2" stroke-width="2" opacity=".5"/>
+    </g>
+  </defs>
+  <use href="#side"/>
+  <use href="#side" transform="translate(350 0) scale(-1 1)"/>
+  <path d="M-8 41Q175 120 358 41V126H-8Z" fill="url(#stand)"/>
+  <path d="M-8 41Q175 120 358 41V90Q175 150 -8 90Z" fill="url(#crowd)"/>
+  <path d="M-8 41Q175 120 358 41M-8 65Q175 137 358 65" stroke="#d1dcff" stroke-opacity=".18" stroke-width="2" fill="none"/>
+  <path d="M0 145Q175 120 350 145V172H0Z" fill="#000" opacity=".11"/>
+</svg>

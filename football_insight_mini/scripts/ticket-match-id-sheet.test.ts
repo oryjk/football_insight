@@ -15,7 +15,9 @@ const js = ts.transpileModule(compiled.content, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText
 const componentExports: any = {}
-new Function('require', 'exports', js)(createRequire(filename), componentExports)
+const requireFromSheet = createRequire(filename)
+new Function('require', 'exports', js)((id: string) =>
+  id.endsWith('/FiBackIntercept.vue') ? { __esModule: true, default: () => null } : requireFromSheet(id), componentExports)
 type HostNode = { text: string; children: HostNode[]; props: Record<string, any>; parent?: HostNode }
 const node = (text = ''): HostNode => ({ text, children: [], props: {} })
 const renderer = createRenderer<HostNode, HostNode>({

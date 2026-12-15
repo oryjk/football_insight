@@ -1,5 +1,6 @@
 <template>
   <view class="panel ranking-surface">
+    <view class="surface-anchor" />
     <view class="rankings-controls">
       <FiSegmented :model-value="scope" :items="scopeItems" aria-label="榜单类型" @update:model-value="onScopeChange" />
 
@@ -21,7 +22,8 @@
       </view>
     </view>
 
-    <view :key="bodyKey" class="ranking-surface__body" :class="`ranking-surface__body--${enterMotion}`">
+    <slot v-if="scope === 'player' && effectiveSlug === VALUE_SLUG" />
+    <view v-else :key="bodyKey" class="ranking-surface__body" :class="`ranking-surface__body--${enterMotion}`">
     <RankingsTeamList
       v-if="scope === 'team' && activeTeamCategory"
       :active-team-category="activeTeamCategory"
@@ -44,7 +46,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, getCurrentInstance, nextTick, reactive, ref, watch } from 'vue'
+import { computed, getCurrentInstance, nextTick, onMounted, reactive, ref, watch } from 'vue'
+import { VALUE_SLUG } from '../../../utils/playerValues'
 import type {
   PlayerRankingCategory,
   PlayerRankingEntry,
@@ -69,6 +72,8 @@ const props = defineProps<{
   scope: 'team' | 'player'
   standingsRankingMode: StandingsRankingMode
   activeCategorySlug: string
+  valueRequest?: number
+  focusRequest?: number
 }>()
 
 const emit = defineEmits<{
@@ -95,14 +100,32 @@ const categoryScrollLeft = ref(0)
 const teamCategories = computed<TeamRankingCategory[]>(() => props.rankings.team_categories ?? [])
 const playerCategories = computed<PlayerRankingCategory[]>(() => props.rankings.player_categories ?? [])
 const standingsTables = computed<StandingsTable[]>(() => props.rankings.standings_tables ?? [])
-const categoryOptions = computed(() =>
-  props.scope === 'team'
-    ? teamCategories.value.map((item) => ({ slug: item.slug, label: item.label }))
-    : playerCategories.value.map((item) => ({ slug: item.slug, label: item.label })),
-)
+const categoryOptions = computed(() => {
+  const categories = props.scope === 'team' ? teamCategories.value : playerCategories.value
+  const options = categories.map(({ slug, label }) => ({ slug, label }))
+  if (props.scope === 'player') options.splice(2, 0, { slug: VALUE_SLUG, label: '身价' })
+  return options
+})
 // Each scope owns its selection: team and player categories can share slugs (e.g. goals), so the
 // parent's single slug cannot tell which scope it belongs to right after a switch.
-const selectedSlugs = reactive<Record<'team' | 'player', string>>({ team: '', player: '' })
+const selectedSlugs = reactive<Record<'team' | 'player', string>>({ team: '', player: props.activeCategorySlug === VALUE_SLUG ? VALUE_SLUG : '' })
+// 从首页进入时只定位一次，刷新榜单数据时保留用户滚动位置。
+async function focusValues() {
+  if (!instance) return
+  selectedSlugs.player = VALUE_SLUG
+  await nextTick()
+  const query = uni.createSelectorQuery().in(instance)
+  query.select('.surface-anchor').boundingClientRect()
+  query.selectViewport().scrollOffset(() => {})
+  query.exec(([anchor, viewport]) => {
+    if (anchor && viewport && props.scope === 'player' && effectiveSlug.value === VALUE_SLUG) {
+      uni.pageScrollTo({ scrollTop: Math.max(0, viewport.scrollTop + anchor.top), duration: 0 })
+    }
+  })
+}
+onMounted(() => { if (props.valueRequest && props.activeCategorySlug === VALUE_SLUG) void focusValues() })
+watch(() => props.valueRequest, request => { if (request) void focusValues() })
+watch(() => props.focusRequest, () => { void focusValues() })
 const effectiveSlug = computed(() => {
   const options = categoryOptions.value
   const selected = selectedSlugs[props.scope]
@@ -244,12 +267,14 @@ async function centerActiveCategory(): Promise<void> {
 }
 
 .ranking-surface {
+  position: relative;
   display: grid;
   gap: var(--fi-space-22);
   width: 100%;
   padding: var(--fi-space-20);
   overflow: hidden;
 }
+.surface-anchor { position: absolute; top: calc(0rpx - var(--fi-brand-nav-height) - var(--fi-space-16)); height: 1rpx; width: 1rpx; }
 
 .ranking-surface__body {
   min-width: 0;

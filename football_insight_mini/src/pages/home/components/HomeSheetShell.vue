@@ -1,6 +1,6 @@
 <template>
-  <view class="sheet-mask" :class="{ 'sheet-mask--animated': animated }" @tap="emit('close')">
-    <view class="sheet-card" :class="{ 'sheet-card--animated': animated }" @tap.stop>
+  <view v-if="visible" class="sheet-mask" :class="{ 'sheet-mask--animated': animated }" @touchmove.stop.prevent @tap="emit('close')">
+    <view class="sheet-card" :class="{ 'sheet-card--animated': animated }" @tap.stop @touchmove.stop>
       <view class="section-heading">
         <view class="section-heading__copy">
           <text v-if="kicker" class="section-kicker">{{ kicker }}</text>
@@ -21,8 +21,8 @@
       </view>
       <slot />
     </view>
-    <FiBackIntercept @leave="emit('close')" />
   </view>
+  <FiBackIntercept :active="visible" @leave="emit('close')" />
 </template>
 
 <script setup lang="ts">
@@ -35,8 +35,9 @@ withDefaults(
     title?: string
     closable?: boolean
     animated?: boolean
+    visible?: boolean
   }>(),
-  { kicker: '', title: '', closable: true, animated: false },
+  { kicker: '', title: '', closable: true, animated: false, visible: true },
 )
 
 const emit = defineEmits<{

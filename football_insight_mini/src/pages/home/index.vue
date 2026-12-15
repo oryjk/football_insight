@@ -13,6 +13,7 @@
           <view v-else-if="errorMessage && hasVisibleOverviewBlock" class="state-card state-card--error">
             <text>{{ errorMessage }}</text>
           </view>
+          <HomeValueEntry v-if="!isBlockVisible('daily_topics')" :players="valuePreview" @open="openPlayerValues" />
           <template v-for="block in visibleBlocks" :key="block.key">
             <FiLayoutBlock v-if="block.key === 'daily_topics'" :background-image-url="block.background_image_url">
               <HomeDailyTopics
@@ -70,6 +71,7 @@
             <FiLayoutBlock v-else-if="block.key === 'top_scorers' && overview" :background-image-url="block.background_image_url">
               <HomeRankingPanel title="射手榜" :players="scorers" @select-match="showScorerMatch" />
             </FiLayoutBlock>
+            <HomeValueEntry v-if="block.key === 'daily_topics'" :players="valuePreview" @open="openPlayerValues" />
           </template>
         </template>
       </view>
@@ -99,7 +101,7 @@
     />
 
     <HomeFavoriteTeamSheet
-      v-if="favoriteTeamSheetVisible"
+      :visible="favoriteTeamSheetVisible"
       :teams="supportTeams"
       :selected-team-id="selectedFavoriteTeamId"
       @change="selectedFavoriteTeamId = $event"
@@ -115,7 +117,11 @@
 import { buildSharePath, buildShareQuery } from '../../utils/shareSource'
 import { useNavigationLayout } from '../../composables/useNavigationLayout'
 import { computed, ref, watch } from 'vue'
-import { onShareAppMessage, onShareTimeline, onShow } from '@dcloudio/uni-app'
+import { onHide, onShareAppMessage, onShareTimeline, onShow } from '@dcloudio/uni-app'
+import HomeValueEntry from './components/HomeValueEntry.vue'
+import { getPlayerValues } from '../../api/playerValues'
+import { openPlayerValues } from '../../utils/playerValues'
+import type { PlayerValue } from '../../types/playerValue'
 import FiBrandNav from '../../components/FiBrandNav.vue'
 import FiPageBackdrop from '../../components/FiPageBackdrop.vue'
 import FiLayoutBlock from '../../components/FiLayoutBlock.vue'
@@ -192,9 +198,7 @@ const rounds = ref<RoundReference[]>([])
 const runtimeConfig = useRuntimeConfig()
 const selectedPulseMatch = ref<HomePulseLeadMatch | null>(null)
 const selectedScorerMatch = ref<{ playerName: string; match: PlayerMatchGoals } | null>(null)
-const pageStyle = computed(() =>
-  `${navigationPageStyle.value}overflow: ${selectedScorerMatch.value ? 'hidden' : 'visible'};`,
-)
+const valuePreview = ref<PlayerValue[]>([])
 const selectedStandingsTeam = ref<OverviewStanding | null>(null)
 const allSeasonMatches = ref<MatchCard[] | null>(null)
 const teamSeasonMatchesLoading = ref(false)
@@ -220,6 +224,10 @@ const {
   loadSupportTeams,
   resetSessionScopedState: resetHomeSupportSessionState,
 } = useHomeSupportData({ session })
+const pageStyle = computed(() => {
+  const locked = favoriteTeamSheetVisible.value || selectedScorerMatch.value || selectedPulseMatch.value || selectedStandingsTeam.value
+  return navigationPageStyle.value + (locked ? 'overflow: hidden;' : 'overflow: visible;')
+})
 const { saleStartAt: ticketSaleStartAt, loadTicketSaleMatches } = useHomeTicketSale(
   computed(() => supportProfile.value?.next_match ?? null),
 )
@@ -465,15 +473,21 @@ function handleSupportLogin() {
   })
 }
 
+let teamOpenRevision = 0
 async function openFavoriteTeamSheet() {
+  const revision = ++teamOpenRevision
+  const sessionRevision = session.revision.value
   await loadSupportTeams()
+  if (revision !== teamOpenRevision || sessionRevision !== session.revision.value) return
   selectedFavoriteTeamId.value = supportFavoriteTeam.value?.team_id ?? supportTeams.value[0]?.team_id ?? null
   favoriteTeamSheetVisible.value = true
 }
 
 function closeFavoriteTeamSheet() {
+  teamOpenRevision++
   favoriteTeamSheetVisible.value = false
 }
+onHide(closeFavoriteTeamSheet)
 
 async function handleConfirmFavoriteTeam() {
   const teamId = selectedFavoriteTeamId.value
@@ -489,7 +503,7 @@ async function handleConfirmFavoriteTeam() {
     if (!completed) {
       return
     }
-    favoriteTeamSheetVisible.value = false
+    closeFavoriteTeamSheet()
     uni.showToast({ title: '主队已更新', icon: 'success' })
     // 写后强制刷新：不与写前在途的 profile GET 合并——旧快照迟到后不能覆盖刚写入的选择。
     await loadSupportData({ force: true })
@@ -535,6 +549,8 @@ onShow(() => {
   reportPageActivity('home')
   void refreshLayout()
   const pending = [loadPage(), loadDailyTopics(), loadSupportData()]
+  void getPlayerValues(true).then(rows => { valuePreview.value = rows })
+    .catch(error => console.warn('[home] 身价预览加载失败', error))
   void loadTicketSaleMatches()
   void refreshFanEntries()
   if (!homeInitialSettled.value) {

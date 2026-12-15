@@ -297,6 +297,7 @@ export function formatMarketValueEur(eur?: number | null): string {
     const formatted = wan >= 100 ? String(Math.round(wan)) : wan.toFixed(1).replace(/\.0$/, '')
     return `${formatted}万欧`
   }
+  if (eur % 1_000 === 0) return `${eur / 1_000}千欧`
   return `€${Math.round(eur)}`
 }
 

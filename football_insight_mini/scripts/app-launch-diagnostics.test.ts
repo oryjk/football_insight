@@ -25,6 +25,9 @@ function launch(buildInfo?: { revision: string; builtAt: string }) {
     './stores/appSession': { useAppSession: () => ({ bootstrapSession: action('session') }) },
     './stores/miniReview': { useMiniReviewStatus: () => ({ ensureMiniReviewReady: action('review') }) },
     './stores/runtimeConfig': { useRuntimeConfig: () => ({ ensureRuntimeConfig: action('config') }) },
+    './stores/pageLayout': { usePageLayoutStore: () => ({
+      initPreviewBridge: action('bridge'), ensurePageLayouts: action('layout'),
+    }) },
     './utils/acquisitionSource': { captureAcquisitionSource: action('acquisition') },
     './utils/miniProgramUpdate': { setupMiniProgramUpdatePrompt: action('update') },
     './utils/devBuildInfo': infoExports,
@@ -50,13 +53,13 @@ function launch(buildInfo?: { revision: string; builtAt: string }) {
 
 test('App startup continues when a running dev compiler lacks the build-info define', () => {
   const result = launch()
-  expect(result.calls).toEqual(['acquisition', 'update', 'session', 'review', 'config'])
+  expect(result.calls).toEqual(['acquisition', 'update', 'session', 'review', 'config', 'bridge', 'layout'])
   expect(JSON.parse(result.logs[0]).revision).toBe('unavailable')
 })
 
 test('fresh compiler metadata is preserved without changing startup behavior', () => {
   const buildInfo = { revision: 'abc123', builtAt: '2026-10-19T15:00:00.000Z' }
   const result = launch(buildInfo)
-  expect(result.calls).toEqual(['acquisition', 'update', 'session', 'review', 'config'])
+  expect(result.calls).toEqual(['acquisition', 'update', 'session', 'review', 'config', 'bridge', 'layout'])
   expect(JSON.parse(result.logs[0])).toEqual(buildInfo)
 })

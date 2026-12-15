@@ -1,10 +1,10 @@
 <template>
-  <HomeSheetShell kicker="选择主队" title="以后首页默认先给它站队" :closable="false" @close="emit('close')">
+  <HomeSheetShell :visible="visible" kicker="选择主队" title="以后首页默认先给它站队" :closable="false" @close="emit('close')">
     <template #meta>
       <text class="meta-note">单主队 MVP</text>
     </template>
 
-    <scroll-view scroll-y class="favorite-team-sheet__list">
+    <scroll-view scroll-y class="favorite-team-sheet__list" @touchmove.stop>
       <view
         v-for="team in teams"
         :key="team.team_id"
@@ -32,6 +32,7 @@ import HomeSheetShell from './HomeSheetShell.vue'
 import type { SupportTeam } from '../../../types/support'
 
 defineProps<{
+  visible: boolean
   teams: SupportTeam[]
   selectedTeamId: number | null
 }>()
@@ -62,7 +63,7 @@ const emit = defineEmits<{
 
 .favorite-team-sheet__list {
   margin-top: 20rpx;
-  max-height: 52vh;
+  height: 48vh;
 }
 .favorite-team-sheet__row {
   padding: var(--fi-space-18) 0;

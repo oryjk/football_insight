@@ -22,7 +22,7 @@
           </FiLayoutBlock>
 
           <FiLayoutBlock
-            v-else-if="block.key === 'rankings_surface' && ((scope === 'team' && hasTeamCategories) || (scope === 'player' && hasPlayerCategories))"
+            v-else-if="block.key === 'rankings_surface'"
             :background-image-url="block.background_image_url"
           >
             <RankingsSurfacePanel
@@ -30,10 +30,20 @@
               v-model:standings-ranking-mode="standingsRankingMode"
               v-model:active-category-slug="activeCategorySlug"
               :rankings="rankings"
+              :value-request="valueRequest"
+              :focus-request="focusRequest"
               @open-team="openRankingTeamSheet"
               @open-player="openRankingPlayerSheet"
               @select-match="showGoalMatchDetail"
-            />
+            >
+              <MarketValueBoard
+                v-if="scope === 'player' && activeCategorySlug === VALUE_SLUG"
+                :value-request="valueRequest"
+                :teams="standingsTables[0]?.entries ?? []"
+                @lock="emit('value-lock', $event)"
+                @focus="focusRequest++"
+              />
+            </RankingsSurfacePanel>
           </FiLayoutBlock>
         </template>
       </template>
@@ -91,6 +101,8 @@ import FiLayoutBlock from '../../components/FiLayoutBlock.vue'
 import { usePageLayout } from '../../composables/usePageLayout'
 import RankingsStandingsLauncher from './components/RankingsStandingsLauncher.vue'
 import RankingsSurfacePanel from './components/RankingsSurfacePanel.vue'
+import MarketValueBoard from './MarketValueBoard.vue'
+import { VALUE_SLUG } from '../../utils/playerValues'
 import RankingsTeamSeasonSheet from './components/RankingsTeamSeasonSheet.vue'
 import RankingsPlayerSheet from './components/RankingsPlayerSheet.vue'
 import RankingsPosterSheet from './components/RankingsPosterSheet.vue'
@@ -128,9 +140,11 @@ interface SelectedRankingTeamSheet {
 
 const currentYear = new Date().getFullYear()
 const emit = defineEmits<{
+  (event: 'value-lock', locked: boolean): void
   (event: 'page-scroll-lock-change', locked: boolean): void
 }>()
 const scope = ref<'team' | 'player'>('team')
+const focusRequest = ref(0)
 const standingsRankingMode = ref<StandingsRankingMode>('with_penalty')
 const loading = ref(true)
 const errorMessage = ref('')
@@ -146,8 +160,6 @@ const pendingAutoOpenStandingsSlug = ref<string | null>(null)
 const selectedRankingTeam = ref<SelectedRankingTeamSheet | null>(null)
 const selectedRankingPlayer = ref<PlayerRankingEntry | null>(null)
 
-const hasTeamCategories = computed(() => (rankings.value?.team_categories?.length ?? 0) > 0)
-const hasPlayerCategories = computed(() => (rankings.value?.player_categories?.length ?? 0) > 0)
 const standingsTables = computed<StandingsTable[]>(() => rankings.value?.standings_tables ?? [])
 const previewStandingsTables = computed(() => sortStandingsPreviewTables(standingsTables.value).slice(0, 2))
 const selectedStandingsTable = computed(() =>
@@ -380,7 +392,12 @@ async function loadPage(): Promise<void> {
   }
 }
 
-defineProps<{ embedded?: boolean }>()
+const props = defineProps<{ embedded?: boolean; valueRequest?: number }>()
+watch(() => props.valueRequest, request => {
+  if (!request) return
+  scope.value = 'player'
+  activeCategorySlug.value = VALUE_SLUG
+}, { immediate: true })
 const { visibleBlocks, pageBackgroundImageUrl } = usePageLayout('rankings')
 const rankingsBlocks = computed(() => visibleBlocks.value.filter((b) => b.key.startsWith('rankings_')))
 
