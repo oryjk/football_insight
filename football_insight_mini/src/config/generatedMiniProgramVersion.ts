@@ -1,2 +1,2 @@
-export const MINI_PROGRAM_VERSION = "1.1.10";
-export const MINI_PROGRAM_VERSION_CODE = "10110";
+export const MINI_PROGRAM_VERSION = "1.1.11";
+export const MINI_PROGRAM_VERSION_CODE = "10111";
