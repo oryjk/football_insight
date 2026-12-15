@@ -1,6 +1,7 @@
 const $ = selector => document.querySelector(selector)
 const modal = $('dialog')
-const [data, round] = await Promise.all(['../player-value/snapshot.json', 'round.json'].map(async url => {
+const inSeason = new URLSearchParams(location.search).get('mode') === 'season'
+const [data, round, season] = await Promise.all(['../player-value/snapshot.json', 'round.json', 'season.json'].map(async url => {
   const response = await fetch(url)
   if (!response.ok) throw new Error(url)
   return response.json()
@@ -18,7 +19,7 @@ const stories = [
 ]
 const headlines = stories.map(([tag,text]) => `<div class="headline"><b>${tag}</b><span>${text}</span></div>`).join('')
 $('#headlines').innerHTML = stories.map(([tag,text]) => `<button class="headline" data-do="news"><b>${tag}</b><span>${text}</span></button>`).join('')
-// 记分牌使用斜体球衣数字。该轮比分最高为 6。
+// 比分和赛季数据共用斜体球衣数字。
 const digits = [
   'M6 0H29L35 6V50L29 56H6L0 50V6ZM12 10V46H23V10Z',
   'M6 7L17 0H26V56H14V14L6 18Z',
@@ -26,7 +27,10 @@ const digits = [
   'M0 6L6 0H29L35 6V23L30 28L35 33V50L29 56H6L0 50V38H12V46H23V33H11V23H23V10H12V18H0Z',
   'M2 0H14V29H22V9H33V29H37V40H33V56H22V40H2Z',
   'M0 0H35V10H12V21H29L35 27V50L29 56H6L0 50V39H12V46H23V31H0Z',
-  'M6 0H29L35 6V15H23V10H12V21H29L35 27V50L29 56H6L0 50V6ZM12 31V46H23V31Z'
+  'M6 0H29L35 6V15H23V10H12V21H29L35 27V50L29 56H6L0 50V6ZM12 31V46H23V31Z',
+  'M0 0H35V10L17 56H4L22 10H0Z',
+  'M6 0H29L35 6V23L30 28L35 33V50L29 56H6L0 50V33L5 28L0 23V6ZM12 10V23H23V10ZM12 33V46H23V33Z',
+  'M6 0H29L35 6V50L29 56H6L0 50V41H12V46H23V35H6L0 29V6ZM12 10V25H23V10Z'
 ]
 const numeral = n => `<svg viewBox="0 0 37 56" aria-hidden="true"><path fill-rule="evenodd" d="${digits[n]}"/></svg>`
 function sprite(i,cls) {
@@ -40,11 +44,62 @@ const matchFor = id => matches.findIndex(m => m.home===id || m.away===id)
 let club=Number(sessionStorage.getItem('previewClub'))
 if(matchFor(club)<0) club=77680
 
+const modeQuery = inSeason ? '&mode=season' : ''
+document.querySelectorAll('a[href*="from=home"]').forEach(a => {
+  a.search+=modeQuery
+})
+$('#arena-title').textContent=inSeason?'主队赛况':round.season+' 中超 · 赛季回顾'
+$('.game').hidden=!inSeason
+$('.summary').hidden=inSeason
+$('#recap-title').textContent=inSeason?'本轮战报':'主队阵容盘点'
+$('#recap-link').dataset.do=inSeason?'round':'squad'
+$('#recap-link span').textContent=inSeason?'全部 8 场':'全部球员'
+
+function seasonStats(id){
+  const {results,goalsFor,goalsAgainst}=season[id]
+  const rank=tables[0].rows.findIndex(([team])=>team===id)+1
+  const points=tables[0].rows[rank-1][1]
+  const [wins,draws,losses]=['W','D','L'].map(key=>[...results].filter(r=>r===key).length)
+  return {rank,points,wins,draws,losses,results,goalsFor,goalsAgainst}
+}
+function renderSummary(){
+  const {rank,points,wins,draws,losses}=seasonStats(club)
+  const stat=(n,label)=>`<span class="season-stat"><span class="digits" aria-label="${n}">${[...String(n)].map(numeral).join('')}</span>${label}</span>`
+  $('.summary').innerHTML=`
+    <span class="season-line">
+      ${stat(rank,'联赛排名')}
+      <span class="team">${crest(club)}<span class="team-name">${teams[club]}</span></span>
+      ${stat(points,'赛季积分')}
+    </span>
+    <span class="season-link"><b>${wins}</b>胜 <b>${draws}</b>平 <b>${losses}</b>负
+      <span>赛季报告<svg><use href="#arrow"/></svg></span>
+    </span>`
+  $('#recap').innerHTML=squadRows().slice(0,3).join('')
+}
+function squadRows(){
+  return players.filter(p=>p.team===club&&p.value).sort((a,b)=>b.value-a.value).map(p=>
+    `<button class="row" data-do="player:${p.id}">${face(p)}${pos(p)}${p.name}<b>${p.value/10000} <small>万欧</small></b></button>`)
+}
+function showSeason(id){
+  const {rank,points,wins,draws,losses,results,goalsFor,goalsAgainst}=seasonStats(id)
+  const deduction=wins*3+draws-points
+  const record={W:'胜',D:'平',L:'负'}
+  showSheet('赛季报告',`
+    <div class="row">${crest(id)}${teams[id]}<b>${round.season} <small>中超</small></b></div>
+    <div class="metrics">${[[rank,'联赛排名'],[points,'积分'],[goalsFor,'进球'],[goalsAgainst,'失球']].map(([n,label])=>`<div><strong>${n}</strong>${label}</div>`).join('')}</div>
+    ${deduction?`<small>积分已扣除 ${deduction} 分罚分。</small>`:''}
+    <p><b>${results.length} 场　${wins} 胜　${draws} 平　${losses} 负</b></p>
+    <div class="form">${[...results].map(r=>`<span class="${r}">${record[r]}</span>`).join('')}</div>
+    <small>从左到右，按比赛时间排列，每行 15 场。</small>
+    ${id===club?go('查看主队阵容','squad'):go('关闭','close')}`)
+}
+
 function renderClub(){
+  $('#club').innerHTML=crest(club)+teams[club]
+  if(!inSeason)return renderSummary()
   const {home,away,score}=matches[matchFor(club)]
   const side = id => `<span class="team">${crest(id)}<span class="team-name">${club===id?'<span class="star">★</span>':''}${teams[id]}</span></span>`
   $('#score').innerHTML = side(home)+`<span class="tally"><span class="digits" aria-label="${score.join(' 比 ')}">${score.map(numeral).join('<i></i>')}</span><small>已结束</small></span>`+side(away)
-  $('#club').innerHTML=crest(club)+teams[club]
   $('#recap').innerHTML = matches.map(matchRow).filter((_,i)=>i!==matchFor(club)).slice(0,3).join('')
 }
 
@@ -73,7 +128,8 @@ function table(goals=false) {
   $('#standings').innerHTML=rows.slice(0,5).map(([id,value],i)=>{
     const p=goals&&players.find(x=>x.id===id)
     const name=goals?face(p)+pos(p)+p.name:crest(id)+teams[id]
-    return `<button class="row" data-do="${goals?'player:'+id:'stats:'+matchFor(id)}"><em>${i+1}</em>${name}<b>${value} <small>${goals?'球':'分'}</small></b></button>`
+    const target=goals?'player:'+id:inSeason?'stats:'+matchFor(id):'season:'+id
+    return `<button class="row" data-do="${target}"><em>${i+1}</em>${name}<b>${value} <small>${goals?'球':'分'}</small></b></button>`
   }).join('')
 }
 function listen(){
@@ -112,13 +168,15 @@ function action(key){
       modal.close()
       break
     case 'stats':showGame(arg===undefined?matchFor(club):Number(arg));break
+    case 'season':showSeason(arg?Number(arg):club);break
+    case 'squad':showSheet('主队阵容盘点',`<small>${teams[club]} · 按德转身价排序 · ${data.synced}</small>`+squadRows().join(''));break
     case 'news':showSheet('每日电报','<small>12 月 15 日 · 星期二　/　今日焦点</small>'+headlines+go('返回首页','close'));break
     case 'listen':listen();break
     case 'round':showSheet('本轮战报',matches.map(matchRow).join(''));break
     case 'goals':case 'table':table(name==='goals');break
     case 'player': {
       const p=players.find(x=>x.id===Number(arg))
-      showSheet(p.name,`<div class="row">${face(p)}${pos(p)}${teams[p.team]}<b>${p.value?p.value/10000+' 万欧':'暂无估值'}</b></div><a class="cta" href="../player-value/?from=home">查看身价榜</a>`)
+      showSheet(p.name,`<div class="row">${face(p)}${pos(p)}${teams[p.team]}<b>${p.value?p.value/10000+' 万欧':'暂无估值'}</b></div><a class="cta" href="../player-value/?from=home${modeQuery}">查看身价榜</a>`)
       break
     }
     case 'fans':case 'lineup':case 'director':{
@@ -127,7 +185,7 @@ function action(key){
       showSheet(title,`<small>${teams[club]} · ${name==='director'?'外援':'球队'}名单预览</small>`+roster.map(p=>`<button class="row" data-do="player:${p.id}">${face(p)}${pos(p)}${p.name}<b>${p.number?'#'+p.number:''}</b></button>`).join(''))
       break
     }
-    case 'insight':showGame(matchFor(club));break
+    case 'insight':inSeason?showGame(matchFor(club)):showSeason(club);break
     case 'user':showSheet('我的主队','<div class="row">'+crest(club)+teams[club]+'</div>'+go('切换主队','pick'));break
     case 'seat':showSheet('换座','<p>本轮比赛已经结束，暂无可换座的场次。</p>');break
   }

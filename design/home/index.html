@@ -21,10 +21,11 @@
 <main>
   <section class="arena">
     <div class="match-top">
-      <span><i></i>主队赛况</span>
+      <span><i></i><span id="arena-title"></span></span>
       <button data-do="pick"><svg><use href="#swap"/></svg>切换主队</button>
     </div>
-    <button class="game" data-do="stats">
+    <button class="summary" data-do="season" hidden></button>
+    <button class="game" data-do="stats" hidden>
       <span class="meta">中超 · 第 30 轮<span></span>11 月 8 日</span>
       <span id="score"></span>
       <span class="match-link"><svg><use href="#chart"/></svg>比赛数据<svg><use href="#arrow"/></svg></span>
@@ -54,7 +55,7 @@
       </div>
     </section>
     <section class="round">
-      <div class="heading"><h2>本轮战报</h2><button data-do="round" class="link">全部 8 场<svg><use href="#arrow"/></svg></button></div>
+      <div class="heading"><h2 id="recap-title"></h2><button id="recap-link" class="link"><span></span><svg><use href="#arrow"/></svg></button></div>
       <div id="recap"></div>
     </section>
     <section class="leaders">

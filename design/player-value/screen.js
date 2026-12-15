@@ -176,7 +176,7 @@ function pick(key) {
 }
 
 function scene(name,team = '') {
-  if (name === 'entry' && fromHome) return location.replace('../home/')
+  if (name === 'entry' && fromHome) return location.replace(new URLSearchParams(location.search).get('mode')==='season' ? '../home/?mode=season' : '../home/')
   sheet.close()
   const home = name === 'entry'
   $('#home').hidden = !home

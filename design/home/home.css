@@ -22,7 +22,29 @@ main{overflow:auto;overscroll-behavior:contain;flex:1;scrollbar-width:none}
 .match-top i{width:4px;height:13px;background:var(--lime);transform:skew(-10deg);box-shadow:5px 0 #bafa4880;margin:0 6px 0 2px}
 .match-top button{font-size:12px;gap:5px;color:#dfe7f2;min-height:36px}
 .match-top svg,.match-link svg,.link svg{width:14px;height:14px}
-.game{display:block;width:100%}
+.game,.summary{display:block;width:100%}
+[hidden]{display:none!important}
+.season-line{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;margin:20px 0}
+.season-line .team{font-size:clamp(15px,4.4vw,20px);gap:7px}
+.season-line .crest{width:clamp(56px,16.5vw,77px)}
+.season-stat{display:grid;justify-items:center;gap:11px;font-size:12px;color:#e3eef8;letter-spacing:1px;text-shadow:0 1px 5px #061025}
+.season-stat .digits{gap:2px;filter:drop-shadow(0 2px 8px #00112b)}
+.season-stat .digits svg{height:clamp(39px,11vw,50px)}
+.season-stat:first-child .digits svg{fill:var(--lime)}
+.season-link,.season-link span{display:flex;align-items:center}
+.season-link{justify-content:center;margin:auto;width:max-content;padding:7px 15px;gap:4px;font-size:12px;background:#041426bd;border-radius:30px;backdrop-filter:blur(8px)}
+.season-link b{font:italic 800 16px Arial}
+.season-link b+b{margin-left:7px}
+.season-link span{margin-left:10px;padding-left:13px;border-left:1px solid #ffffff54;color:var(--lime);font-weight:700;gap:3px}
+.season-link svg{width:13px;height:13px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-radius:13px;text-align:center;background:#091c30;padding:14px 0;margin:8px 0;color:#d2dbe9;font-size:12px}
+.metrics strong{display:block;font:italic 900 26px Arial;color:white;margin-bottom:4px}
+.metrics div:first-child strong{color:var(--lime)}
+.metrics div+div{border-left:1px solid #ffffff24}
+.form{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:8px 0}
+.form span{font-size:11px;line-height:24px;text-align:center;border-radius:4px;background:#e8edf4;color:#40516b}
+.form .W{background:#d4f8e5;color:#086d41}
+.form .L{background:#ffe4e2;color:#ae3129}
 .meta{justify-content:center;gap:10px;font-size:12px;color:#dee8f4;font-weight:500;margin:6px 0 13px;text-shadow:0 1px 4px #00101a}
 .meta span{width:1px;height:10px;background:#ffffff6b}
 #score{display:grid;grid-template-columns:1fr 1.02fr 1fr;align-items:center;line-height:1.3}

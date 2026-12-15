@@ -46,35 +46,40 @@
   <article>
     <div class="brand"><img src="assets/logo.png" alt="">足球洞察<span>微信小程序 · 设计预览</span></div>
     <h1>首页设计<i></i></h1>
-    <p>第一屏看主队比分、今日快讯和中超球员身价。</p>
+    <p>切换赛季状态，对比同一支主队的两种首页。</p>
     <nav aria-label="预览场景">
-      <button data-view="home" aria-current="true"><i>01</i><span><b>首页</b><small>下滑查看球迷主场、本轮战报和中超榜单</small></span></button>
-      <button data-view="pick"><i>02</i><span><b>切换主队</b><small>从 16 支球队中选一支，查看对应赛况</small></span></button>
-      <button data-view="stats"><i>03</i><span><b>比赛数据</b><small>对比控球率、进攻、射正和角球</small></span></button>
+      <button data-view="off" aria-current="true"><i>01</i><span><b>休赛期</b><small>看赛季排名和积分，点开主队的赛季报告</small></span></button>
+      <button data-view="season"><i>02</i><span><b>赛季中</b><small>看主队比分和单场数据，下滑看本轮战报</small></span></button>
+      <button data-view="pick"><i>03</i><span><b>切换主队</b><small>从 16 支球队中选一支，预览会保留选择</small></span></button>
       <button data-view="rank"><i>04</i><span><b>中超球员身价榜</b><small>点球员查看身价和队内排名</small></span></button>
     </nav>
     <footer>
-      <a href="home/" target="_blank" rel="noopener">单独打开首页 ↗</a>
-      <a href="player-value/#home" target="_blank" rel="noopener">对比上一版 ↗</a>
+      <a href="home/" target="_blank" rel="noopener">打开休赛期首页 ↗</a>
+      <a href="home/?mode=season" target="_blank" rel="noopener">打开赛季中首页 ↗</a>
     </footer>
-    <div class="note">中超第 30 轮赛果　·　德转身价快照 2026.12.09</div>
+    <div class="note">2026 中超赛季数据　·　德转身价快照 2026.12.09</div>
   </article>
   <iframe src="home/" title="足球洞察小程序首页"></iframe>
 </main>
 <script>
   const preview=document.querySelector('iframe')
   const buttons=document.querySelectorAll('[data-view]')
+  let mode='off'
   for(const button of buttons){
     button.onclick=()=>{
       const view=button.dataset.view
-      if(view==='rank')preview.src='player-value/?from=home'
-      else if(preview.contentWindow.location.pathname.endsWith('/home/'))preview.contentWindow.postMessage({view},location.origin)
-      else preview.src='home/#'+view
+      if(view==='off'||view==='season')mode=view
+      const home=mode==='season'?'home/?mode=season':'home/'
+      if(view==='rank')preview.src='player-value/?from=home'+(mode==='season'?'&mode=season':'')
+      else if(view==='pick'&&preview.contentWindow.location.pathname.endsWith('/home/'))preview.contentWindow.postMessage({view},location.origin)
+      else preview.src=home+(view==='pick'?'#pick':'')
     }
   }
   window.addEventListener('message',event=>{
     if(event.origin!==location.origin||event.source!==preview.contentWindow)return
-    const view=event.data.view||(event.data.scene==='entry'?'home':'rank')
+    const page=preview.contentWindow.location
+    mode=new URLSearchParams(page.search).get('mode')==='season'?'season':'off'
+    const view=event.data.view==='pick'?'pick':page.pathname.endsWith('/player-value/')?'rank':mode
     for(const button of buttons)button.setAttribute('aria-current',String(button.dataset.view===view))
   })
 </script>
