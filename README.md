@@ -68,6 +68,7 @@
 football_insight/
 ├── DEPLOYMENT.md
 ├── README.md
+├── design/
 ├── football_insight_mini/
 ├── football_insight_h5/
 ├── football_insight_admin_android/
@@ -75,6 +76,12 @@ football_insight/
 ├── football_insight_service_backend_rs/
 └── sina_csl_scraper/
 ```
+
+## 设计预览
+
+[内网设计入口](http://172.16.60.233/football-design/) 展示小程序页面和入口路径。[中超球员身价榜](http://172.16.60.233/football-design/player-value/) 可单独在手机浏览器中体验。预览使用静态快照，不需要登录，不会写入业务数据。
+
+设计稿放在 `design/<功能名>/`，使用相对路径引用资源，在 `design/index.html` 提供入口。local233 网关 `~/services/betalpha-internal-gateway/` 的 Compose 将 `design/` 只读挂载到 `/usr/share/nginx/football-design/`，Nginx 通过 `/football-design/` 提供访问。目录中的修改会直接在内网生效，只放可分享的静态文件。
 
 ## 开发环境
 

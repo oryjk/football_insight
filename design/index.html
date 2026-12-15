@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>足球洞察 · 设计预览</title>
+<link rel="icon" href="assets/logo.png">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; font: 14px/1.55 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif; color: #181b22; background: #f6f7f9 radial-gradient(#dfe2e7 .8px, transparent .9px) center/18px 18px }
+  header, a, main, button, .steps { display: flex; align-items: center }
+  header { height: 64px; padding: 0 4vw; gap: 12px; background: #fff; border-bottom: 1px solid #e6e7ea; font-size: 16px }
+  header img { width: 34px }
+  header span { font-size: 14px; border-left: 1px solid #ddd; padding-left: 14px; color: #676d77 }
+  a { margin-left: auto; gap: 7px; color: #353c48; text-decoration: none; font-size: 13px; font-weight: 600 }
+  main { justify-content: center; gap: clamp(42px,10vw,160px); min-height: calc(100dvh - 64px); padding: 24px }
+  section { width: min(356px,40vw) }
+  small { font: 700 12px/1.4 system-ui; color: #c42e33; letter-spacing: 1.2px }
+  h1 { font-size: clamp(30px,3vw,42px); margin: 8px 0; line-height: 1.4; letter-spacing: -.04em }
+  p { color: #5b6270; margin: 0 0 36px }
+  .steps { flex-direction: column; gap: 8px }
+  button { text-align: left; width: 100%; font: inherit; color: inherit; gap: 16px; border-radius: 16px; border: 1px solid transparent; background: transparent; padding: 17px 14px; cursor: pointer }
+  button:hover { background: #ffffffa8 }
+  button[aria-current=true] { background: white; border-color: #e0e2e7; box-shadow: 0 5px 16px #26304509 }
+  button strong { font-size: 16px }
+  button span { display: block; font-size: 13px; color: #676d77; margin-top: 4px }
+  button i { font: 700 13px system-ui; color: #777d88; border-radius: 50%; border: 1px solid #d8dce3; width: 32px; line-height: 30px; text-align: center; flex-shrink: 0 }
+  button[aria-current=true] i { background: #df3237; color: white; border-color: transparent }
+  footer { margin-top: 34px; font-size: 12px; color: #656c78; border-top: 1px solid #dcdfe4; padding-top: 16px }
+  iframe { display: block; background: white; width: 404px; height: clamp(650px,calc(100dvh - 112px),858px); border-radius: 42px; border: 7px solid #22252a; box-shadow: 0 2px 0 2px #686b70,0 30px 68px -22px #1a263f4d }
+  @media(max-width:800px) {
+    body { background: #fff }
+    header,section > :not(.steps),button i,button span { display: none }
+    main, section { display: block; width: 100%; padding: 0 }
+    .steps { flex-direction: row; height: 46px; padding: 0 12px; gap: 0; border-bottom: 1px solid #ddd }
+    button, button[aria-current=true] { justify-content: center; height: 100%; padding: 0; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none }
+    button strong { font-size: 14px }
+    button[aria-current=true] { color: #ce292f; border-bottom-color: currentColor }
+    iframe { width: 100%; height: calc(100dvh - 46px); border: none; border-radius: 0; box-shadow: none }
+  }
+</style>
+<header>
+  <img src="assets/logo.png" alt=""><b>足球洞察</b><span>设计预览</span>
+  <a href="player-value/" target="_blank" rel="noopener">单独打开原型
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2H2v12h12V8M7 9l7-7M9 2h5v5"/></svg>
+  </a>
+</header>
+<main>
+  <section>
+    <small>微信小程序　/　V1</small>
+    <h1>中超球员身价榜</h1>
+    <p>榜赛　›　球员榜　›　身价</p>
+    <nav class="steps" aria-label="预览场景">
+      <button data-scene="entry"><i>01</i><div><strong>入口位置</strong><span>积分榜下方，点「球员身价榜」直达。</span></div></button>
+      <button data-scene="rank" aria-current="true"><i>02</i><div><strong>身价榜</strong><span>切换本土、外援，按球队和位置筛选。</span></div></button>
+      <button data-scene="detail"><i>03</i><div><strong>球员详情</strong><span>点球员，比较中超、队内和同位置排名。</span></div></button>
+    </nav>
+    <footer>德转身价快照　·　2026 年 12 月 9 日　·　16 队 431 人</footer>
+  </section>
+  <iframe src="player-value/" title="中超球员身价榜交互原型"></iframe>
+</main>
+<script>
+  const preview = document.querySelector('iframe')
+  const buttons = document.querySelectorAll('[data-scene]')
+  for (const button of buttons) {
+    button.onclick = () => preview.contentWindow.postMessage({scene: button.dataset.scene}, location.origin)
+  }
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== preview.contentWindow) return
+    for (const button of buttons) button.setAttribute('aria-current', String(button.dataset.scene === event.data.scene))
+  })
+</script>
+</html>
