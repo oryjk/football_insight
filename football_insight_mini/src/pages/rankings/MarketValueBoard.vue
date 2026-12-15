@@ -4,7 +4,7 @@
       <text class="title">中超球员身价榜</text><text class="info">i</text>
       <text class="muted end">德转{{ latest ? ' · ' + latest.slice(5).replace('-', '/') + ' 同步' : '' }}</text>
     </view>
-    <view v-if="loading" class="notice">正在加载身价榜…</view>
+    <view v-if="loading && !players.length" class="notice loading">正在加载身价榜…</view>
     <view v-else-if="failed || !players.length" class="notice" @tap="load">
       {{ failed ? '加载失败，点击重试' : '暂无身价数据，点击刷新' }}
     </view>
@@ -182,6 +182,8 @@ onBeforeUnmount(close)
 </script>
 <style scoped>
 .values { min-width: 0; color: var(--fi-color-text-strong); }
+/* 数据到达前为列表保留一屏，使首页跳转时的锚点不受页面最大滚动距离限制。 */
+.loading { min-height: calc(100vh - var(--fi-brand-nav-height)); }
 .heading,.filters,.labels,.row,.profile,.name,.team,.ranks,.worth,.option,.chip { display: flex; align-items: center; }
 .heading,.name,.team { gap: var(--fi-space-10); }
 .title { font-size: var(--fi-font-36); font-weight: var(--fi-weight-extrabold); }
