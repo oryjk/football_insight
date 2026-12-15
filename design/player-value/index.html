@@ -12,6 +12,31 @@
   <div class="capsule" aria-hidden="true"><b>•••</b><i></i></div>
 </header>
 <main>
+  <div id="home" hidden>
+    <section class="brief">
+      <h2>每日电报<small>全部话题 ›</small></h2>
+      <div class="bulletin">
+        <div><b>12 月 15 日</b><span>01 / 05</span></div>
+        <div class="lead"><b>国内 4</b>据报道朱炯即将执教中甲宁波 FC</div>
+        <div class="lead"><b>国际 10</b>据记者报道曼联接触奥斯梅恩经纪人</div>
+        <div class="lead"><b>留洋 3</b>魏祥鑫代表欧塞尔 B 队首发出战 68 分钟</div>
+        <div><img width="14" src="../assets/topic-heat-flame.svg" alt="">17 条电报<span>▶　听</span></div>
+      </div>
+    </section>
+    <button class="shortcut" data-action="rank">
+      <span><strong>中超球员身价榜</strong><small id="leader"></small></span>
+      <span class="stack"></span><img class="arrow" src="../assets/chevron-right.svg" alt="">
+    </button>
+    <section class="support">
+      <h2>我的主队<small><img src="../assets/switch-team.svg" alt="">切换</small></h2>
+      <p>成都蓉城当前还没有可展示的下一场助力比赛，等赛程刷新后这里会自动出现。</p>
+    </section>
+    <div class="fans">
+      <section><h2>排阵容<span class="pitch"></span></h2><small>排一套成都蓉城最佳 11 人</small><b>去排阵 ›</b></section>
+      <section><h2>球员点赞<span>♥ 热赞</span></h2><small>留谁走谁 · 给成都蓉城球员点赞</small><b>去点赞 ›</b></section>
+      <section><div><h2>我来当总监</h2><small>给成都蓉城定 5 外援阵容，发微信群看 1v1 分歧报告</small></div><b>去建队 ›</b></section>
+    </div>
+  </div>
   <section id="launchers" aria-label="榜单入口"></section>
   <section id="surface">
     <nav id="scope" aria-label="榜单类型"></nav>
@@ -20,8 +45,8 @@
   </section>
 </main>
 <footer>
-  <span><img src="../assets/home.png" alt="">首页</span>
-  <button data-action="entry" aria-label="榜赛，回到入口"><img src="../assets/rankings-active.png" alt="">榜赛</button>
+  <button data-action="entry"><img src="../assets/home.png" alt="">首页</button>
+  <button data-action="boards"><img src="../assets/rankings-active.png" alt="">榜赛</button>
   <span><img src="../assets/insights.png" alt="">洞察</span>
   <span><img src="../assets/seat-swap.png" alt="">换座</span>
   <span><img src="../assets/user.png" alt="">我的</span>

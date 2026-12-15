@@ -49,20 +49,15 @@ function announce(scene) {
 }
 
 function launchers() {
+  $('#leader').innerHTML = `${valued[0].name}领跑 · <b>${amount(valued[0])} 万欧</b>`
+  $('.stack').innerHTML = valued.slice(0,3).map(avatar).join('')
+  $('.support').insertAdjacentHTML('beforeend',crest(77680))
   $('#launchers').innerHTML = tables.map((table,i) => `
     <button class="launch" data-action="table:${i}">
       <b><img src="../assets/standings-${i ? 'theory' : 'penalty'}.svg" alt="">${table.label}${arrow}</b>
       <span class="podium">${table.rows.slice(0,3).map(([team],j) =>
         `<span><i>${j+1}</i>${crest(team)}${teams[team]}</span>`).join('')}</span>
-    </button>`).join('') + `
-    <button class="shortcut" data-action="rank">
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="10" fill="#ffe8e9"/>
-        <path d="M8 23V18M15 23V15M22 23V12M8 14l6-5 3 2 6-5m-5 0h5v5" fill="none" stroke="#d92e34" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <strong>球员身价榜</strong><span class="stack">${valued.slice(0,3).map(avatar).join('')}</span>
-      <small>最高 ${amount(valued[0])} 万欧</small>${arrow}
-    </button>`
+    </button>`).join('')
 }
 
 function renderTabs() {
@@ -142,7 +137,7 @@ function showSurface(scroll = true) {
     content.innerHTML = `<div class="heading"><h1>${metric}</h1><small>${season} 中超</small></div>${rows}`
   }
   if (scroll) main.scrollTop = $('#surface').offsetTop - 8
-  announce(metric === valueTab ? 'rank' : 'entry')
+  announce(metric === valueTab ? 'rank' : 'boards')
 }
 
 function openSheet(title,body) {
@@ -181,12 +176,22 @@ function pick(key) {
 
 function scene(name,team = '') {
   sheet.close()
-  scope = name === 'entry' ? 'team' : 'player'
-  metric = name === 'entry' ? teamTabs[0] : valueTab
+  const home = name === 'entry'
+  $('#home').hidden = !home
+  $('#launchers').hidden = $('#surface').hidden = home
+  for (const [key,icon] of [['entry','home'],['boards','rankings']]) {
+    const tab = $('footer [data-action="'+key+'"]')
+    const active = (key === 'entry') === home
+    tab.setAttribute('aria-current',String(active))
+    tab.querySelector('img').src = '../assets/'+icon+(active ? '-active' : '')+'.png'
+  }
+  main.scrollTop = 0
+  if (home) return announce('entry')
+  scope = name === 'boards' ? 'team' : 'player'
+  metric = name === 'boards' ? teamTabs[0] : valueTab
   filter = {group:'全部', team, position:''}
   visible = limit
-  showSurface()
-  if (name === 'entry') main.scrollTop = 0
+  showSurface(name !== 'boards')
   if (name === 'detail') openPlayer(currentPlayer?.value ? currentPlayer : valued[0])
 }
 
@@ -196,7 +201,7 @@ document.addEventListener('click', event => {
   if (!button) return
   const [key, a, b] = button.dataset.action.split(':')
   switch(key) {
-    case 'entry': case 'rank': case 'reset': return scene(key)
+    case 'entry': case 'boards': case 'rank': case 'reset': return scene(key)
     case 'close': return sheet.close()
     case 'club': return scene('rank',a)
     case 'table': return openSheet(tables[a].label,tableRows(tables[a].rows,'分'))
@@ -231,11 +236,11 @@ document.addEventListener('click', event => {
 })
 
 sheet.onclose = () => {
-  if (!sheet.open) announce(metric === valueTab ? 'rank' : 'entry')
+  if (!sheet.open) announce(!$('#home').hidden ? 'entry' : metric === valueTab ? 'rank' : 'boards')
 }
 window.addEventListener('message',event => {
   if (event.source === window.parent && event.origin === location.origin &&
       ['entry','rank','detail'].includes(event.data?.scene)) scene(event.data.scene)
 })
 launchers()
-scene('rank')
+scene(location.hash === '#home' ? 'entry' : 'rank')

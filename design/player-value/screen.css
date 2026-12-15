@@ -23,14 +23,15 @@ header small { margin-top: 2px; letter-spacing: 1px; font-size: 10px }
 footer { padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid #e6e8ec; color: #808591; font-size: 11px }
 footer > * { display: grid; justify-items: center; flex: 1; gap: 2px }
 footer img { width: 25px; height: 25px }
-footer button { color: #eb3f41 }
+footer [aria-current=true] { color: #eb3f41 }
 main { position: relative; padding: 8px 10px 12px; flex: 1; overflow-y: auto; overscroll-behavior: contain }
 main, nav, #sheet-body { scrollbar-width: none }
 ::-webkit-scrollbar { display: none }
 section { border-radius: 18px; padding: 10px; background: white; box-shadow: 0 2px 9px #29314307 }
 #surface { min-height: calc(100% + 1px) }
 #launchers { margin-bottom: 8px; padding-block: 2px }
-.launch,.shortcut { width: 100%; padding: 11px 0; border-bottom: 1px solid var(--line) }
+.launch,.shortcut { width: 100%; padding: 11px 0 }
+.launch + .launch { border-top: 1px solid var(--line) }
 .launch b,.shortcut,.podium > span { display: flex; align-items: center; gap: 8px; font-size: 16px }
 .launch b img:first-child { width: 32px; height: 32px; padding: 7px; background: #f0f2f5; border-radius: 10px }
 .launch:first-child b img:first-child { background: #ffeded }
@@ -41,11 +42,46 @@ section { border-radius: 18px; padding: 10px; background: white; box-shadow: 0 2
 .podium > span:nth-child(2) i { background: #828d9e }
 .podium > span:nth-child(3) i { background: #b7744d }
 .crest { width: 18px; height: 18px; flex-shrink: 0 }
-.shortcut { border: 0 }
+#home:not([hidden]) { display: grid; gap: 8px }
+#home h2 { display: flex; align-items: center; gap: 10px; font-size: 17px; line-height: 24px }
+#home section { padding: 13px }
+#home small { line-height: 1.5; font-size: 12px }
+.brief h2 small { margin-left: auto }
+.bulletin { background: radial-gradient(ellipse at top right,#55282f,transparent 70%),#191b23; color: white; border-radius: 14px; margin-top: 10px; padding: 12px; display: grid; gap: 8px }
+.bulletin > div { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #d7d9de }
+.bulletin span { margin-left: auto }
+.bulletin b { border-radius: 20px; font-size: 11px; color: white; background: var(--red); padding: 4px 9px }
+.bulletin .lead { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-weight: 600; color: white }
+.lead b { display: inline-block; padding: 2px 0; width: 48px; border-radius: 5px; text-align: center; margin-right: 7px; color: #b3282a; background: #fdecec }
+.lead:nth-child(3) b { background: #e8f0fd; color: #1f56b8 }
+.lead:nth-child(4) b { background: #fff0dc; color: #8f4700 }
+.bulletin > div:last-child span { background: #ffffff20; color: white; padding: 5px 11px; border-radius: 16px }
+.shortcut { text-align: left; border: 1px solid #efd7b1; background: linear-gradient(110deg,#fff4de,white 66%); border-radius: 18px; padding: 14px; gap: 12px }
+.shortcut strong { font-weight: 800; font-size: 18px }
+.shortcut small { margin-top: 5px; color: #765831 }
+.shortcut small b { color: #b23424; font-size: 14px }
 .stack { margin-left: auto; display: flex }
-.stack .face { width: 26px; margin-left: -6px; border: 1px solid white }
-.shortcut small { font-weight: 600; color: #b42b30 }
-.shortcut .arrow { margin: 0 }
+.stack .face { width: 41px; border: 2px solid white; box-shadow: 0 1px 5px #462c1533 }
+.stack .face + .face { margin-left: -11px }
+.stack .face:first-child { z-index: 2; background-color: #fff0d5; border-color: #f2c56e }
+.stack .face:nth-child(2) { z-index: 1 }
+.shortcut .arrow { margin: 0; width: 18px }
+.support { position: relative; overflow: hidden }
+.support h2 small { display: inline-flex; align-items: center; gap: 3px }
+.support img { width: 13px }
+.support p { position: relative; margin: 7px 0 0; z-index: 1 }
+.support .crest { position: absolute; width: 132px; height: 132px; right: -8px; top: -12px; transform: rotate(12deg); opacity: .09 }
+.fans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.fans section { display: flex; flex-direction: column; gap: 7px; background: linear-gradient(135deg,#eef8f2,white 78%) }
+.fans section:nth-child(2) { background: linear-gradient(135deg,#fff0ef,white 78%) }
+.fans section:last-child { grid-column: 1/-1; background: linear-gradient(135deg,#eef3ff,white 78%); flex-direction: row; align-items: center }
+.fans b { font-size: 12px; color: white; margin-top: auto; padding: 7px 10px; border-radius: 9px; text-align: center; background: #26724c; flex-shrink: 0 }
+.fans section:nth-child(2) b { background: var(--red) }
+.fans section:last-child b { background: var(--ink); margin-top: 0 }
+.fans small { color: #596270 }
+.fans h2 span { margin-left: auto; color: var(--red); font-size: 12px }
+.pitch { width: 44px; height: 29px; border-radius: 5px; background: radial-gradient(circle,transparent 4px,#fff9 4px 5px,transparent 5px),linear-gradient(90deg,#28794f 48%,#a2d0b8 48% 52%,#28794f 52%) }
+#home > *, .bulletin, .lead { min-width: 0 }
 nav { display: flex; gap: 5px }
 #scope { border-radius: 12px; background: #f1f2f5; padding: 4px }
 #scope button { flex: 1; height: 33px; border-radius: 9px; font-size: 14px; font-weight: 700; color: #696f7a; display: flex; gap: 5px; justify-content: center; align-items: center }
@@ -141,8 +177,10 @@ p { margin: 10px 0 18px; color: #626975; font-size: 13px; line-height: 1.7 }
   .row > span:not(.face) { font-size: 13px }
   .labels span:last-child { margin-right: 21px }
   .podium > span { font-size: 11px; gap: 2px }
-  .shortcut { gap: 5px; font-size: 14px }
-  .stack .face { width: 21px }
+  .shortcut { gap: 6px; padding: 12px }
+  .shortcut strong { font-size: 16px }
+  .stack .face { width: 35px }
+  #home .fans h2 { font-size: 15px; gap: 3px }
   .star strong { font-size: 12px }
   .heading { gap: 4px }
   h1 { font-size: 17px }
