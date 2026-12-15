@@ -6,76 +6,68 @@
     <FiBrandNav v-show="!launchPending" />
     <FiPageBackdrop v-if="!launchPending" :image-url="pageBackgroundImageUrl" />
     <view class="page-scroll">
-      <view class="page">
-        <HomeSkeleton v-if="showInitialSkeleton" />
-        <template v-else-if="homeInitialSettled">
-          <HomeSkeleton v-if="loading && !overview && hasVisibleOverviewBlock" />
-          <view v-else-if="errorMessage && hasVisibleOverviewBlock" class="state-card state-card--error">
-            <text>{{ errorMessage }}</text>
-          </view>
-          <HomeValueEntry v-if="!isBlockVisible('daily_topics')" :players="valuePreview" @open="openPlayerValues" />
-          <template v-for="block in visibleBlocks" :key="block.key">
-            <FiLayoutBlock v-if="block.key === 'daily_topics'" :background-image-url="block.background_image_url">
-              <HomeDailyTopics
-                :edition="topicEdition"
-                :loading="topicsLoading"
-                :error-message="topicsErrorMessage"
-                :available-audio-ids="topicAudio.availableIds.value"
-                :active-audio-id="topicAudio.activeId.value"
+      <HomeSkeleton v-if="showInitialSkeleton" />
+      <template v-else-if="homeInitialSettled">
+        <HomeSupportPanel v-if="heroBlock"
+          :now="homeMatchNow" :season="currentSeason" :off-season="offSeason"
+          :team-name="fanEntriesTeam.teamName" :standing="teamStanding" :match="teamMatch"
+          :home-logo="logos[teamMatch?.home_team_name || ''] || ''"
+          :away-logo="logos[teamMatch?.away_team_name || ''] || ''"
+          :background="heroBlock.background_image_url"
+          :loading="supportLoading" :profile="supportProfile" :error-message="supportErrorMessage"
+          :vote-submitting-team-id="voteSubmittingTeamId" :favorite-submitting="favoriteSubmitting"
+          :sale-start-at="ticketSaleStartAt"
+          @select-team="openFavoriteTeamSheet" @open-match="openSupportMatch" @vote="handleHomeSupportVote"
+          @report="sheet='report'" @stats="openPulseMatchTechStats"
+        />
+        <view class="feed" :class="{ overlap:heroBlock, translucent:pageBackgroundImageUrl }">
+          <view v-if="errorMessage" class="error" @tap="loadPage">{{ errorMessage }} · 点击重试</view>
+          <HomeValueEntry v-if="!isBlockVisible('daily_topics')" :players="leaders" @open="openPlayerValues" />
+          <template v-for="block in feedBlocks" :key="block.key">
+            <FiLayoutBlock :background-image-url="block.background_image_url">
+              <HomeDailyTopics v-if="block.key==='daily_topics'"
+                :edition="topicEdition" :loading="topicsLoading" :error-message="topicsErrorMessage"
+                :available-audio-ids="topicAudio.availableIds.value" :active-audio-id="topicAudio.activeId.value"
                 :audio-status="topicAudio.status.value"
-                @read="openDailyTopic"
-                @play="topicAudio.toggle"
-                @retry="loadDailyTopics"
-                @more="openMoreTopics"
+                @read="openDailyTopic" @play="topicAudio.toggle" @retry="loadDailyTopics" @more="openMoreTopics"
               />
+              <view v-else-if="block.key==='fan_entries'" class="section">
+                <FiSectionHeading title="球迷主场" align="center">
+                  <template #meta>
+                    <view class="club">
+                      <image v-if="teamStanding?.avatar_storage_url" :src="teamStanding.avatar_storage_url" mode="aspectFit" />
+                      {{ fanEntriesTeam.teamName }}
+                    </view>
+                  </template>
+                </FiSectionHeading>
+                <FiFanTools @open="openTool" />
+              </view>
+              <template v-else-if="block.key==='story_pulse'">
+                <view v-if="offSeason">
+                  <FiSectionHeading title="主队阵容盘点" align="center">
+                    <template #meta><button class="more" @tap="sheet='squad'">全部球员 ›</button></template>
+                  </FiSectionHeading>
+                  <HomeSquad :players="squad.slice(0,3)" :loading="valuesLoading" @select="selectPlayer" />
+                </view>
+                <HomeRound v-else :matches="pulseMatches" :logos="logos" @stats="openPulseMatchTechStats" />
+              </template>
+              <view v-else-if="block.key==='standings' || block.key==='top_scorers'" class="section">
+                <FiSectionHeading title="中超榜单" align="center">
+                  <template #meta><button class="more" @tap="openRankings">完整榜单 ›</button></template>
+                </FiSectionHeading>
+                <FiSegmented v-if="bothTables" v-model="ranking" :items="tabs" aria-label="中超榜单" />
+                <FiStandingsTable v-if="(bothTables ? ranking : block.key)==='standings'" :teams="standings" @select="openStandingsRowSheet" />
+                <FiPlayerGoalsTable v-else :players="scorers" @select-match="showScorerMatch" />
+              </view>
             </FiLayoutBlock>
-            <FiLayoutBlock v-else-if="block.key === 'my_team_support'" :background-image-url="block.background_image_url">
-              <HomeSupportPanel
-                :now="homeMatchNow"
-                :has-auth-token="hasAuthToken"
-                :loading="supportLoading"
-                :profile="supportProfile"
-                :error-message="supportErrorMessage"
-                :teams="supportTeams"
-                :vote-submitting-team-id="voteSubmittingTeamId"
-                :favorite-submitting="favoriteSubmitting"
-                :sale-start-at="ticketSaleStartAt"
-                @select-team="openFavoriteTeamSheet"
-                @open-match="openSupportMatch"
-                @vote="handleHomeSupportVote"
-              />
-            </FiLayoutBlock>
-            <FiLayoutBlock v-else-if="block.key === 'fan_entries'" :background-image-url="block.background_image_url">
-              <HomeFanEntries
-                :team-name="fanEntriesTeam.teamName"
-                :consensus="fanLineupConsensus"
-                :transfer-summary="fanTransferSummary"
-                @open-lineup="openLineupBoard"
-                @open-transfer="openTransferBoard"
-                @open-director="openDirector"
-              />
-            </FiLayoutBlock>
-            <FiLayoutBlock v-else-if="block.key === 'story_pulse' && overview" :background-image-url="block.background_image_url">
-              <HomeStoryPanel
-                :headline-parts="headlineTitleParts"
-                :body="headlineBody"
-                :updated-at-label="updatedAtLabel"
-                :pulse-matches="pulseMatches"
-                :watch-points="watchPoints"
-                @open-tech-stats="openPulseMatchTechStats"
-              />
-            </FiLayoutBlock>
-            <FiLayoutBlock v-else-if="block.key === 'standings' && overview" :background-image-url="block.background_image_url">
-              <HomeStandingsPanel :teams="standings" @select="openStandingsRowSheet" />
-            </FiLayoutBlock>
-            <FiLayoutBlock v-else-if="block.key === 'top_scorers' && overview" :background-image-url="block.background_image_url">
-              <HomeRankingPanel title="射手榜" :players="scorers" @select-match="showScorerMatch" />
-            </FiLayoutBlock>
-            <HomeValueEntry v-if="block.key === 'daily_topics'" :players="valuePreview" @open="openPlayerValues" />
+            <HomeValueEntry v-if="block.key==='daily_topics'" :players="leaders" @open="openPlayerValues" />
           </template>
-        </template>
-      </view>
+        </view>
+      </template>
     </view>
+    <HomeSeasonSheet :mode="sheet" :season="currentSeason" :team="teamStanding" :team-name="fanEntriesTeam.teamName"
+      :squad="squad" :selected="selectedPlayer" :players="sheet==='player' ? values : []" :loading="valuesLoading"
+      @select="selectPlayer" @squad="sheet='squad'" @close="closeSeasonSheet" />
 
     <FiGoalMatchDialog
       v-if="selectedScorerMatch"
@@ -116,7 +108,7 @@
 <script setup lang="ts">
 import { buildSharePath, buildShareQuery } from '../../utils/shareSource'
 import { useNavigationLayout } from '../../composables/useNavigationLayout'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { onHide, onShareAppMessage, onShareTimeline, onShow } from '@dcloudio/uni-app'
 import HomeValueEntry from './components/HomeValueEntry.vue'
 import { getPlayerValues } from '../../api/playerValues'
@@ -129,18 +121,14 @@ import FiLoginFloat from '../../components/FiLoginFloat.vue'
 import { usePageLayout } from '../../composables/usePageLayout'
 import HomeDailyTopics from './components/HomeDailyTopics.vue'
 import HomeSupportPanel from './components/HomeSupportPanel.vue'
-import HomeFanEntries from './components/HomeFanEntries.vue'
 import HomeSkeleton from './components/HomeSkeleton.vue'
 import FiLaunchSplash from '../../components/FiLaunchSplash.vue'
 import { useLaunchSplash } from '../../composables/useLaunchSplash'
-import HomeStoryPanel from './components/HomeStoryPanel.vue'
-import HomeRankingPanel from './components/HomeRankingPanel.vue'
 import FiGoalMatchDialog from '../../components/FiGoalMatchDialog.vue'
-import HomeStandingsPanel from './components/HomeStandingsPanel.vue'
 import HomeTechStatsSheet from './components/HomeTechStatsSheet.vue'
 import HomeTeamSeasonSheet from './components/HomeTeamSeasonSheet.vue'
 import HomeFavoriteTeamSheet from './components/HomeFavoriteTeamSheet.vue'
-import { getAvailableRounds, getMatches, getOverview } from '../../api/insight'
+import { getAvailableRounds, getMatches, getOverview, getRankings } from '../../api/insight'
 import type {
   InsightOverviewResponse,
   MatchCard,
@@ -148,19 +136,16 @@ import type {
   OverviewStanding,
   PlayerMatchGoals,
   RoundReference,
+  StandingsTableEntry,
 } from '../../types/insight'
 import { extractApiErrorMessage } from '../../utils/apiError'
 import { useAppSession } from '../../stores/appSession'
 import { buildTacticsEntryUrl } from '../../utils/lineupLinks'
 import { buildTransferEntryUrl } from '../../utils/transferLinks'
 import { useRuntimeConfig } from '../../stores/runtimeConfig'
-import { buildHeadlineTitleParts } from '../../utils/homeViewText'
 import { rememberPostLoginRedirect } from '../../utils/postLoginRedirect'
 import { reportPageActivity } from '../../utils/userActivity'
 import {
-  buildHomeHeadlineBody,
-  buildHomeWatchPoints,
-  resolveHomeLoadPlan,
   resolveHomePulseLeadMatch,
   resolveHomePulseMatches,
   resolveHomePulseTechStats,
@@ -175,16 +160,26 @@ import { createHomeSessionSync } from './sessionEffects'
 import { useHomeMatchClock } from './useHomeMatchClock'
 import { useHomeSupportData } from './useHomeSupportData'
 import { useHomeTicketSale } from './useHomeTicketSale'
-import { useHomeFanEntries } from './useHomeFanEntries'
 import { useHomeDailyTopics } from './useHomeDailyTopics'
 import { useDailyTopicAudio } from '../../composables/useDailyTopicAudio'
 import { topicDetailUrl } from './dailyTopics'
 
+import { homeStandingsTable, seasonFinished } from './homeSeason'
+import { resolveHomeFanTeam } from './homeFanEntriesHelpers'
+import HomeSeasonSheet from './components/HomeSeasonSheet.vue'
+import HomeSquad from './components/HomeSquad.vue'
+import HomeRound from './components/HomeRound.vue'
+import FiFanTools from '../../components/FiFanTools.vue'
+import FiSectionHeading from '../../components/FiSectionHeading.vue'
+import FiSegmented from '../../components/FiSegmented.vue'
+import FiPlayerGoalsTable from '../../components/FiPlayerGoalsTable.vue'
+import FiStandingsTable from '../../components/FiStandingsTable.vue'
+
 const { navigationPageStyle } = useNavigationLayout()
 
-const currentSeason = new Date().getFullYear()
 let homeLoadRevision = 0
-const loading = ref(true)
+const sheet = ref<'report'|'squad'|'player'|null>(null)
+const selectedPlayer = ref<PlayerValue|null>(null)
 // 首屏三路加载（总览/话题/助力）首次全部落定后置 true，此后刷新不再回到骨架。
 const homeInitialSettled = ref(false)
 const splash = useLaunchSplash(homeInitialSettled)
@@ -198,7 +193,6 @@ const rounds = ref<RoundReference[]>([])
 const runtimeConfig = useRuntimeConfig()
 const selectedPulseMatch = ref<HomePulseLeadMatch | null>(null)
 const selectedScorerMatch = ref<{ playerName: string; match: PlayerMatchGoals } | null>(null)
-const valuePreview = ref<PlayerValue[]>([])
 const selectedStandingsTeam = ref<OverviewStanding | null>(null)
 const allSeasonMatches = ref<MatchCard[] | null>(null)
 const teamSeasonMatchesLoading = ref(false)
@@ -225,22 +219,44 @@ const {
   resetSessionScopedState: resetHomeSupportSessionState,
 } = useHomeSupportData({ session })
 const pageStyle = computed(() => {
-  const locked = favoriteTeamSheetVisible.value || selectedScorerMatch.value || selectedPulseMatch.value || selectedStandingsTeam.value
+  const locked = sheet.value || favoriteTeamSheetVisible.value || selectedScorerMatch.value || selectedPulseMatch.value || selectedStandingsTeam.value
   return navigationPageStyle.value + (locked ? 'overflow: hidden;' : 'overflow: visible;')
 })
 const { saleStartAt: ticketSaleStartAt, loadTicketSaleMatches } = useHomeTicketSale(
   computed(() => supportProfile.value?.next_match ?? null),
 )
-const {
-  resolvedTeam: fanEntriesTeam,
-  consensus: fanLineupConsensus,
-  transferSummary: fanTransferSummary,
-  refresh: refreshFanEntries,
-} = useHomeFanEntries({
-  session,
-  supportProfile,
-  supportLoading,
+const fanEntriesTeam = computed(() => resolveHomeFanTeam({
+  hasAuthToken:hasAuthToken.value, supportLoading:supportLoading.value, profile:supportProfile.value,
+}))
+const currentSeason = computed(() => overview.value?.current_season ?? new Date().getFullYear())
+const table = ref<StandingsTableEntry[]>([])
+const teamStanding = computed(() => table.value.find(t => t.team_id === fanEntriesTeam.value.teamId))
+const offSeason = computed(() => seasonFinished(
+  currentSeason.value, overview.value?.total_teams ?? 0, rounds.value, table.value,
+  liveMatches.value, supportProfile.value?.next_match ?? null,
+))
+const logos = computed(() => {
+  const urls: Record<string,string> = {}
+  for (const team of table.value) urls[team.team_name] = team.avatar_storage_url || ''
+  for (const m of liveMatches.value) {
+    if (m.home_team_avatar) urls[m.home_team_name] = m.home_team_avatar
+    if (m.away_team_avatar) urls[m.away_team_name] = m.away_team_avatar
+  }
+  return urls
 })
+const values = shallowRef<PlayerValue[]>([])
+const valuesLoading = ref(false)
+const leaders = computed(() => values.value.slice(0,3))
+const squad = computed(() => values.value.filter(p => p.team_id === fanEntriesTeam.value.teamId))
+function selectPlayer(player:PlayerValue) {
+  selectedPlayer.value = player
+  sheet.value = 'player'
+}
+function closeSeasonSheet() {
+  sheet.value = null
+  selectedPlayer.value = null
+}
+watch([session.revision, currentSeason, offSeason], closeSeasonSheet)
 // 比赛当天或开票当天首页显示时分秒倒计时，此时按秒刷新时钟；其余时间每分钟刷新即可。
 const homeMatchNow = useHomeMatchClock(
   (now) => resolveHomeSupportMatchCountdownClock(supportProfile.value?.next_match ?? null, now) !== null
@@ -264,16 +280,17 @@ watch([session.revision, session.currentUser], ([revision, user], [previousRevis
   }
 })
 
-const standings = computed<OverviewStanding[]>(() => overview.value?.standings_top ?? [])
+const standings = computed<OverviewStanding[]>(() => table.value.length ? table.value.slice(0,4) : overview.value?.standings_top ?? [])
 const scorers = computed<OverviewPlayer[]>(() => overview.value?.top_scorers ?? [])
-const recentMatches = computed(() => (overview.value?.recent_matches ?? []).slice(0, 4))
-const insightSummary = computed(() => overview.value?.insight_summary ?? null)
-const pulseMatches = computed(() =>
-  resolveHomePulseMatches(liveMatches.value, recentMatches.value),
-)
-const leadMatch = computed(() =>
-  pulseMatches.value[0] ?? resolveHomePulseLeadMatch(liveMatches.value, recentMatches.value),
-)
+const recentMatches = computed(() => overview.value?.recent_matches ?? [])
+const pulseMatches = computed(() => resolveHomePulseMatches(liveMatches.value, recentMatches.value))
+const teamMatch = computed(() => {
+  const { teamId, teamName } = fanEntriesTeam.value
+  return resolveHomePulseLeadMatch(
+    liveMatches.value.filter(m => m.home_team_id === teamId || m.away_team_id === teamId),
+    recentMatches.value.filter(m => m.home_team_name === teamName || m.away_team_name === teamName),
+  ) ?? undefined
+})
 const selectedStandingsTeamMatches = computed<HomeTeamSeasonMatch[]>(() => {
   if (!selectedStandingsTeam.value || !allSeasonMatches.value) {
     return []
@@ -281,8 +298,6 @@ const selectedStandingsTeamMatches = computed<HomeTeamSeasonMatch[]>(() => {
 
   return resolveHomeTeamSeasonMatches(selectedStandingsTeam.value, allSeasonMatches.value)
 })
-const topTeam = computed<OverviewStanding | null>(() => standings.value[0] ?? null)
-const topScorer = computed<OverviewPlayer | null>(() => scorers.value[0] ?? null)
 const supportFavoriteTeam = computed(() => supportProfile.value?.favorite_team ?? null)
 const {
   edition: topicEdition,
@@ -295,62 +310,17 @@ const topicAudio = useDailyTopicAudio(topicEdition)
 function openDailyTopic(id: string) { uni.navigateTo({ url: topicDetailUrl(id) }) }
 function openMoreTopics() { uni.navigateTo({ url: '/pages/topics/index' }) }
 
-const updatedAtLabel = computed(() => {
-  if (!overview.value?.latest_scrape_finished_at) {
-    return '等待同步'
-  }
-
-  const date = new Date(overview.value.latest_scrape_finished_at)
-  return `${date.getMonth() + 1}/${date.getDate()} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
-})
-
-const headlineTitleParts = computed(() =>
-  buildHeadlineTitleParts({
-    headline: insightSummary.value?.headline ?? null,
-    leadMatch: leadMatch.value
-      ? {
-          homeTeamName: leadMatch.value.home_team_name,
-          awayTeamName: leadMatch.value.away_team_name,
-          homeScore: leadMatch.value.home_score,
-          awayScore: leadMatch.value.away_score,
-        }
-      : null,
-    topTeamName: topTeam.value?.team_name ?? null,
-  }),
-)
-
-const headlineBody = computed(() =>
-  buildHomeHeadlineBody({
-    summary: insightSummary.value?.summary ?? null,
-    topScorer: topScorer.value,
-  }),
-)
-
-const watchPoints = computed(() =>
-  buildHomeWatchPoints({
-    bullets: insightSummary.value?.bullets ?? [],
-    leadMatch: leadMatch.value,
-    topTeam: topTeam.value,
-    topScorer: topScorer.value,
-    secondScorer: scorers.value[1] ?? null,
-  }),
-)
-
 function showScorerMatch(playerName: string, match: PlayerMatchGoals) {
   selectedScorerMatch.value = { playerName, match }
 }
 
 onShareAppMessage(() => ({
-  title: supportFavoriteTeam.value
-    ? `${supportFavoriteTeam.value.team_name} 下一场先为谁站队？`
-    : '足球洞察：每日电报，关注成都蓉城',
+  title: offSeason.value ? fanEntriesTeam.value.teamName + ' · 中超赛季回顾' : '足球洞察 · ' + fanEntriesTeam.value.teamName + '主队赛况',
   path: buildSharePath('/pages/home/index', 'home'),
 }))
 
 onShareTimeline(() => ({
-  title: supportFavoriteTeam.value
-    ? `${supportFavoriteTeam.value.team_name} 下一场先为谁站队？`
-    : '足球洞察：每日电报，关注成都蓉城',
+  title: offSeason.value ? fanEntriesTeam.value.teamName + ' · 中超赛季回顾' : '足球洞察 · ' + fanEntriesTeam.value.teamName + '主队赛况',
   query: buildShareQuery('home'),
 }))
 
@@ -380,17 +350,20 @@ async function ensureAllSeasonMatchesLoaded() {
   teamSeasonMatchesErrorMessage.value = ''
 
   try {
-    const availableRounds = rounds.value.length ? rounds.value : await getAvailableRounds(currentSeason)
+    const season = currentSeason.value
+    const availableRounds = rounds.value.length ? rounds.value : await getAvailableRounds(season)
+    if (season !== currentSeason.value) return
     if (!rounds.value.length) {
       rounds.value = availableRounds
     }
 
     const responses = await Promise.all(
       availableRounds.map((round) =>
-        getMatches({ mode: 'round', season: currentSeason, roundNumber: round.round_number }),
+        getMatches({ mode: 'round', season, roundNumber: round.round_number }),
       ),
     )
 
+    if (season !== currentSeason.value) return
     const matchMap = new Map<number, MatchCard>()
     for (let i = 0; i < responses.length; i += 1) {
       const matches = responses[i].matches
@@ -423,46 +396,62 @@ function closeStandingsTeamSheet() {
   teamSeasonMatchesErrorMessage.value = ''
 }
 
+let lastRefresh = 0
 async function loadPage() {
   const revision = ++homeLoadRevision
-  loading.value = true
+  lastRefresh = Date.now()
+  const request = { mode:'live' as const, season:currentSeason.value, roundNumber:null }
+  void runtimeConfig.ensureRuntimeConfig()
+  // 轮次跟随后端的赛季年份，跨年休赛时仍能读取上赛季。
+  const summary = getOverview(request)
+  const [info, matches, rankings, schedule] = await Promise.allSettled([
+    summary, getMatches(request), getRankings(request),
+    summary.then(data => getAvailableRounds(data.current_season)),
+  ])
+  if (revision !== homeLoadRevision) return
+  if (info.status === 'rejected') {
+    errorMessage.value = extractApiErrorMessage(info.reason, '首页数据加载失败')
+    return
+  }
+  const season = info.value.current_season
+  const changed = season !== currentSeason.value
+  if (changed) {
+    allSeasonMatches.value = null
+    closeStandingsTeamSheet()
+    closePulseMatchTechStats()
+    selectedScorerMatch.value = null
+    values.value = []
+  }
   errorMessage.value = ''
+  overview.value = info.value
+  if (matches.status === 'fulfilled' && matches.value.current_season === season) liveMatches.value = matches.value.matches
+  else if (changed) liveMatches.value = []
+  if (rankings.status === 'fulfilled' && rankings.value.current_season === season) table.value = homeStandingsTable(rankings.value.standings_tables)
+  else if (changed) table.value = []
+  if (schedule.status === 'fulfilled') rounds.value = schedule.value
+  else if (changed) rounds.value = []
+}
+watch([overview, offSeason], () => { void loadValues() })
 
+let valueRevision = 0
+async function loadValues() {
+  const revision = ++valueRevision
+  valuesLoading.value = true
   try {
-    const loadPlan = resolveHomeLoadPlan(hasAuthToken.value)
-    if (!loadPlan.critical.includes('overview')) {
-      throw new Error('首页首屏加载计划缺少 overview')
-    }
-
-    const response = await getOverview({ mode: 'live', season: currentSeason, roundNumber: null })
-    if (revision !== homeLoadRevision) return
-    liveMatches.value = []
-    overview.value = response
-    void loadDeferredHomeData(revision)
+    const players = await getPlayerValues(!offSeason.value, true)
+    if (revision === valueRevision) values.value = players
   } catch (error) {
-    if (revision === homeLoadRevision) errorMessage.value = extractApiErrorMessage(error, '首页数据加载失败，请稍后重试。')
+    console.warn('[home] 身价数据加载失败',error)
   } finally {
-    if (revision === homeLoadRevision) loading.value = false
+    if (revision === valueRevision) valuesLoading.value = false
   }
 }
 
-async function loadDeferredHomeData(revision: number) {
-  try {
-    const [liveMatchesResponse, roundsResponse] = await Promise.all([
-      getMatches({ mode: 'live', season: currentSeason, roundNumber: null }),
-      getAvailableRounds(currentSeason),
-      // 公共配置走共享 store（60 秒缓存/失败保留上次成功值），结果由 store 发布。
-      runtimeConfig.ensureRuntimeConfig(),
-    ])
-
-    if (revision !== homeLoadRevision) return
-    liveMatches.value = liveMatchesResponse.matches
-    rounds.value = roundsResponse
-  } catch (error) {
-    if (revision === homeLoadRevision) console.warn('[home] deferred data load failed', error)
-  }
-}
-
+watch(homeMatchNow, now => {
+  if (now - lastRefresh < 300_000) return
+  void loadPage()
+  void loadSupportData()
+})
 function handleSupportLogin() {
   rememberPostLoginRedirect({
     type: 'switchTab',
@@ -475,6 +464,7 @@ function handleSupportLogin() {
 
 let teamOpenRevision = 0
 async function openFavoriteTeamSheet() {
+  if (!hasAuthToken.value) return handleSupportLogin()
   const revision = ++teamOpenRevision
   const sessionRevision = session.revision.value
   await loadSupportTeams()
@@ -487,7 +477,7 @@ function closeFavoriteTeamSheet() {
   teamOpenRevision++
   favoriteTeamSheetVisible.value = false
 }
-onHide(closeFavoriteTeamSheet)
+onHide(() => { closeFavoriteTeamSheet(); closeSeasonSheet() })
 
 async function handleConfirmFavoriteTeam() {
   const teamId = selectedFavoriteTeamId.value
@@ -533,26 +523,31 @@ async function handleHomeSupportVote(teamId: number) {
   }
 }
 
-function openLineupBoard() { uni.navigateTo({ url: buildTacticsEntryUrl(fanEntriesTeam.value.teamId) }) }
-function openTransferBoard() { uni.navigateTo({ url: buildTransferEntryUrl('stay') }) }
-function openDirector() {
+function openTool(key:'tactics'|'transfer'|'director') {
   const teamId = fanEntriesTeam.value.teamId
-  uni.navigateTo({ url: teamId ? `/pages/director/index?team_id=${teamId}` : '/pages/director/index' })
+  const url = key === 'tactics' ? buildTacticsEntryUrl(teamId)
+    : key === 'transfer' ? buildTransferEntryUrl('stay') : '/pages/director/index?team_id=' + teamId
+  uni.navigateTo({ url })
 }
-
+function openRankings() { uni.switchTab({ url:'/pages/rankings/index' }) }
+const tabs = [{key:'standings',label:'积分榜'},{key:'top_scorers',label:'射手榜'}]
+const ranking = ref('standings')
 const { visibleBlocks, pageBackgroundImageUrl, isBlockVisible, refreshLayout } = usePageLayout('home')
-const hasVisibleOverviewBlock = computed(
-  () => isBlockVisible('story_pulse') || isBlockVisible('standings') || isBlockVisible('top_scorers'),
-)
+const bothTables = computed(() => isBlockVisible('standings') && isBlockVisible('top_scorers'))
+const heroBlock = computed(() => visibleBlocks.value.find(b => b.key==='my_team_support'))
+const feedBlocks = computed(() => visibleBlocks.value.filter(b => {
+  if (b.key==='my_team_support') return false
+  if (b.key==='story_pulse') return offSeason.value || pulseMatches.value.length > 0
+  if (b.key==='top_scorers') return !bothTables.value && scorers.value.length > 0
+  if (b.key==='standings') return standings.value.length > 0
+  return true
+}))
 
 onShow(() => {
   reportPageActivity('home')
   void refreshLayout()
   const pending = [loadPage(), loadDailyTopics(), loadSupportData()]
-  void getPlayerValues(true).then(rows => { valuePreview.value = rows })
-    .catch(error => console.warn('[home] 身价预览加载失败', error))
   void loadTicketSaleMatches()
-  void refreshFanEntries()
   if (!homeInitialSettled.value) {
     void Promise.allSettled(pending).then(() => { homeInitialSettled.value = true })
   }
@@ -572,23 +567,22 @@ onShow(() => {
   box-sizing: border-box;
 }
 
-.page {
-  padding: var(--fi-space-24) var(--fi-space-16) var(--fi-space-40);
-  display: flex;
-  flex-direction: column;
-  gap: var(--fi-space-card-gap);
+.feed {
+  position:relative;
+  padding:var(--fi-space-32) var(--fi-space-32) var(--fi-space-48);
+  display:flex;
+  flex-direction:column;
+  gap:var(--fi-space-36);
+  background:var(--fi-color-surface);
 }
-
-.state-card {
-  background: var(--fi-color-surface-frosted);
-  border-radius: var(--fi-component-panel-radius);
-  border: var(--fi-border-card);
-  box-shadow: var(--fi-shadow-card);
-  padding: var(--fi-space-20);
+.overlap {
+  border-radius:var(--fi-radius-xl) var(--fi-radius-xl) 0 0;
+  margin-top:calc(-1 * var(--fi-space-36));
 }
-
-.state-card--error text {
-  font-size: var(--fi-font-28);
-  color: var(--fi-color-error);
-}
+.translucent { background:var(--fi-color-surface-frosted); }
+.section { display:grid; gap:var(--fi-space-20); grid-template-columns:minmax(0,1fr); }
+.more,.club,.error { font-size:var(--fi-font-24); color:var(--fi-color-text-secondary); }
+.club { display:flex; align-items:center; gap:var(--fi-space-10); }
+.club image { width:var(--fi-space-36); height:var(--fi-space-36); }
+.error { color:var(--fi-color-danger); }
 </style>

@@ -10,6 +10,12 @@
 :root,
 page {
   /* ===== Primitive：颜色 ===== */
+  --fi-primitive-night: #06121f;
+  --fi-primitive-lime: #c1fc39;
+  --fi-primitive-pitch: #086b49;
+  --fi-primitive-mint: #e2f8e9;
+  --fi-primitive-arena: linear-gradient(115deg, #06121f, #0a2942 70%, #084145);
+  --fi-primitive-sprint: linear-gradient(108deg, #ddff84, #bafc48 34%, #54ed99 68%, #058c8e);
   --fi-primitive-white: #ffffff;
   --fi-primitive-red: #dc2626;
   --fi-primitive-blue: #1f56b8;
@@ -18,12 +24,12 @@ page {
   --fi-primitive-red-deep: #b91c1c;
   --fi-primitive-red-darker: #991b1b;
   --fi-primitive-green: #26a269;
-  --fi-primitive-ranking-pressed: rgba(220, 38, 38, 0.08);
-  --fi-primitive-goal-bar: rgba(220, 38, 38, 0.55);
+  --fi-primitive-ranking-pressed: #edf8dc;
+  --fi-primitive-goal-bar: #268760;
   --fi-primitive-hat-trick-text: #a86508;
   --fi-primitive-hat-trick-bg: #fff4d6;
-  --fi-primitive-ink: #15161b;
-  --fi-primitive-ink-deep: #121212;
+  --fi-primitive-ink: #0b1727;
+  --fi-primitive-ink-deep: #071525;
   --fi-primitive-member-gold: #e9c477;
   --fi-primitive-member-profile-bg: #f1efeb;
   --fi-primitive-member-profile-shade: linear-gradient(110deg, rgba(249, 247, 243, 0.72), rgba(241, 240, 238, 0.42));
@@ -34,31 +40,27 @@ page {
   --fi-primitive-member-ribbon-sheen: rgba(255, 248, 235, 0.24);
   --fi-primitive-member-ribbon-line: rgba(130, 87, 43, 0.22);
   --fi-primitive-member-scene-curve: 28rpx;
-  --fi-primitive-segmented-track: rgba(246, 247, 251, 0.92);
-  --fi-primitive-segmented-idle: #7f8490;
+  --fi-primitive-segmented-track: #eef2f6;
+  --fi-primitive-segmented-idle: #566578;
   --fi-primitive-opacity-pressed: 0.7;
   --fi-primitive-opacity-watermark: 0.14;
   --fi-primitive-icon-sm: 32rpx;
   --fi-primitive-icon-md: 40rpx;
   --fi-primitive-avatar-md: 96rpx;
-  --fi-primitive-grey-text: #8f9198;
+  --fi-primitive-grey-text: #697487;
   --fi-primitive-timeline-rail: #cfd9de;
   --fi-primitive-heart-like: #f91880;
-  --fi-primitive-grey-text-deep: #6d7280;
-  --fi-primitive-grey-text-soft: #7a7f8b;
+  --fi-primitive-grey-text-deep: #4e6075;
+  --fi-primitive-grey-text-soft: #637283;
   --fi-primitive-team-form-line: #a8afb9;
   --fi-primitive-result-win: #2e9e5b;
   --fi-primitive-result-draw: #e0a526;
   --fi-primitive-result-loss: #d64545;
   --fi-primitive-result-upcoming: #9aa0a6;
-  --fi-primitive-team-form-halo: rgba(220, 38, 38, 0.10);
   --fi-primitive-team-form-pressed: rgba(220, 38, 38, 0.04);
   --fi-primitive-space-72: 72rpx;
-  --fi-primitive-shadow-team-form-latest: 0 0 0 4rpx var(--fi-primitive-team-form-halo), 0 0 8rpx 2rpx rgba(220, 38, 38, 0.55), 0 0 16rpx 4rpx rgba(220, 38, 38, 0.24);
-  --fi-primitive-shadow-team-form-latest-draw: 0 0 0 4rpx rgba(168, 175, 185, 0.14), 0 0 8rpx 2rpx rgba(168, 175, 185, 0.55), 0 0 16rpx 4rpx rgba(168, 175, 185, 0.24);
-  --fi-primitive-shadow-team-form-latest-loss: 0 0 0 4rpx rgba(38, 162, 105, 0.10), 0 0 8rpx 2rpx rgba(38, 162, 105, 0.55), 0 0 16rpx 4rpx rgba(38, 162, 105, 0.24);
-  --fi-primitive-canvas: #f6f7fb;
-  --fi-primitive-canvas-soft: #f7f8fa;
+  --fi-primitive-canvas: #eff3f6;
+  --fi-primitive-canvas-soft: #f4f7f9;
   --fi-primitive-page-backdrop-mid: rgba(247, 248, 250, 0.55);
   --fi-primitive-page-backdrop-fade: linear-gradient(180deg, transparent 45%, var(--fi-primitive-page-backdrop-mid) 78%, var(--fi-primitive-canvas-soft) 100%);
   --fi-primitive-surface-frosted: rgba(255, 255, 255, 0.92);
@@ -66,7 +68,7 @@ page {
   --fi-primitive-topic-audio-surface: #fef2f2;
   --fi-primitive-topic-card-height: 340rpx;
   --fi-primitive-topic-gallery-height: 440rpx;
-  --fi-primitive-ink-rgb: 21, 22, 27;
+  --fi-primitive-ink-rgb: 11, 23, 39;
   --fi-primitive-white-rgb: 255, 255, 255;
 
   /* ===== Primitive：间距（数字刻度，单位 rpx） ===== */
@@ -99,6 +101,8 @@ page {
   --fi-primitive-font-36: 36rpx;
   --fi-primitive-font-44: 44rpx;
   --fi-primitive-font-50: 50rpx;
+  --fi-primitive-font-128: 128rpx;
+  --fi-primitive-dock-clearance: 240rpx;
   --fi-primitive-font-48: 48rpx;
 
   /* ===== Primitive：行高 ===== */
@@ -123,11 +127,11 @@ page {
   --fi-primitive-border-width: 2rpx;
   --fi-primitive-divider: #ececf1;
   --fi-primitive-divider-soft: #f0f1f5;
-  --fi-primitive-border-card: rgba(236, 236, 241, 0.95);
+  --fi-primitive-border-card: transparent;
   --fi-primitive-border-chip: rgba(232, 233, 238, 0.95);
 
   /* ===== Primitive：阴影 ===== */
-  --fi-primitive-shadow-card: 0 20rpx 48rpx rgba(26, 28, 36, 0.06);
+  --fi-primitive-shadow-card: 0 6rpx 24rpx rgba(11, 23, 39, 0.045);
   --fi-primitive-shadow-card-strong: 0 18rpx 46rpx rgba(26, 28, 36, 0.07);
   --fi-primitive-shadow-soft: 0 8rpx 18rpx rgba(18, 20, 28, 0.06);
   --fi-primitive-shadow-floating: 0 24rpx 60rpx rgba(26, 28, 36, 0.08);
@@ -136,7 +140,7 @@ page {
   --fi-primitive-green-deep: #167348;
   --fi-primitive-green-soft: #eef8f2;
   --fi-primitive-red-soft: #fff1f0;
-  --fi-primitive-pitch: #e3f1e7;
+  --fi-primitive-pitch-field: #e3f1e7;
   --fi-primitive-pitch-line: #c4e2cd;
 
   /* ===== Primitive：动效（取自 FiBottomSheet / FiSegmented 现值） ===== */
@@ -159,7 +163,33 @@ page {
 
   /* ===== Semantic：颜色 ===== */
   /* 兼容 uni.css 时代的既有语义名（值保持不变） */
-  --fi-color-primary: var(--fi-primitive-red);
+  --fi-color-danger: var(--fi-primitive-red-deep);
+  --fi-color-danger-soft: var(--fi-primitive-red-soft);
+  --fi-color-blue: var(--fi-primitive-blue);
+  --fi-space-crest-hero: 120rpx;
+  --fi-color-night: var(--fi-primitive-night);
+  --fi-color-lime: var(--fi-primitive-lime);
+  --fi-color-pitch: var(--fi-primitive-pitch);
+  --fi-color-pitch-soft: var(--fi-primitive-mint);
+  --fi-color-on-night: var(--fi-primitive-white);
+  --fi-color-night-muted: #d8e4ef;
+  --fi-color-night-glass: rgba(4, 20, 38, .76);
+  --fi-color-light-glass: rgba(255, 255, 255, .16);
+  --fi-color-ice: #e7f1ff;
+  --fi-color-amber-soft: #fff0d9;
+  --fi-color-amber: #954906;
+  --fi-gradient-arena: var(--fi-primitive-arena);
+  --fi-gradient-sprint: var(--fi-primitive-sprint);
+  --fi-component-tool-tactics: linear-gradient(150deg,#eaf9ef,#f1f9f4);
+  --fi-component-tool-transfer: linear-gradient(150deg,#fff1e9,#fff6ee);
+  --fi-component-tool-director: linear-gradient(150deg,#eaf2ff,#f2f6ff);
+  --fi-component-value-speed: linear-gradient(120deg, transparent 46%, #e6ffafa8 46% 49%, transparent 49% 51%, #e6ffaf7a 51% 52%, transparent 52% 65%, #088f9459 65% 82%, transparent 82% 86%, #0321397d 86% 90%, #04345094 90%);
+  --fi-component-title-mark: linear-gradient(transparent 70%, var(--fi-color-lime) 70% 94%, transparent 94%);
+  --fi-component-action-bg: var(--fi-gradient-sprint);
+  --fi-component-arena-bg: var(--fi-gradient-arena);
+  --fi-component-sport-tilt: skewX(-9deg);
+  --fi-component-brand-stripes: 16rpx 0 rgba(193, 252, 57, .55), 32rpx 0 rgba(193, 252, 57, .26);
+  --fi-color-primary: var(--fi-color-pitch);
   /* 阵容里其他球队的球员（队名角标、搜索结果标签）。 */
   --fi-color-outsider: var(--fi-primitive-blue);
   --fi-color-outsider-soft: var(--fi-primitive-blue-soft);
@@ -191,7 +221,7 @@ page {
   --fi-color-text: #333333;
   --fi-color-text-grey: #999999;
   --fi-color-bg: #ffffff;
-  --fi-color-bg-grey: #f6f5f2;
+  --fi-color-bg-grey: var(--fi-color-page-soft);
   --fi-color-border: #c8c7cc;
 
   /* 按存量实际用色补充的语义层 */
@@ -207,13 +237,10 @@ page {
   --fi-color-result-upcoming: var(--fi-primitive-result-upcoming);
   --fi-color-team-form-pressed: var(--fi-primitive-team-form-pressed);
   --fi-color-surface: var(--fi-primitive-white);
-  --fi-shadow-team-form-latest: var(--fi-primitive-shadow-team-form-latest);
-  --fi-shadow-team-form-latest-draw: var(--fi-primitive-shadow-team-form-latest-draw);
-  --fi-shadow-team-form-latest-loss: var(--fi-primitive-shadow-team-form-latest-loss);
-  --fi-color-primary-deep: var(--fi-primitive-red-deep);
-  --fi-color-primary-darker: var(--fi-primitive-red-darker);
+  --fi-color-primary-deep: #09553c;
+  --fi-color-primary-darker: #063b30;
   /* 主色浅底：选中态、小标签底色 */
-  --fi-color-primary-soft: var(--fi-primitive-red-soft);
+  --fi-color-primary-soft: var(--fi-color-pitch-soft);
   --fi-color-page: var(--fi-primitive-canvas);
   --fi-color-page-soft: var(--fi-primitive-canvas-soft);
   --fi-color-page-backdrop-fade: var(--fi-primitive-page-backdrop-fade);
@@ -224,11 +251,11 @@ page {
   --fi-space-topic-gallery-height: var(--fi-primitive-topic-gallery-height);
   --fi-color-overlay: rgba(var(--fi-primitive-ink-rgb), 0.46);
   --fi-color-success-accent: var(--fi-primitive-green);
-  --fi-color-seat-current: var(--fi-color-primary);
+  --fi-color-seat-current: var(--fi-primitive-red);
   --fi-color-seat-current-bg: var(--fi-primitive-red-soft);
   --fi-color-seat-desired: var(--fi-primitive-green-deep);
   --fi-color-seat-desired-bg: var(--fi-primitive-green-soft);
-  --fi-color-pitch: var(--fi-primitive-pitch);
+  --fi-color-pitch-field: var(--fi-primitive-pitch-field);
   --fi-color-pitch-line: var(--fi-primitive-pitch-line);
   --fi-color-lineup-grass: var(--fi-primitive-pitch-grass);
   /* 战术赞踩胶囊：浅底描边，与卡片同一调色板；赞选中用品牌红，踩选中用墨色（图标 PNG 同色，见 scripts/generate-reaction-icons.mjs） */
@@ -292,6 +319,9 @@ page {
   --fi-font-36: var(--fi-primitive-font-36);
   --fi-font-44: var(--fi-primitive-font-44);
   --fi-font-50: var(--fi-primitive-font-50);
+  --fi-space-dock-clearance: var(--fi-primitive-dock-clearance);
+  --fi-shadow-dock: 0 -12rpx 32rpx rgba(var(--fi-primitive-ink-rgb), 0.04);
+  --fi-font-128: var(--fi-primitive-font-128);
   --fi-font-48: var(--fi-primitive-font-48);
 
   /* ===== Semantic：行高 / 圆角 / 边框 / 阴影 / 字重 ===== */
@@ -326,8 +356,8 @@ page {
 
   /* ===== Component：组件契约 ===== */
   --fi-component-member-scene-curve: var(--fi-primitive-member-scene-curve);
-  --fi-component-btn-bg: var(--fi-color-primary);
-  --fi-component-btn-bg-deep: var(--fi-color-primary-deep);
+  --fi-component-btn-bg: var(--fi-color-night);
+  --fi-component-btn-bg-deep: var(--fi-color-text-strong);
   --fi-component-card-bg: var(--fi-primitive-white);
   --fi-component-card-text: var(--fi-color-text-primary);
   --fi-component-card-radius: var(--fi-radius-sm);
@@ -335,27 +365,27 @@ page {
   --fi-component-card-shadow: var(--fi-shadow-card);
   --fi-component-topic-gallery-height: var(--fi-space-topic-gallery-height);
   --fi-component-muted-text: var(--fi-color-text-muted);
-  --fi-component-kicker-text: var(--fi-color-text-muted);
+  --fi-component-kicker-text: var(--fi-color-pitch);
   --fi-component-kicker-size: var(--fi-font-22);
   --fi-component-title-text: var(--fi-color-text-strong);
-  --fi-component-title-size: var(--fi-font-44);
+  --fi-component-title-size: var(--fi-font-36);
   --fi-component-close-bg: var(--fi-color-page);
   --fi-component-close-text: var(--fi-color-text-secondary);
   --fi-component-close-size: var(--fi-font-24);
   /* FiPanel / FiSectionHeading 卡片与标题区契约（统一自洞察/首页面板的主流写法） */
   --fi-component-panel-bg: var(--fi-color-surface-panel);
-  --fi-component-panel-radius: var(--fi-radius-sm);
+  --fi-component-panel-radius: var(--fi-radius-lg);
   --fi-component-panel-border: var(--fi-border-card);
   --fi-component-panel-shadow: var(--fi-shadow-card);
-  --fi-component-panel-padding: var(--fi-space-20);
+  --fi-component-panel-padding: var(--fi-space-28);
   --fi-component-heading-gap: var(--fi-space-12);
   --fi-component-kicker-weight: var(--fi-weight-bold);
   --fi-component-kicker-tracking: 3rpx;
   --fi-component-title-gap: var(--fi-space-10);
   --fi-component-title-leading: var(--fi-leading-heading);
   --fi-component-title-weight: var(--fi-weight-extrabold);
-  --fi-component-title-size-lg: var(--fi-font-50);
-  --fi-component-title-size-xl: var(--fi-font-56);
+  --fi-component-title-size-lg: var(--fi-font-40);
+  --fi-component-title-size-xl: var(--fi-font-48);
   /* FiLoading 加载卡契约（值提取自组件原实现，视觉不变） */
   --fi-component-loading-bg: var(--fi-color-surface-frosted);
   --fi-component-loading-radius: var(--fi-radius-sm);
@@ -882,7 +912,7 @@ page {
   --fi-primitive-matches-page-bg-fade-background: linear-gradient(180deg, transparent 45%, rgba(247,248,250,0.55) 78%, #f7f8fa 100%);
   --fi-primitive-matches-96: 96rpx;
   --fi-primitive-matches-season-progress-track-background: #e6eaf1;
-  --fi-primitive-matches-season-progress-fill-background: linear-gradient(90deg, #15161b, #3a3d47);
+  --fi-primitive-matches-season-progress-fill-background: var(--fi-gradient-sprint);
   --fi-primitive-matches-season-progress-dot-inner-border-radius: 50%;
   --fi-primitive-matches-season-progress-dot-current-season-progress-dot-inner-box-shadow: 0 2rpx 10rpx rgba(220, 38, 38, 0.28);
   --fi-primitive-matches-season-progress-dot-current-season-progress-dot-selected-season-p-box-shadow: 0 4rpx 18rpx rgba(220, 38, 38, 0.42);
@@ -981,8 +1011,8 @@ page {
   --fi-space-brand-nav-row-size: var(--fi-primitive-brand-nav-row-size);
   --fi-primitive-brand-nav-logo-size: 64rpx;
   --fi-space-brand-nav-logo-size: var(--fi-primitive-brand-nav-logo-size);
-  --fi-primitive-brand-nav-bg: rgba(247, 248, 250, 0.82);
-  --fi-primitive-brand-nav-border: rgba(232, 233, 238, 0.72);
+  --fi-primitive-brand-nav-bg: var(--fi-primitive-night);
+  --fi-primitive-brand-nav-border: transparent;
   --fi-primitive-brand-nav-inverse: rgba(255, 255, 255, 0.82);
   --fi-primitive-brand-nav-logo-border: rgba(255, 255, 255, 0.78);
   --fi-primitive-brand-nav-text-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.36);
@@ -1050,13 +1080,6 @@ page {
   --fi-opacity-topic-history-crest: var(--fi-primitive-topic-history-crest-opacity);
   --fi-gradient-topic-hero: radial-gradient(ellipse at top right, var(--fi-color-topic-hero-glow), transparent 62%), linear-gradient(150deg, var(--fi-color-topic-hero-top), var(--fi-color-topic-hero-bg) 65%);
 
-  --fi-component-topic-hero-bg: var(--fi-gradient-topic-hero);
-  --fi-component-topic-hero-radius: var(--fi-radius-md);
-  --fi-component-topic-hero-title: var(--fi-color-topic-hero-text);
-  --fi-component-topic-hero-copy: var(--fi-color-topic-hero-muted);
-  --fi-component-topic-hero-action-height: 60rpx;
-  /* 容纳「▶ 加载中」：图标 20 + 间距 10 + 三字 72 + 两侧留白。 */
-  --fi-component-topic-hero-action-width: 136rpx;
   --fi-component-topic-crest-size: var(--fi-space-topic-hero-crest);
   --fi-component-topic-crest-opacity: var(--fi-opacity-topic-hero-crest);
   --fi-component-topic-crest-history-opacity: var(--fi-opacity-topic-history-crest);
@@ -1125,26 +1148,6 @@ page {
   --fi-shadow-match-card: var(--fi-primitive-match-card-shadow);
 }
 
-/* 首页双列互动入口：排阵容（绿茵战术）与球员点赞（热议红白） */
-:root,
-page {
-  --fi-primitive-fan-entry-lineup-border: rgba(47, 125, 79, 0.16);
-  --fi-primitive-fan-entry-like-border: rgba(220, 38, 38, 0.16);
-  --fi-primitive-fan-entry-lineup-gradient: linear-gradient(150deg, #eef8f2 0%, #ffffff 76%);
-  --fi-primitive-fan-entry-like-gradient: linear-gradient(150deg, #fff1f0 0%, #ffffff 76%);
-  --fi-primitive-fan-entry-pitch-width: 84rpx;
-  --fi-primitive-fan-entry-pitch-height: 100rpx;
-  --fi-primitive-fan-entry-avatar-overlap: -12rpx;
-
-  --fi-color-fan-entry-lineup-border: var(--fi-primitive-fan-entry-lineup-border);
-  --fi-color-fan-entry-like-border: var(--fi-primitive-fan-entry-like-border);
-  --fi-gradient-fan-entry-lineup: var(--fi-primitive-fan-entry-lineup-gradient);
-  --fi-gradient-fan-entry-like: var(--fi-primitive-fan-entry-like-gradient);
-  --fi-space-fan-entry-pitch-width: var(--fi-primitive-fan-entry-pitch-width);
-  --fi-space-fan-entry-pitch-height: var(--fi-primitive-fan-entry-pitch-height);
-  --fi-space-fan-entry-avatar-overlap: var(--fi-primitive-fan-entry-avatar-overlap);
-}
-
 /* 页面装修：自定义页面背景图与卡片背景图柔光遮罩 */
 :root,
 page {
@@ -1172,10 +1175,7 @@ page {
   --fi-pos-df: #38b6ff;
   --fi-pos-mf: #4cd964;
   --fi-pos-fw: #ff477e;
-  --fi-value-entry-bg: linear-gradient(110deg, #fff4de, #fff 66%);
-  --fi-value-entry-border: #efd7b1;
-  --fi-value-entry-note: #865324;
-  --fi-value-stage: radial-gradient(ellipse at 50% 110%, #4b3940, transparent 72%), #161d2b;
+  --fi-value-stage: var(--fi-gradient-arena);
   --fi-value-gold: #ffda89;
   --fi-value-silver: #d7e1ed;
   --fi-value-bronze: #f5bd99;

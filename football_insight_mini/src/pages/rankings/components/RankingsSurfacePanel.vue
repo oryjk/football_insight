@@ -241,20 +241,20 @@ async function centerActiveCategory(): Promise<void> {
   min-width: fit-content;
   padding: var(--fi-space-18) var(--fi-space-22);
   text-align: center;
-  background: rgba(239, 240, 244, 0.92);
+  background: var(--fi-color-page);
   border-radius: var(--fi-radius-round);
   font-size: var(--fi-font-24);
-  color: #696f7a;
+  color: var(--fi-color-text-muted);
   white-space: nowrap;
   line-height: var(--fi-leading-none);
   box-sizing: border-box;
 }
 
 .pill-row__item.active {
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-lime);
   font-weight: var(--fi-weight-extrabold);
-  background: var(--fi-primitive-ink);
-  box-shadow: 0 6rpx 14rpx rgba(21, 22, 27, 0.14);
+  background: var(--fi-color-night);
+  box-shadow: var(--fi-shadow-soft);
 }
 
 .pill-row__item-text {
@@ -264,10 +264,10 @@ async function centerActiveCategory(): Promise<void> {
 
 /* 身价弹层基于视窗定位，避开全局 .panel 入场动画保留的 transform。 */
 .ranking-surface {
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--fi-component-panel-bg);
   border-radius: var(--fi-component-panel-radius);
-  border: var(--fi-border-card);
-  box-shadow: var(--fi-shadow-card);
+  border: var(--fi-component-panel-border);
+  box-shadow: var(--fi-component-panel-shadow);
   position: relative;
   display: grid;
   gap: var(--fi-space-22);

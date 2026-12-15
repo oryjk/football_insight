@@ -577,8 +577,8 @@ function handleCustomSubmit(): void {
   margin: 0;
   padding: var(--fi-space-20);
   border-radius: var(--fi-radius-xs);
-  background: var(--fi-color-primary);
-  color: var(--fi-color-surface);
+  background: var(--fi-gradient-sprint);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-28);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-none);

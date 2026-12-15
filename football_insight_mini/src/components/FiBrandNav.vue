@@ -12,8 +12,8 @@
                     class="fi-brand-nav__logo"
                 />
                 <view class="fi-brand-nav__copy">
-                    <text class="fi-brand-nav__name">足球洞察</text>
-                    <text class="fi-brand-nav__tagline">{{ subtitle ?? brandSubtitle }}</text>
+                    <FiWordmark />
+                    <text v-if="subtitle || brandSubtitle !== DEFAULT_BRAND_SUBTITLE" class="fi-brand-nav__tagline">{{ subtitle ?? brandSubtitle }}</text>
                 </view>
             </view>
         </view>
@@ -22,7 +22,8 @@
 
 <script setup lang="ts">
 import logo from "../static/app-logo-mark.png";
-import { brandSubtitle } from "../utils/brandSubtitle";
+import FiWordmark from "./FiWordmark.vue";
+import { brandSubtitle, DEFAULT_BRAND_SUBTITLE } from "../utils/brandSubtitle";
 
 withDefaults(
     defineProps<{
@@ -71,11 +72,6 @@ const isH5 =
     -webkit-backdrop-filter: none;
 }
 
-.fi-brand-nav--transparent .fi-brand-nav__name {
-    color: var(--fi-color-bg);
-    text-shadow: var(--fi-shadow-brand-nav-text);
-}
-
 .fi-brand-nav--transparent .fi-brand-nav__tagline {
     color: var(--fi-color-brand-nav-inverse);
     text-shadow: var(--fi-shadow-brand-nav-tagline);
@@ -105,6 +101,7 @@ const isH5 =
 }
 
 .fi-brand-nav__logo {
+    filter: brightness(0) invert(1);
     flex: 0 0 auto;
     width: var(--fi-space-brand-nav-logo-size);
     height: var(--fi-space-brand-nav-logo-size);
@@ -114,24 +111,13 @@ const isH5 =
     flex: 1;
     min-width: 0;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     gap: var(--fi-space-12);
-}
-
-.fi-brand-nav__name {
-    flex-shrink: 0;
-    color: var(--fi-color-text-primary);
-    font-size: var(--fi-font-32);
-    font-weight: var(--fi-weight-black);
-    line-height: var(--fi-leading-none);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 .fi-brand-nav__tagline {
     min-width: 0;
-    color: var(--fi-color-text-muted);
+    color: var(--fi-color-night-muted);
     font-size: var(--fi-font-20);
     font-weight: var(--fi-weight-medium);
     line-height: var(--fi-leading-none);
@@ -164,7 +150,7 @@ const isH5 =
     margin: 0;
     padding: 0;
     background: transparent;
-    color: var(--fi-color-text-primary);
+    color: var(--fi-color-on-night);
     font-size: var(--fi-font-48);
     line-height: var(--fi-leading-none);
 }

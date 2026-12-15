@@ -4,13 +4,11 @@
         @click.self="emit('close')"
       >
         <view class="sheet-card tech-stats-sheet">
-          <view class="section-heading section-heading--compact">
-            <view>
-              <text class="section-kicker">比赛技术统计</text>
-              <text class="section-title">技术统计</text>
-            </view>
-            <button class="tech-stats-sheet__close" @click="emit('close')">关闭</button>
-          </view>
+          <FiSectionHeading kicker="比赛技术统计" title="技术统计" align="center">
+            <template #meta>
+              <button class="tech-stats-sheet__close" @click="emit('close')">关闭</button>
+            </template>
+          </FiSectionHeading>
 
           <view class="tech-stats-sheet__summary">
             <text class="tech-stats-sheet__teams">
@@ -52,6 +50,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import { computed } from 'vue'
 import FiBackIntercept from '../../../components/FiBackIntercept.vue'
 import type { MatchCard } from '../../../types/insight'

@@ -11,7 +11,7 @@
           <button @tap="homeTeam.load()">重试</button>
         </view>
         <view v-else-if="homeTeam.needsPick.value" class="pick">
-          <text class="pick__title">先选择你的主队</text>
+          <FiSectionHeading title="先选择你的主队" />
           <text class="pick__caption">转会表态只对你的主队，选定后会同步为首页的「我的主队」。</text>
           <view class="pick__grid">
             <view v-for="item in homeTeam.teams.value" :key="item.team_id" class="pick__item" :class="{ 'pick__item--selected': pendingTeamId === item.team_id }" role="button" :aria-label="item.team_name" hover-class="pick__item--pressed" @tap="pendingTeamId = item.team_id">
@@ -32,7 +32,7 @@
       <template v-for="block in visibleBlocks" :key="block.key">
         <FiLayoutBlock v-if="block.key === 'heading'" :background-image-url="block.background_image_url">
           <view class="transfer-entry-heading">
-            <text class="transfer-entry-title">转会表态</text>
+            <FiSectionHeading title="转会表态" size="lg" />
             <text class="transfer-entry-caption">送走谁、留下谁、买回谁，说出你的想法</text>
           </view>
         </FiLayoutBlock>
@@ -64,6 +64,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { onHide, onLoad, onShareAppMessage, onShow, onUnload } from '@dcloudio/uni-app'
+import FiSectionHeading from '../../components/FiSectionHeading.vue'
 import FiLayoutBlock from '../../components/FiLayoutBlock.vue'
 import FiPageBackdrop from '../../components/FiPageBackdrop.vue'
 import FiSecondaryNav from '../../components/FiSecondaryNav.vue'
@@ -138,7 +139,6 @@ onShow(() => {
 .home-team__name { color: var(--fi-color-text-strong); font-size: var(--fi-font-28); font-weight: var(--fi-weight-bold); }
 .home-team__tag { color: var(--fi-color-primary); font-size: var(--fi-font-22); font-weight: var(--fi-weight-bold); }
 .pick { display: flex; flex-direction: column; gap: var(--fi-space-16); }
-.pick__title { color: var(--fi-color-text-strong); font-size: var(--fi-font-32); font-weight: var(--fi-weight-extrabold); }
 .pick__caption { color: var(--fi-color-text-secondary); font-size: var(--fi-font-24); line-height: var(--fi-leading-normal); }
 .pick__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--fi-space-12); }
 .pick__item { display: flex; flex-direction: column; align-items: center; gap: var(--fi-space-8); padding: var(--fi-space-16) var(--fi-space-8); border-radius: var(--fi-radius-md); background: var(--fi-color-page); border: var(--fi-border-width) solid transparent; }
@@ -147,13 +147,12 @@ onShow(() => {
 .pick__avatar { width: var(--fi-space-56); height: var(--fi-space-56); }
 .pick__name { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--fi-color-text-strong); font-size: var(--fi-font-24); }
 .pick__error { color: var(--fi-color-primary); font-size: var(--fi-font-24); }
-.pick__confirm { margin: 0; padding: var(--fi-space-20) var(--fi-space-24); border: 0; border-radius: var(--fi-radius-round); background: var(--fi-color-primary); color: var(--fi-color-surface); font-size: var(--fi-font-28); font-weight: var(--fi-weight-bold); }
+.pick__confirm { margin: 0; padding: var(--fi-space-20) var(--fi-space-24); border: 0; border-radius: var(--fi-radius-round); background: var(--fi-component-action-bg); color: var(--fi-color-night); font-size: var(--fi-font-28); font-weight: var(--fi-weight-bold); }
 .pick__confirm::after { border: 0; }
 .pick__confirm--disabled { background: var(--fi-color-divider); color: var(--fi-color-text-muted); }
 .transfer-entry-page { position: relative; min-height: 100vh; box-sizing: border-box; padding: calc(var(--fi-brand-nav-height) + var(--fi-space-24)) var(--fi-space-16) calc(var(--fi-space-64) + env(safe-area-inset-bottom)); background: var(--fi-color-page-soft); }
 .transfer-entry-content { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--fi-space-card-gap); }
 .transfer-entry-heading { padding: 0 var(--fi-space-8); }
-.transfer-entry-title { display: block; color: var(--fi-color-text-primary); font-size: var(--fi-font-36); font-weight: var(--fi-weight-extrabold); }
 .transfer-entry-caption { display: block; margin-top: var(--fi-space-12); color: var(--fi-color-text-secondary); font-size: var(--fi-font-24); }
 .state-card { padding: var(--fi-space-16) 0; color: var(--fi-color-text-caption); font-size: var(--fi-font-24); }
 </style>

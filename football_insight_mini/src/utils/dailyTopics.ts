@@ -62,7 +62,7 @@ export function formatTopicTimestamp(value: string): string {
   const pad = (number: number) => String(number).padStart(2, '0')
   return `${date.getUTCFullYear()}/${pad(date.getUTCMonth() + 1)}/${pad(date.getUTCDate())} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}`
 }
-function beijingParts(value: string) {
+export function beijingParts(value: string) {
   const date = new Date(Date.parse(value) + 8 * 60 * 60 * 1000)
   const pad = (number: number) => String(number).padStart(2, '0')
   return { year: date.getUTCFullYear(), month: pad(date.getUTCMonth() + 1), day: pad(date.getUTCDate()),

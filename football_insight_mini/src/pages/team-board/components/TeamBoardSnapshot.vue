@@ -54,12 +54,12 @@ defineProps<{ snapshot: TeamBoardSnapshot; composer?: boolean }>()
   margin-top: var(--fi-space-18);
   padding: var(--fi-space-22);
   border-radius: var(--fi-component-panel-radius);
-  background: #f7f8fb;
+  background: var(--fi-color-page-soft);
 }
 .team-board-snapshot__summary-value {
-  color: #121212;
+  color: var(--fi-color-text-strong);
   font-size: var(--fi-font-48);
-  font-weight: 800;
+  font-weight: var(--fi-weight-extrabold);
 }
 .team-board-snapshot__section {
   display: grid;

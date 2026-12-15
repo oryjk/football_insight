@@ -78,7 +78,7 @@ function select(key: string): void {
   bottom: var(--fi-space-6);
   left: var(--fi-space-6);
   border-radius: var(--fi-radius-xs);
-  background: var(--fi-color-text-primary);
+  background: var(--fi-color-night);
   box-shadow: var(--fi-shadow-segmented-thumb);
   transition: transform 300ms cubic-bezier(0.3, 0.9, 0.3, 1);
   pointer-events: none;
@@ -106,7 +106,7 @@ function select(key: string): void {
 }
 
 .fi-segmented__button--active {
-  color: var(--fi-color-surface);
+  color: var(--fi-color-lime);
   font-weight: var(--fi-weight-black);
 }
 

@@ -60,7 +60,7 @@ const highlights = computed(() => resolveSeatSwapThumbHighlights(props.currentKe
 .seat-thumb__mark {
   position: absolute;
   border-radius: var(--fi-radius-round);
-  box-shadow: 0 0 0 var(--fi-space-2) var(--fi-primitive-white);
+  box-shadow: 0 0 0 var(--fi-space-2) var(--fi-color-surface);
   transform: scale(1.6);
 }
 

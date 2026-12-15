@@ -19,7 +19,7 @@
         <view v-if="block.background_image_url" class="fi-layout-block__wash" aria-hidden="true" />
         <view class="fi-layout-block__inner">
           <view v-if="block.key === 'heading'" class="topics-heading">
-            <text class="topics-title">全部话题</text>
+            <FiSectionHeading title="全部话题" size="lg" />
             <text class="topics-caption">每日电报 · 最新在前</text>
           </view>
 
@@ -42,6 +42,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../components/FiSectionHeading.vue'
 import { buildSharePath } from '../../utils/shareSource'
 import { useNavigationLayout } from '../../composables/useNavigationLayout'
 import { usePageLayout } from '../../composables/usePageLayout'
@@ -108,9 +109,8 @@ onScopeDispose(() => { revision += 1 })
 .topic-page-offset { position: relative; min-height: 100vh; padding-top: var(--fi-brand-nav-height); background: var(--fi-color-page); box-sizing: border-box; }
 .topics-page { position: relative; z-index: 1; padding: var(--fi-space-28) var(--fi-space-24) var(--fi-space-40); min-height: 100%; display: flex; flex-direction: column; gap: var(--fi-space-24); }
 .topics-heading { margin-bottom: var(--fi-space-4); }
-.topics-title { display: block; color: var(--fi-color-text-primary); font-size: var(--fi-font-36); font-weight: var(--fi-weight-extrabold); }
 .topics-caption { display: block; margin-top: var(--fi-space-12); color: var(--fi-color-text-secondary); font-size: var(--fi-font-24); }
 .topics-state { padding: var(--fi-space-28) 0; text-align: center; color: var(--fi-color-text-secondary); font-size: var(--fi-font-24); }
-.topics-state__action { margin-top: var(--fi-space-20); padding: var(--fi-space-16); color: var(--fi-color-primary); background: var(--fi-color-bg); border-radius: var(--fi-radius-xs); font-size: var(--fi-font-26); line-height: var(--fi-leading-normal); }
+.topics-state__action { margin-top: var(--fi-space-20); padding: var(--fi-space-16) var(--fi-space-28); color: var(--fi-color-lime); background: var(--fi-color-night); border-radius: var(--fi-radius-round); font-size: var(--fi-font-26); line-height: var(--fi-leading-normal); }
 .topics-state__action::after { border: 0; }
 </style>

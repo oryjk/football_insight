@@ -140,7 +140,7 @@ function handleMaskTap() {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(18, 20, 28, 0.36);
+  background: var(--fi-color-overlay);
   backdrop-filter: blur(8rpx);
   display: flex;
   align-items: flex-end;
@@ -160,9 +160,9 @@ function handleMaskTap() {
   display: flex;
   flex-direction: column;
   border-radius: var(--fi-radius-md) var(--fi-radius-md) 0 0;
-  background: #ffffff;
-  border-top: 1rpx solid rgba(232, 233, 238, 0.95);
-  box-shadow: 0 -24rpx 56rpx rgba(12, 14, 20, 0.12);
+  background: var(--fi-color-surface);
+  border-top: var(--fi-border-divider);
+  box-shadow: var(--fi-shadow-floating);
   animation: fi-sheet-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
   overflow: hidden;
 }
@@ -196,7 +196,7 @@ function handleMaskTap() {
 
 .fi-sheet-card__eyebrow {
   display: block;
-  color: #8f9198;
+  color: var(--fi-color-text-muted);
   font-size: var(--fi-font-20);
   font-weight: 400;
   margin-bottom: 4rpx;
@@ -204,11 +204,13 @@ function handleMaskTap() {
 }
 
 .fi-sheet-card__title {
-  display: block;
-  color: #121212;
+  display: inline-block;
+  transform: var(--fi-component-sport-tilt);
+  background: var(--fi-component-title-mark);
+  color: var(--fi-color-text-primary);
   font-size: var(--fi-font-34);
-  font-weight: 400;
-  line-height: 1.2;
+  font-weight: var(--fi-weight-extrabold);
+  line-height: var(--fi-leading-snug);
 }
 
 .fi-sheet-card__close {
@@ -218,9 +220,9 @@ function handleMaskTap() {
   height: 52rpx;
   padding: 0;
   border-radius: 50%;
-  background: #f6f7fb;
-  border: 1rpx solid rgba(232, 233, 238, 0.95);
-  color: #6d7280;
+  background: var(--fi-color-page);
+  border: var(--fi-border-divider);
+  color: var(--fi-color-text-secondary);
   font-size: var(--fi-font-24);
   font-weight: 400;
   display: flex;
@@ -251,8 +253,8 @@ function handleMaskTap() {
 .fi-sheet-card__footer {
   flex-shrink: 0;
   padding: 18rpx 30rpx calc(28rpx + env(safe-area-inset-bottom));
-  border-top: 1rpx solid rgba(232, 233, 238, 0.95);
-  background: #ffffff;
+  border-top: var(--fi-border-divider);
+  background: var(--fi-color-surface);
   display: flex;
   gap: var(--fi-space-16);
 }

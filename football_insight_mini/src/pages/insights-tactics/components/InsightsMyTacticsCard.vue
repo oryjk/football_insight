@@ -41,7 +41,7 @@ const summary = computed(() => myTacticsSummary(props.draft, props.published))
 .my-tactics__copy { display:flex; flex-direction:column; gap:var(--fi-space-8); flex:1; min-width:0; }
 .my-tactics__formation { font-size:var(--fi-font-28); color:var(--fi-color-text-primary); font-weight:var(--fi-weight-bold); }
 .my-tactics__hint { font-size:var(--fi-font-22); color:var(--fi-color-text-caption); line-height:var(--fi-leading-normal); }
-.my-tactics__action { flex-shrink:0; margin:0; padding:var(--fi-space-16); background:var(--fi-color-primary); color:var(--fi-color-surface); font-size:var(--fi-font-24); line-height:var(--fi-leading-snug); border-radius:var(--fi-radius-round); font-weight:var(--fi-weight-bold); }
+.my-tactics__action { flex-shrink:0; margin:0; padding:var(--fi-space-16); background:var(--fi-gradient-sprint); color:var(--fi-color-night); font-size:var(--fi-font-24); line-height:var(--fi-leading-snug); border-radius:var(--fi-radius-round); font-weight:var(--fi-weight-bold); }
 .my-tactics__action::after { border:0; }
 .my-tactics__pressed { opacity:var(--fi-opacity-pressed); }
 .my-tactics__skeleton { margin-top:var(--fi-space-20); height:var(--fi-space-64); }

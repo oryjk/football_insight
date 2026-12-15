@@ -1,21 +1,21 @@
 <template>
   <view class="action-bar">
     <view class="action-bar__tools">
-      <button class="tool tool--reset" hover-class="action--pressed" :disabled="busy || sharePreparing" @tap="emit('reset')">
+      <button class="tool tool--reset" hover-class="action--pressed" :class="{ 'action--disabled': busy || sharePreparing }" :disabled="busy || sharePreparing" @tap="emit('reset')">
         <image class="tool__icon" src="/static/lineup/reset.png" mode="aspectFit" aria-hidden="true" />
         <text>重置</text>
       </button>
-      <button class="tool" hover-class="action--pressed" :disabled="busy || sharePreparing" @tap="emit('share')">
+      <button class="tool" hover-class="action--pressed" :class="{ 'action--disabled': busy || sharePreparing }" :disabled="busy || sharePreparing" @tap="emit('share')">
         <image class="tool__icon" src="/static/lineup/share.png" mode="aspectFit" aria-hidden="true" />
         <text>{{ sharePreparing ? '准备中' : '分享' }}</text>
       </button>
     </view>
     <view class="action-bar__writes">
-      <button class="write write--draft" hover-class="action--pressed" :disabled="busy || sharePreparing" @tap="emit('draft')">
+      <button class="write write--draft" hover-class="action--pressed" :class="{ 'action--disabled': busy || sharePreparing }" :disabled="busy || sharePreparing" @tap="emit('draft')">
         <image class="write__icon" src="/static/lineup/draft.png" mode="aspectFit" aria-hidden="true" />
         <text>{{ savingDraft ? '保存中…' : '存草稿' }}</text>
       </button>
-      <button class="write write--publish" hover-class="action--pressed" :disabled="busy || sharePreparing || !complete" @tap="emit('publish')">
+      <button class="write write--publish" hover-class="action--pressed" :class="{ 'action--disabled': busy || sharePreparing || !complete }" :disabled="busy || sharePreparing || !complete" @tap="emit('publish')">
         <image class="write__icon" src="/static/lineup/publish.png" mode="aspectFit" aria-hidden="true" />
         <text>{{ publishing ? '发布中…' : published ? '更新发布' : '发布' }}</text>
       </button>
@@ -122,14 +122,13 @@ const emit = defineEmits<{
 }
 
 .write--publish {
-  border-color: var(--fi-color-primary-deep);
-  background: var(--fi-color-primary);
-  color: var(--fi-color-surface);
+  border-color: transparent;
+  background: var(--fi-component-action-bg);
+  color: var(--fi-color-night);
   box-shadow: var(--fi-shadow-soft);
 }
 
-.tool[disabled],
-.write[disabled],
+.action--disabled,
 .action--pressed {
   opacity: var(--fi-opacity-pressed);
 }

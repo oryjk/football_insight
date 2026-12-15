@@ -22,7 +22,7 @@ function handleAction() {
 .dock__stats {display:flex;flex-direction:column;gap:var(--fi-space-4);min-width:0;}
 .dock__total {font-size:var(--fi-font-26);font-weight:var(--fi-weight-bold);color:var(--fi-color-text-primary);line-height:var(--fi-leading-snug);}
 .dock__detail {font-size:var(--fi-font-22);color:var(--fi-color-text-muted);line-height:var(--fi-leading-normal);}
-.dock__action {flex-shrink:0;margin:0;padding:var(--fi-space-16) var(--fi-space-28);background:var(--fi-color-primary);color:var(--fi-color-surface);border:0;border-radius:var(--fi-radius-round);font-size:var(--fi-font-28);font-weight:var(--fi-weight-bold);line-height:var(--fi-leading-normal);}
+.dock__action {flex-shrink:0;margin:0;padding:var(--fi-space-16) var(--fi-space-28);background: var(--fi-color-lime);color: var(--fi-color-night);border:0;border-radius:var(--fi-radius-round);font-size:var(--fi-font-28);font-weight: var(--fi-weight-extrabold);line-height:var(--fi-leading-normal);}
 .dock__action::after {border:0;}
 .dock__action--pressed {opacity:var(--fi-opacity-pressed);}
 .dock__action--disabled {background:var(--fi-color-divider);color:var(--fi-color-text-muted);}

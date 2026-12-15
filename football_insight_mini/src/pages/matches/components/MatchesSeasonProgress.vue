@@ -1,12 +1,10 @@
 <template>
-<view class="panel">
-          <view class="section-heading">
-            <view>
-              <text class="section-kicker">Season Progress</text>
-              <text class="section-title">赛季进度</text>
-            </view>
-            <text class="meta-note">{{ seasonProgressSummary.completedRounds }} / {{ seasonProgressSummary.totalRounds }} 轮已完赛</text>
-          </view>
+<FiPanel>
+          <FiSectionHeading kicker="Season Progress" title="赛季进度" align="center">
+            <template #meta>
+              <text class="meta-note">{{ seasonProgressSummary.completedRounds }} / {{ seasonProgressSummary.totalRounds }} 轮已完赛</text>
+            </template>
+          </FiSectionHeading>
 
           <view class="season-progress">
             <view
@@ -40,10 +38,12 @@
             </view>
           </view>
 
-        </view>
+        </FiPanel>
 </template>
 
 <script setup lang="ts">
+import FiPanel from '../../../components/FiPanel.vue'
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import { computed } from 'vue'
 import type { RoundReference } from '../../../types/insight'
 import { buildSeasonProgressRows } from '../presentation'

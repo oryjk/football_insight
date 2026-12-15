@@ -1,89 +1,62 @@
 <template>
   <view class="daily-topics">
-    <view class="daily-topics__heading">
-      <text class="daily-topics__title">每日电报</text>
-      <button v-if="edition.items.length" class="daily-topics__all" @tap="emit('more')">
-        <text class="daily-topics__all-text">全部话题</text>
-        <image class="daily-topics__all-icon" :src="chevronRightSecondaryIcon" mode="aspectFit" aria-hidden="true" />
-      </button>
-    </view>
-    <view v-if="loading && !edition.items.length" class="daily-topics__state">
-      <text class="daily-topics__state-title">正在加载最新话题</text>
-      <text class="daily-topics__state-copy">足球热点快讯与解读</text>
-    </view>
-    <view v-else-if="!edition.items.length" class="daily-topics__state">
-      <text class="daily-topics__state-title">{{ errorMessage ? '话题暂时未能加载' : '暂无已发布话题' }}</text>
-      <text class="daily-topics__state-copy">{{ errorMessage || '有新的新闻发布后，会在这里呈现。' }}</text>
-      <button v-if="errorMessage" class="daily-topics__retry" @tap="emit('retry')">重新加载</button>
-    </view>
-    <template v-else>
-      <view v-if="errorMessage" class="daily-topics__refresh-error">
-        <text>{{ errorMessage }} · 当前展示上次发布内容</text>
-        <button class="daily-topics__retry" @tap="emit('retry')">重试</button>
+    <view class="headline">
+      <FiSectionHeading title="每日电报" />
+      <text v-if="current" class="date">{{ date }}</text>
+      <view class="listen">
+        <FiTopicAudioEntry v-if="current" :ready="availableAudioIds.includes(current.id)" label="听电报"
+          :playing="activeAudioId===current.id && audioStatus==='playing'" :loading="activeAudioId===current.id && audioStatus==='loading'"
+          @play="emit('play',current.id)" />
       </view>
-      <swiper class="daily-topics__swiper" :class="{ 'daily-topics__swiper--rebound': rebounding }" :style="{ transform: `translateX(${overscroll}px)` }" :current="activeIndex" :circular="false" :autoplay="false" next-margin="56rpx" @change="onSlideChange" @touchstart="onTouchStart" @touchmove="onTouchMove" @touchend="onTouchEnd" @touchcancel="onTouchEnd">
-        <swiper-item v-for="(item, index) in edition.items" :key="item.id">
-          <view class="daily-topics__slide">
-            <HomeDailyTopicCard :item="item" :heat="topicHeatValue(item.id, item.heat)" :index-label="`${String(index + 1).padStart(2, '0')} / ${String(edition.items.length).padStart(2, '0')}`" :audio-ready="availableAudioIds.includes(item.id)" :audio-playing="activeAudioId === item.id && audioStatus === 'playing'" :audio-loading="activeAudioId === item.id && audioStatus === 'loading'" @read="emit('read', $event)" @play="emit('play', $event)" />
-          </view>
-        </swiper-item>
-      </swiper>
-    </template>
+      <button class="more" @tap="emit('more')">全部 ›</button>
+    </view>
+    <view v-if="errorMessage" class="notice" @tap="emit('retry')">{{ errorMessage }} · 点击重试</view>
+    <swiper v-if="current" class="slides" :current="activeIndex" @change="onSlideChange">
+      <swiper-item v-for="item in edition.items" :key="item.id">
+        <view class="story" role="button" @tap="emit('read',item.id)">
+          <template v-if="isRoundupTopic(item)">
+            <view v-for="lead in telegraphCategoryLeads(item)" :key="lead.category" class="line">
+              <text class="tag" :class="'tag--'+lead.category">{{ lead.label }}</text>
+              <text class="copy">{{ lead.entry.title }}</text>
+            </view>
+          </template>
+          <template v-else><text class="line copy">{{ item.title }}</text><text class="summary">{{ item.summary }}</text></template>
+        </view>
+      </swiper-item>
+    </swiper>
+    <text v-else-if="!errorMessage" class="notice">{{ loading ? '正在加载电报…' : '暂无已发布话题' }}</text>
   </view>
 </template>
-
 <script setup lang="ts">
-import { topicHeatValue } from '../../../stores/topicHeat'
 import { computed, ref, watch } from 'vue'
-import chevronRightSecondaryIcon from '../../../static/home/chevron-right-secondary.svg'
-import HomeDailyTopicCard from './HomeDailyTopicCard.vue'
-import { lastSlideOverscroll } from '../dailyTopics'
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
+import FiTopicAudioEntry from '../../../components/topics/FiTopicAudioEntry.vue'
+import { beijingParts, isRoundupTopic, telegraphCategoryLeads } from '../../../utils/dailyTopics'
 import type { DailyTopicEdition } from '../../../types/dailyTopic'
 const props = defineProps<{ edition: DailyTopicEdition; loading: boolean; errorMessage: string; availableAudioIds: string[]; activeAudioId: string | null; audioStatus: string }>()
 const emit = defineEmits<{ (e: 'read', id: string): void; (e: 'play', id: string): void; (e: 'retry'): void; (e: 'more'): void }>()
 const activeIndex = ref(0)
-const overscroll = ref(0)
-const rebounding = ref(false)
-const lastIndex = computed(() => props.edition.items.length - 1)
-let touchStart: { x: number; y: number } | null = null
-function onTouchStart(event: TouchEvent) {
-  const touch = event.touches?.[0]
-  touchStart = touch ? { x: touch.clientX, y: touch.clientY } : null
-  rebounding.value = false
-}
-function onTouchMove(event: TouchEvent) {
-  const touch = event.touches?.[0]
-  if (!touch || !touchStart || activeIndex.value !== lastIndex.value) return
-  const dx = touch.clientX - touchStart.x
-  if (Math.abs(dx) <= Math.abs(touch.clientY - touchStart.y)) return
-  overscroll.value = lastSlideOverscroll(dx)
-}
-function onTouchEnd() {
-  touchStart = null
-  if (overscroll.value === 0) return
-  rebounding.value = true
-  overscroll.value = 0
-}
+const current = computed(() => props.edition.items[activeIndex.value] ?? props.edition.items[0])
+const date = computed(() => {
+  if (!current.value) return ''
+  const {month,day}=beijingParts(current.value.publishedAt)
+  return month + '/' + day
+})
 function onSlideChange(event: { detail: { current: number } }) { activeIndex.value = event.detail.current }
 watch(() => props.edition.updatedAt, () => { activeIndex.value = 0 })
-watch(() => props.edition.items.length, length => { if (activeIndex.value >= length) activeIndex.value = 0 })
 </script>
-
 <style scoped>
-.daily-topics { min-width: 0; padding: var(--fi-space-24) var(--fi-space-20) var(--fi-space-20); border-radius: var(--fi-component-panel-radius); background: var(--fi-color-page-soft); }
-.daily-topics__heading { display: flex; align-items: center; justify-content: space-between; gap: var(--fi-space-12); margin-bottom: var(--fi-space-16); }
-.daily-topics__refresh-error { color: var(--fi-color-text-secondary); font-size: var(--fi-font-22); margin-bottom: var(--fi-space-16); }
-.daily-topics__title { color: var(--fi-color-text-primary); font-size: var(--fi-component-title-size); font-weight: var(--fi-component-title-weight); line-height: var(--fi-component-title-leading); }
-.daily-topics__all { display: inline-flex; align-items: center; margin: 0; padding: var(--fi-space-8) 0 var(--fi-space-8) var(--fi-space-16); background: transparent; color: var(--fi-color-text-secondary); font-size: var(--fi-font-24); line-height: var(--fi-leading-none); flex-shrink: 0; }
-.daily-topics__all::after { border: 0; }
-.daily-topics__all-text { line-height: var(--fi-leading-none); }
-.daily-topics__all-icon { display: block; flex-shrink: 0; width: var(--fi-space-36); height: var(--fi-space-36); }
-.daily-topics__swiper--rebound { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
-.daily-topics__swiper { height: calc(var(--fi-space-topic-card-height) + var(--fi-space-12)); }
-.daily-topics__slide { box-sizing: border-box; height: 100%; padding-bottom: var(--fi-space-12); padding-right: var(--fi-space-card-gap); display: flex; flex-direction: column; align-items: stretch; }
-.daily-topics__state { padding: var(--fi-space-40) var(--fi-space-28); border-radius: var(--fi-component-panel-radius); background: var(--fi-color-bg); border: var(--fi-border-card); }
-.daily-topics__state-title { display: block; color: var(--fi-color-text-primary); font-size: var(--fi-font-30); font-weight: var(--fi-weight-bold); }
-.daily-topics__state-copy { display: block; margin-top: var(--fi-space-16); color: var(--fi-color-text-secondary); font-size: var(--fi-font-26); line-height: var(--fi-leading-relaxed); }
-.daily-topics__retry { display: inline-flex; margin: var(--fi-space-24) 0 0; padding: var(--fi-space-12) var(--fi-space-24); color: var(--fi-color-primary); background: var(--fi-color-topic-audio-surface); font-size: var(--fi-font-24); line-height: var(--fi-leading-normal); border-radius: var(--fi-radius-round); }
-.daily-topics__retry::after { border: 0; }
+.headline,.line { display:flex; align-items:center; gap:var(--fi-space-16); }
+.date,.more,.notice,.summary { color:var(--fi-color-text-muted); font-size:var(--fi-font-24); }
+.date { font-style:italic; font-weight:var(--fi-weight-bold); }
+.listen { margin-left:auto; }
+.more { line-height:var(--fi-leading-normal); padding:var(--fi-space-12) 0; }
+.slides { margin-top:var(--fi-space-12); height:180rpx; }
+.story { height:100%; }
+.line { height:60rpx; font-size:var(--fi-font-28); font-weight:var(--fi-weight-medium); }
+.tag { flex:none; padding:var(--fi-space-3) var(--fi-space-10); border-radius:var(--fi-radius-2xs); font-size:var(--fi-font-22); color:var(--fi-color-pitch); background:var(--fi-color-pitch-soft); font-weight:var(--fi-weight-bold); }
+.tag--world { color:var(--fi-color-blue); background:var(--fi-color-ice); }
+.tag--abroad { color:var(--fi-color-amber); background:var(--fi-color-amber-soft); }
+.copy { display:block; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.summary { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 </style>

@@ -180,14 +180,14 @@ function normalizeInputValue(event: Event): string {
   padding: var(--fi-space-20);
   border-radius: var(--fi-radius-round);
   background: var(--fi-component-btn-bg);
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-surface);
   font-size: var(--fi-font-28);
   font-weight: var(--fi-weight-bold);
   box-shadow: var(--fi-shadow-soft);
 }
 
 .seat-swap-manage__primary--danger {
-  background: var(--fi-color-primary-deep);
+  background: var(--fi-color-danger);
 }
 
 .seat-swap-manage__primary::after {
@@ -206,9 +206,9 @@ function normalizeInputValue(event: Event): string {
 }
 
 .seat-swap-manage__ghost--danger {
-  border-color: rgba(var(--fi-primitive-red-rgb), 0.3);
-  color: var(--fi-color-primary-deep);
-  background: rgba(var(--fi-primitive-red-rgb), 0.06);
+  border-color: var(--fi-color-danger-soft);
+  color: var(--fi-color-danger);
+  background: var(--fi-color-danger-soft);
 }
 
 .seat-swap-manage__ghost::after {

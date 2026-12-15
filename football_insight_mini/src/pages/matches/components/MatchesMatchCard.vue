@@ -53,11 +53,7 @@ const hasTechStats = computed(() => hasMatchTechStats(props.match))
   position: relative;
   padding: var(--fi-space-18) var(--fi-space-18) var(--fi-space-18) var(--fi-space-22);
   border-radius: var(--fi-component-panel-radius);
-  border: var(--fi-component-matches-match-card-border);
-  background: var(--fi-color-ticket-recent-reflux-bucket-lock-body-background-2);
-  backdrop-filter: blur(var(--fi-space-14));
-  -webkit-backdrop-filter: blur(var(--fi-space-14));
-  box-shadow: var(--fi-shadow-match-card-box-shadow);
+  background: var(--fi-color-page-soft);
   overflow: hidden;
 }
 .match-card::before {
@@ -76,7 +72,7 @@ const hasTechStats = computed(() => hasMatchTechStats(props.match))
   background: var(--fi-component-matches-match-card-live-before-background);
 }
 .match-card--live {
-  box-shadow: var(--fi-shadow-match-card-live-box-shadow);
+  background: var(--fi-gradient-arena);
 }
 .match-card--postponed::before {
   background: var(--fi-color-match-card-postponed-before-background);
@@ -89,7 +85,7 @@ const hasTechStats = computed(() => hasMatchTechStats(props.match))
   margin-top: var(--fi-space-12);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: var(--fi-space-18);
+  gap: var(--fi-space-12);
   align-items: center;
 }
 .match-card__team {
@@ -120,13 +116,14 @@ const hasTechStats = computed(() => hasMatchTechStats(props.match))
   gap: var(--fi-space-8);
 }
 .match-card__score {
+  transform: var(--fi-component-sport-tilt);
   color: var(--fi-color-text-strong);
   font-size: var(--fi-font-56);
-  font-weight: var(--fi-weight-extrabold);
+  font-weight: var(--fi-weight-black);
   line-height: var(--fi-leading-match-card-score-line-height);
 }
 .match-card__score--upcoming {
-  font-size: var(--fi-font-44);
+  font-size: var(--fi-font-36);
 }
 .match-card__status-tag {
   display: inline-flex;
@@ -134,8 +131,8 @@ const hasTechStats = computed(() => hasMatchTechStats(props.match))
   justify-content: center;
   padding: var(--fi-space-8) var(--fi-space-16);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-color-match-card-status-tag-background);
-  color: var(--fi-color-primary);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-22);
   line-height: var(--fi-leading-none);
 }
@@ -155,4 +152,8 @@ const hasTechStats = computed(() => hasMatchTechStats(props.match))
   font-size: var(--fi-font-24);
   line-height: var(--fi-leading-snug);
 }
+.match-card--live .match-card__meta text { color: var(--fi-color-night-muted); }
+.match-card--live .match-card__team-name { color: var(--fi-color-on-night); }
+.match-card--live .match-card__score,
+.match-card--live .match-card__tech-link { color: var(--fi-color-lime); }
 </style>

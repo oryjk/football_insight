@@ -249,11 +249,13 @@ const desiredSeatText = computed(() => formatSeatSwapDesiredSeats(props.candidat
 }
 
 .candidate__seat-label {
-  background: rgba(var(--fi-primitive-red-rgb), 0.12);
+  background: var(--fi-color-seat-current);
+  color: var(--fi-color-surface);
 }
 
 .candidate__wants-label {
-  background: rgba(var(--fi-primitive-ink-rgb), 0.04);
+  background: var(--fi-color-seat-desired);
+  color: var(--fi-color-surface);
 }
 
 .candidate__seat-value,
@@ -301,12 +303,12 @@ const desiredSeatText = computed(() => formatSeatSwapDesiredSeats(props.candidat
 }
 
 .candidate__status--attention {
-  background: rgba(var(--fi-primitive-red-rgb), 0.1);
-  color: var(--fi-color-primary);
+  background: var(--fi-color-danger-soft);
+  color: var(--fi-color-danger);
 }
 
 .candidate__status--attention .candidate__status-dot {
-  background: var(--fi-color-primary);
+  background: var(--fi-color-danger);
 }
 
 /* 卡片内操作是次级按钮：单行胶囊、竖直居中，不再是撑满整卡高度的黑块。 */
@@ -321,7 +323,7 @@ const desiredSeatText = computed(() => formatSeatSwapDesiredSeats(props.candidat
   margin: auto 0 0;
   padding: 0 var(--fi-space-12);
   border-radius: var(--fi-radius-round);
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-surface);
   font-size: var(--fi-font-24);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-none);
@@ -348,26 +350,26 @@ const desiredSeatText = computed(() => formatSeatSwapDesiredSeats(props.candidat
 .candidate__action--primary {
   background: var(--fi-color-surface);
   color: var(--fi-color-text-strong);
-  border: var(--fi-border-width) solid var(--fi-primitive-ink);
+  border: var(--fi-border-width) solid var(--fi-color-night);
 }
 
-/* 对方已确认、等你确认换座：唯一需要立刻处理的卡片操作，用品牌红实心。 */
+/* 对方已确认、等你确认换座：唯一需要立刻处理的卡片操作，用红色实心。 */
 .candidate__action--primary.candidate__action--urgent {
-  background: var(--fi-color-primary);
-  border-color: var(--fi-color-primary);
-  color: var(--fi-primitive-white);
+  background: var(--fi-color-danger);
+  border-color: var(--fi-color-danger);
+  color: var(--fi-color-on-night);
 }
 
 .candidate__action--secondary {
   background: var(--fi-color-surface);
   color: var(--fi-color-text-secondary);
-  border: var(--fi-border-width) solid rgba(var(--fi-primitive-ink-rgb), 0.16);
+  border: var(--fi-border-width) solid var(--fi-color-border-chip);
 }
 
 .candidate--matched .candidate__action--primary {
-  background: var(--fi-primitive-white);
-  border-color: var(--fi-primitive-white);
-  color: var(--fi-primitive-green-deep);
+  background: var(--fi-color-surface);
+  border-color: var(--fi-color-surface);
+  color: var(--fi-color-seat-desired);
 }
 
 .candidate__taken-mark {
@@ -386,7 +388,7 @@ const desiredSeatText = computed(() => formatSeatSwapDesiredSeats(props.candidat
 }
 
 .candidate__taken-text {
-  color: var(--fi-primitive-green-deep);
+  color: var(--fi-color-seat-desired);
   font-size: var(--fi-font-20);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-none);
@@ -394,7 +396,7 @@ const desiredSeatText = computed(() => formatSeatSwapDesiredSeats(props.candidat
 
 /* 已被别人匹配：灰底降权，和可操作的白色卡片区分开。 */
 .candidate--taken {
-  background: rgba(var(--fi-primitive-ink-rgb), 0.06);
+  background: var(--fi-color-divider-soft);
   border-color: transparent;
 }
 
@@ -409,13 +411,13 @@ const desiredSeatText = computed(() => formatSeatSwapDesiredSeats(props.candidat
 }
 
 .candidate--taken .candidate__status {
-  background: rgba(var(--fi-primitive-ink-rgb), 0.08);
+  background: var(--fi-color-divider);
 }
 
 /* 已匹配：成功绿卡片，和红色的「需要处理」邀请区分开。 */
 .candidate--matched {
-  background: var(--fi-primitive-green);
-  border-color: var(--fi-primitive-green-deep);
+  background: var(--fi-color-success-accent);
+  border-color: var(--fi-color-seat-desired);
   box-shadow: var(--fi-shadow-card);
 }
 
@@ -423,21 +425,21 @@ const desiredSeatText = computed(() => formatSeatSwapDesiredSeats(props.candidat
 .candidate--matched .candidate__seat,
 .candidate--matched .candidate__wants,
 .candidate--matched .candidate__status {
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-surface);
 }
 
 .candidate--matched .candidate__seat,
 .candidate--matched .candidate__wants,
 .candidate--matched .candidate__status {
-  background: rgba(var(--fi-primitive-white-rgb), 0.14);
+  background: var(--fi-color-light-glass);
 }
 
 .candidate--matched .candidate__seat-label,
 .candidate--matched .candidate__wants-label {
-  background: rgba(var(--fi-primitive-white-rgb), 0.12);
+  background: var(--fi-color-light-glass);
 }
 
 .candidate--matched .candidate__status-dot {
-  background: var(--fi-primitive-white);
+  background: var(--fi-color-surface);
 }
 </style>

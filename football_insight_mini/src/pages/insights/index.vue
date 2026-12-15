@@ -20,7 +20,7 @@
             v-else-if="block.key === 'secondary_entries'"
             :background-image-url="block.background_image_url"
           >
-            <InsightsSecondaryEntries @open="openSecondary" />
+            <FiFanTools transfer-label="转会表态" @open="openSecondary" />
           </FiLayoutBlock>
 
           <FiLayoutBlock
@@ -71,7 +71,7 @@
                   <text>{{ errorMessage }}</text>
                 </view>
                 <template v-else-if="selectedInsight">
-                  <InsightsTeamPanel :insight="selectedInsight" />
+                  <InsightsSummaryPanel :insight="selectedInsight" />
                   <view class="contribution-section">
                     <InsightsContributionSurface
                       :rows="{
@@ -119,14 +119,14 @@ import FiLayoutBlock from '../../components/FiLayoutBlock.vue'
 import FiLoginFloat from '../../components/FiLoginFloat.vue'
 import FiPageBackdrop from '../../components/FiPageBackdrop.vue'
 import FiPanel from '../../components/FiPanel.vue'
-import InsightsSecondaryEntries from './components/InsightsSecondaryEntries.vue'
+import FiFanTools from '../../components/FiFanTools.vue'
 import { useInsightsTeams } from '../../composables/useInsightsTeams'
 import InsightsSkeleton from './components/InsightsSkeleton.vue'
 import InsightsTicketWatchEntry from './components/InsightsTicketWatchEntry.vue'
 import InsightsLockedPanel from './components/InsightsLockedPanel.vue'
 import InsightsMatchOutlook from './components/InsightsMatchOutlook.vue'
 import { createOutlookLoader } from './useMatchOutlook'
-import InsightsTeamPanel from './components/InsightsTeamPanel.vue'
+import InsightsSummaryPanel from './components/InsightsSummaryPanel.vue'
 import FiTeamSelector from '../../components/FiTeamSelector.vue'
 import InsightsContributionSurface from './components/InsightsContributionSurface.vue'
 import type { TeamInsight } from '../../types/insight'

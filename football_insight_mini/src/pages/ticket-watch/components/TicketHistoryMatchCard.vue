@@ -1,16 +1,10 @@
 <template>
   <view class="panel watch-match-card">
-    <view class="section-heading section-heading--compact">
-      <view>
-        <text class="section-kicker">Selected Match</text>
-        <text class="section-title"
-          >{{ match.home_team_name }} VS {{ match.away_team_name }}</text
-        >
-      </view>
-      <text class="meta-pill">{{
-        switching ? '切换中' : `第 ${match.round_number} 轮`
-      }}</text>
-    </view>
+    <FiSectionHeading kicker="Selected Match" :title="`${match.home_team_name} VS ${match.away_team_name}`" align="center">
+      <template #meta>
+        <text class="meta-pill">{{ switching ? '切换中' : `第 ${match.round_number} 轮` }}</text>
+      </template>
+    </FiSectionHeading>
 
     <view class="watch-match-card__meta">
       <text>{{ match.match_date }} {{ match.match_time }}</text>
@@ -20,6 +14,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import type { TicketWatchMatchSummary } from '../../../types/ticketWatch'
 
 defineProps<{

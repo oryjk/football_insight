@@ -379,7 +379,7 @@ function onTap(slot: number): void {
   padding: var(--fi-space-6);
   box-sizing: border-box;
   border-radius: var(--fi-radius-xs);
-  background: var(--fi-primitive-white);
+  background: var(--fi-color-on-night);
 }
 
 .pitch__watermark {

@@ -1,13 +1,14 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
-const sourceDir = '/Users/carlwang/football_insight/football_insight_mini/src/static/tabbar';
-const outputDir = '/Users/carlwang/football_insight/football_insight_mini/src/static/tabbar-png';
+const sourceDir = fileURLToPath(new URL('../src/static/tabbar/', import.meta.url));
+const outputDir = fileURLToPath(new URL('../src/static/tabbar-png/', import.meta.url));
 const size = 81;
 
 async function main() {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH, args: ['--no-proxy-server'] });
   const page = await browser.newPage({
     viewport: { width: size, height: size },
     deviceScaleFactor: 1,

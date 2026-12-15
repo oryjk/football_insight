@@ -1,5 +1,6 @@
 <template>
-  <view class="panel standings-launcher">
+  <view class="standings-launcher">
+    <image :src="arena" class="standings-launcher__stadium" mode="aspectFill" />
     <view
       v-for="table in tables"
       :key="table.slug"
@@ -34,10 +35,11 @@
 </template>
 
 <script setup lang="ts">
+import arena from '../../../static/home/arena.webp'
 import penaltyIcon from '../../../static/rankings/standings-penalty.svg'
 import theoryIcon from '../../../static/rankings/standings-theory.svg'
 import alertIcon from '../../../static/rankings/triangle-alert.svg'
-import chevronIcon from '../../../static/rankings/chevron-right.svg'
+import chevronIcon from '../../../static/home/chevron-right-white.svg'
 import type { StandingsTable } from '../../../types/insight'
 import { buildStandingsPreviewFacts } from '../helpers'
 
@@ -59,19 +61,30 @@ function facts(table: StandingsTable) {
 </script>
 
 <style scoped lang="css">
-.panel {
-  background: rgba(255, 255, 255, 0.94);
+.standings-launcher {
+  position: relative;
+  overflow: hidden;
+  background: var(--fi-gradient-arena);
   border-radius: var(--fi-component-panel-radius);
   padding: var(--fi-space-8) var(--fi-space-20);
-  border: var(--fi-border-card);
   box-shadow: var(--fi-shadow-card);
 }
 
+.standings-launcher__stadium {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .32;
+  pointer-events: none;
+}
+
 .standings-launcher-card {
+  position: relative;
   display: grid;
   gap: var(--fi-space-16);
   padding: var(--fi-space-20) 0;
-  border-bottom: var(--fi-border-divider);
+  border-bottom: var(--fi-border-width) solid var(--fi-color-light-glass);
 }
 
 .standings-launcher-card:last-child {
@@ -95,12 +108,12 @@ function facts(table: StandingsTable) {
   justify-content: center;
   width: 64rpx;
   height: 64rpx;
-  border-radius: 20rpx;
-  background: var(--fi-color-page);
+  border-radius: var(--fi-radius-sm);
+  background: var(--fi-color-ice);
 }
 
 .standings-launcher-card__icon--penalty {
-  background: rgba(var(--fi-primitive-red-rgb), 0.1);
+  background: var(--fi-color-amber-soft);
 }
 
 .standings-launcher-card__icon-img {
@@ -111,7 +124,8 @@ function facts(table: StandingsTable) {
 .standings-launcher-card__title {
   flex: 1;
   min-width: 0;
-  color: var(--fi-color-text-strong);
+  color: var(--fi-color-on-night);
+  transform: var(--fi-component-sport-tilt);
   font-size: var(--fi-font-32);
   line-height: 1.18;
   font-weight: var(--fi-weight-extrabold);
@@ -122,7 +136,10 @@ function facts(table: StandingsTable) {
   display: flex;
   align-items: center;
   gap: var(--fi-space-8);
-  color: var(--fi-color-primary);
+  color: var(--fi-color-amber);
+  background: var(--fi-color-amber-soft);
+  padding: var(--fi-space-6) var(--fi-space-10);
+  border-radius: var(--fi-radius-xs);
   font-size: var(--fi-font-22);
   line-height: 1;
 }
@@ -149,9 +166,9 @@ function facts(table: StandingsTable) {
   align-items: center;
   gap: var(--fi-space-8);
   min-width: 0;
-  padding: var(--fi-space-12);
-  border-radius: var(--fi-radius-md);
-  background: var(--fi-color-page);
+  padding: var(--fi-space-12) var(--fi-space-8);
+  border-radius: var(--fi-radius-xs);
+  background: var(--fi-color-light-glass);
 }
 
 .standings-launcher-card__rank {
@@ -159,22 +176,19 @@ function facts(table: StandingsTable) {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32rpx;
-  height: 32rpx;
-  border-radius: var(--fi-radius-round);
-  background: #9ca3af;
-  color: #ffffff;
-  font-size: var(--fi-font-20);
+  transform: var(--fi-component-sport-tilt);
+  color: var(--fi-value-silver);
+  font-size: var(--fi-font-26);
   font-weight: var(--fi-weight-extrabold);
   line-height: 1;
 }
 
 .standings-launcher-card__rank--1 {
-  background: #d4a017;
+  color: var(--fi-color-lime);
 }
 
 .standings-launcher-card__rank--3 {
-  background: #b45309;
+  color: var(--fi-value-bronze);
 }
 
 .standings-launcher-card__avatar {
@@ -189,7 +203,7 @@ function facts(table: StandingsTable) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--fi-color-text-strong);
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-24);
   font-weight: var(--fi-weight-bold);
   line-height: 1.2;

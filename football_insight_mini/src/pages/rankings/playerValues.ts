@@ -37,11 +37,4 @@ export function rankedValues(players: PlayerValue[], filters: ValueFilters) {
   return { leaders: podium ? [rows[1], rows[0], rows[2]] : [], rows: podium ? rows.slice(3) : rows, total: rows.length }
 }
 
-export function playerRanks(players: PlayerValue[], player: PlayerValue) {
-  const ahead = players.filter(p => p.market_value_eur > player.market_value_eur)
-  return [
-    { label: '中超', rank: ahead.length + 1 },
-    { label: '队内', rank: ahead.filter(p => p.team_id === player.team_id).length + 1 },
-    ...(player.position ? [{ label: '同位置', rank: ahead.filter(p => p.position === player.position).length + 1 }] : []),
-  ]
-}
+export { playerRanks } from '../../utils/playerValues'

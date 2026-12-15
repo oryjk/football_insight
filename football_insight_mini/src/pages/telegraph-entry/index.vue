@@ -326,15 +326,15 @@ onShareTimeline(() => buildTelegraphEntryTimelinePayload({
 }
 
 .entry-page__error {
-  color: var(--fi-color-primary);
+  color: var(--fi-color-danger);
 }
 
 .entry-page__retry {
   margin: 0;
   padding: var(--fi-space-12) var(--fi-space-28);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-color-bg);
-  color: var(--fi-color-primary);
+  background: var(--fi-color-night);
+  color: var(--fi-color-lime);
   font-size: var(--fi-font-26);
 }
 

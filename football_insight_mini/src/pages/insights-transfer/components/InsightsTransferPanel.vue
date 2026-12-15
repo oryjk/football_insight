@@ -68,12 +68,11 @@ const orderedBoards = computed(() => orderTransferBoards(props.summary?.boards ?
 <style scoped>
 @import '../../../styles/fi-skeleton.css';
 .transfer-panel { display: flex; flex-direction: column; gap: var(--fi-space-20); }
-/* 表态卡与"排阵容"的表态卡同一外观：浅底圆角，提问大字、说明小字、主按钮在右下。 */
-.transfer-panel__ask { display: flex; flex-direction: column; gap: var(--fi-space-8); padding: var(--fi-space-20); border-radius: var(--fi-radius-md); background: var(--fi-color-page-soft); }
-.transfer-panel__question { color: var(--fi-color-text-strong); font-size: var(--fi-font-30); font-weight: var(--fi-weight-extrabold); line-height: var(--fi-leading-snug); }
-.transfer-panel__lead { color: var(--fi-color-text-secondary); font-size: var(--fi-font-24); line-height: var(--fi-leading-normal); }
+.transfer-panel__ask { display: flex; flex-direction: column; gap: var(--fi-space-8); padding: var(--fi-space-20); border-radius: var(--fi-radius-md); background: var(--fi-component-arena-bg); }
+.transfer-panel__question { color: var(--fi-color-on-night); font-size: var(--fi-font-30); font-weight: var(--fi-weight-extrabold); line-height: var(--fi-leading-snug); }
+.transfer-panel__lead { color: var(--fi-color-night-muted); font-size: var(--fi-font-24); line-height: var(--fi-leading-normal); }
 .transfer-panel__ask-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--fi-space-16); margin-top: var(--fi-space-12); }
-.transfer-panel__status { color: var(--fi-color-text-caption); font-size: var(--fi-font-22); }
+.transfer-panel__status { color: var(--fi-color-night-muted); font-size: var(--fi-font-22); }
 .transfer-panel__ask .transfer-panel__action--primary { flex-shrink: 0; margin: 0; padding: var(--fi-space-14) var(--fi-space-32); font-weight: var(--fi-weight-bold); }
 .transfer-panel__action--pressed { opacity: var(--fi-opacity-pressed); }
 .transfer-panel__hint { margin-top: var(--fi-space-4); padding: var(--fi-space-12) var(--fi-space-16); border-radius: var(--fi-radius-md); background: var(--fi-color-surface); color: var(--fi-color-text-secondary); font-size: var(--fi-font-22); }
@@ -88,7 +87,7 @@ const orderedBoards = computed(() => orderTransferBoards(props.summary?.boards ?
 .transfer-panel__item + .transfer-panel__item { border-top: var(--fi-border-width) solid var(--fi-color-divider-soft); }
 .transfer-panel__action { margin: var(--fi-space-12) 0 0; padding: var(--fi-space-16); border-radius: var(--fi-radius-round); background: var(--fi-color-surface-panel); color: var(--fi-color-primary); font-size: var(--fi-font-24); line-height: var(--fi-leading-normal); }
 .transfer-panel__action::after { border: 0; }
-.transfer-panel__action--primary { background: var(--fi-color-primary); color: var(--fi-color-surface); }
+.transfer-panel__action--primary { background: var(--fi-component-action-bg); color: var(--fi-color-night); }
 .transfer-panel__skeletons { display: flex; flex-direction: column; gap: var(--fi-space-12); }
 .transfer-panel__skeleton { height: calc(var(--fi-space-64) * 1.5); border-radius: var(--fi-radius-md); }
 </style>

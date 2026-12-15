@@ -40,7 +40,6 @@
 </template>
 
 <script setup lang="ts">
-// 走势线组件 FiTeamFormTrend 保留，需要折线形态时在此换回：<FiTeamFormTrend :outcomes="team.recent_form" />
 import FiResultDots from './FiResultDots.vue'
 import { buildSeasonDots } from '../utils/resultDots'
 import { resolveAclQualification } from '../utils/aclQualification'

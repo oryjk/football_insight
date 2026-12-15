@@ -125,7 +125,7 @@ async function submit(): Promise<void> {
 .account-form-panel__summary {
   display: block;
   margin-top: 18rpx;
-  color: #6b707b;
+  color: var(--fi-color-text-secondary);
   font-size: var(--fi-font-28);
   line-height: 1.7;
 }
@@ -152,31 +152,30 @@ async function submit(): Promise<void> {
   height: 12rpx;
   margin-right: 10rpx;
   border-radius: var(--fi-radius-round);
-  background: #9aa0aa;
+  background: var(--fi-color-text-caption);
   box-shadow: 0 0 0 6rpx rgba(154, 160, 170, 0.12);
 }
-
-.meta-note--hero { padding-top: var(--fi-space-14); }
 
 .auth-input {
   width: 100%;
   height: 92rpx;
   padding: 0 var(--fi-space-24);
-  border-radius: 22rpx;
-  border: 2rpx solid var(--page-border);
-  background: #f7f8fb;
+  border-radius: var(--fi-radius-md);
+  border: var(--fi-border-divider);
+  background: var(--fi-color-page-soft);
   font-size: var(--fi-font-28);
 }
 
 .primary-action {
+  font-weight: var(--fi-weight-extrabold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   align-self: flex-start;
   padding: var(--fi-space-20) var(--fi-space-30);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-primitive-ink);
-  color: var(--fi-primitive-white);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-28);
   white-space: nowrap;
   line-height: 1;
@@ -185,10 +184,6 @@ async function submit(): Promise<void> {
 .primary-action--ghost {
   background: var(--fi-color-page);
   color: var(--fi-color-text-secondary);
-}
-
-.primary-action[disabled] {
-  opacity: 0.5;
 }
 
 .mini-wechat-bind-form {
@@ -204,7 +199,7 @@ async function submit(): Promise<void> {
   padding: 0;
   border-radius: var(--fi-radius-round);
   background: linear-gradient(180deg, rgba(247,248,251,0.98), rgba(239,242,248,0.98));
-  border: 2rpx solid var(--page-border);
+  border: var(--fi-border-divider);
   display: flex;
   align-items: center;
   justify-content: center;

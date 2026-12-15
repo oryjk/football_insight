@@ -138,16 +138,15 @@ watch(() => props.visible, (open) => {
   justify-content: center;
   margin-bottom: var(--fi-space-16);
   padding: var(--fi-space-18);
-  border: var(--fi-border-width) solid rgba(var(--fi-primitive-red-rgb), 0.3);
   border-radius: var(--fi-radius-md);
-  background: rgba(var(--fi-primitive-red-rgb), 0.06);
-  color: var(--fi-color-primary-deep);
+  background: var(--fi-color-danger-soft);
+  color: var(--fi-color-danger);
   font-size: var(--fi-font-26);
   font-weight: var(--fi-weight-bold);
 }
 
 .remove--pressed {
-  opacity: var(--fi-primitive-opacity-pressed);
+  opacity: var(--fi-opacity-pressed);
 }
 
 .tabs {
@@ -225,7 +224,7 @@ watch(() => props.visible, (open) => {
 }
 
 .row--pressed {
-  opacity: var(--fi-primitive-opacity-pressed);
+  opacity: var(--fi-opacity-pressed);
 }
 
 .row--on-pitch {

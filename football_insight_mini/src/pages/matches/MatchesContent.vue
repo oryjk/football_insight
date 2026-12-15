@@ -86,23 +86,4 @@ onShow(() => { void loadPage() })
 .page-root--embedded .page {
   padding-top: 0;
 }
-.page-bg-img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: var(--fi-space-600);
-  pointer-events: none;
-  z-index: 0;
-}
-.page-bg-fade {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: var(--fi-space-600);
-  background: var(--fi-component-matches-page-bg-fade-background);
-  pointer-events: none;
-  z-index: 0;
-}
 </style>

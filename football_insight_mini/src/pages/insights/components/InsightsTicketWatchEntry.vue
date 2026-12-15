@@ -1,5 +1,5 @@
 <template>
-  <FiPanel flush>
+  <FiPanel flush clip>
     <view
       class="ticket-watch-entry"
       role="button"
@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import FiPanel from '../../../components/FiPanel.vue'
 import ticketIcon from '../../../static/user/ticket.svg'
-import chevronIcon from '../../../static/rankings/chevron-right.svg'
+import chevronIcon from '../../../static/home/chevron-right-white.svg'
 
 defineProps<{ locked: boolean }>()
 
@@ -36,6 +36,7 @@ const emit = defineEmits<{
 <style scoped lang="css">
 .ticket-watch-entry {
   display: flex;
+  background: var(--fi-gradient-sprint);
   align-items: center;
   gap: var(--fi-space-16);
   padding: var(--fi-space-28) var(--fi-space-20);
@@ -49,7 +50,7 @@ const emit = defineEmits<{
   width: var(--fi-space-64);
   height: var(--fi-space-64);
   border-radius: var(--fi-radius-insights-icon);
-  background: var(--fi-color-insights-entry-icon);
+  background: var(--fi-color-surface);
 }
 .ticket-watch-entry__icon-image,
 .ticket-watch-entry__chevron {
@@ -59,11 +60,12 @@ const emit = defineEmits<{
 }
 .ticket-watch-entry__copy { flex: 1; min-width: 0; }
 .ticket-watch-entry__title {
-  display: block;
-  color: var(--fi-color-text-strong);
+  display: inline-block;
+  transform: var(--fi-component-sport-tilt);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-32);
   line-height: var(--fi-leading-snug);
-  font-weight: var(--fi-weight-extrabold);
+  font-weight: var(--fi-weight-black);
 }
 .ticket-watch-entry__caption {
   display: block;
@@ -71,7 +73,7 @@ const emit = defineEmits<{
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: var(--fi-color-text-muted);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-24);
   line-height: var(--fi-leading-normal);
 }
@@ -79,8 +81,8 @@ const emit = defineEmits<{
   flex-shrink: 0;
   padding: var(--fi-space-10) var(--fi-space-14);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-color-page);
-  color: var(--fi-color-text-secondary);
+  background: var(--fi-color-night);
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-22);
   line-height: var(--fi-leading-none);
   white-space: nowrap;

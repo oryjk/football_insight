@@ -1,14 +1,12 @@
 <template>
   <view class="panel history-trend-panel">
-    <view class="section-heading section-heading--compact">
-      <view>
-        <text class="section-kicker">Replay Volume</text>
-        <text class="section-title">历史总回流走势</text>
-      </view>
-      <text class="meta-pill">
-        {{ loading ? '统计中' : `${trend.loadedCount}/${trend.totalCount} 场` }}
-      </text>
-    </view>
+    <FiSectionHeading kicker="Replay Volume" title="历史总回流走势" align="center">
+      <template #meta>
+        <text class="meta-pill">
+          {{ loading ? '统计中' : `${trend.loadedCount}/${trend.totalCount} 场` }}
+        </text>
+      </template>
+    </FiSectionHeading>
 
     <view class="history-trend-summary">
       <view class="history-trend-summary__item">
@@ -64,6 +62,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import type { TicketWatchHistoryRefluxTrend } from '../helpers'
 import { formatHistoryTrendBarWidth } from '../presentation'
 defineProps<{ loading: boolean; trend: TicketWatchHistoryRefluxTrend }>()
@@ -80,10 +79,6 @@ const emit = defineEmits<{ (e: 'select', matchId: number): void }>()
   box-sizing: border-box;
   background: var(--fi-color-ticket-history-trend-panel-background);
   border-color: var(--fi-color-ticket-history-trend-panel-border-color);
-}
-
-.history-trend-panel > .section-heading {
-  flex-shrink: 0;
 }
 
 .history-trend-summary {

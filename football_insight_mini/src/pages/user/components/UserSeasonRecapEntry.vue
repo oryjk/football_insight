@@ -25,9 +25,9 @@ const emit = defineEmits<{ (event: 'open'): void }>()
   gap: var(--fi-space-16);
   box-sizing: border-box;
   text-align: left;
-  border: var(--fi-border-card);
+  border: 0;
   border-radius: var(--fi-component-panel-radius);
-  background: var(--fi-color-surface);
+  background: var(--fi-gradient-arena);
   box-shadow: var(--fi-shadow-card);
   line-height: var(--fi-leading-normal);
 }
@@ -41,15 +41,18 @@ const emit = defineEmits<{ (event: 'open'): void }>()
   gap: var(--fi-space-8);
 }
 .recap-entry__title {
-  color: var(--fi-color-text-primary);
-  font-size: var(--fi-font-30);
-  font-weight: var(--fi-weight-bold);
+  transform: var(--fi-component-sport-tilt);
+  color: var(--fi-color-lime);
+  font-size: var(--fi-font-36);
+  font-weight: var(--fi-weight-black);
 }
 .recap-entry__caption {
-  color: var(--fi-color-text-muted);
+  color: var(--fi-color-night-muted);
   font-size: var(--fi-font-24);
 }
 .recap-entry__arrow {
+  border-radius: var(--fi-radius-round);
+  background: var(--fi-color-lime);
   display: block;
   flex-shrink: 0;
   width: var(--fi-space-36);

@@ -3,9 +3,9 @@
     <view class="share-content">
       <text class="share-copy">分享给好友，一起聊聊你的最佳阵容。</text>
       <!-- #ifdef MP-WEIXIN -->
-      <button class="share-action share-action--primary" open-type="share" :disabled="busy || !ready">分享给好友</button>
+      <button class="share-action share-action--primary" open-type="share" :class="{ 'share-action--disabled': busy || !ready }" :disabled="busy || !ready">分享给好友</button>
       <!-- #endif -->
-      <button class="share-action" :disabled="busy" @tap="emit('generate')">{{ busy ? '正在准备…' : imagePath ? '重新生成分享图' : '生成分享图' }}</button>
+      <button class="share-action" :class="{ 'share-action--disabled': busy }" :disabled="busy" @tap="emit('generate')">{{ busy ? '正在准备…' : imagePath ? '重新生成分享图' : '生成分享图' }}</button>
       <text v-if="error" class="share-error">{{ error }}</text>
       <template v-if="imagePath">
         <image :src="imagePath" class="share-preview" mode="widthFix" @tap="emit('preview')" />
@@ -31,7 +31,7 @@ const emit = defineEmits<{ (e: 'update:visible', value: boolean): void; (e: 'gen
 .share-action { margin: 0; padding: var(--fi-space-20); border-radius: var(--fi-radius-round); background: var(--fi-color-page-soft); color: var(--fi-color-text-primary); font-size: var(--fi-font-28); line-height: var(--fi-leading-normal); }
 .share-row > .share-action { flex: 1; }
 .share-action::after { border: 0; }
-.share-action--primary { background: var(--fi-color-primary); color: var(--fi-color-surface); }
-.share-action[disabled] { opacity: var(--fi-opacity-pressed); }
+.share-action--primary { background: var(--fi-component-action-bg); color: var(--fi-color-night); }
+.share-action--disabled { opacity: var(--fi-opacity-pressed); }
 .share-preview { width: 100%; border-radius: var(--fi-radius-md); }
 </style>

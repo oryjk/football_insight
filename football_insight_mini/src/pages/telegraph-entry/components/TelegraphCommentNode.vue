@@ -211,8 +211,8 @@ function authorInitial(name: string): string {
   flex-shrink: 0;
   padding: var(--fi-space-2) var(--fi-space-8);
   border-radius: var(--fi-radius-xs);
-  background: var(--fi-color-primary-soft);
-  color: var(--fi-color-primary);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-18);
   font-weight: var(--fi-weight-bold);
   line-height: 1.2;

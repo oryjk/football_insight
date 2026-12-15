@@ -1,16 +1,18 @@
 <template>
   <view class="standings-sheet-mask" @click.self="emit('close')" @touchmove.stop.prevent>
     <view class="standings-sheet standings-sheet--team-season" @click.stop @touchmove.stop>
-      <view class="section-heading">
-        <view>
+      <FiSectionHeading align="center">
+        <template #heading>
           <text class="section-kicker">球队赛季战绩</text>
           <view class="team-season-sheet__title">
             <image :src="avatar" mode="aspectFit" class="team-season-sheet__title-avatar" />
             <text class="section-title team-season-sheet__title-name">{{ team.team_name }}</text>
           </view>
-        </view>
-        <button class="standings-sheet__close" @click="emit('close')">关闭</button>
-      </view>
+        </template>
+        <template #meta>
+          <button class="standings-sheet__close" @click="emit('close')">关闭</button>
+        </template>
+      </FiSectionHeading>
 
       <view class="team-season-sheet__summary">
         <view class="team-season-sheet__summary-main">
@@ -31,28 +33,7 @@
         </view>
       </view>
 
-      <view class="team-season-ability">
-        <view class="team-season-ability__heading">
-          <text class="team-season-ability__title">六维能力</text>
-          <text class="team-season-ability__caption">按全联盟最大值折算，满分 100</text>
-        </view>
-        <view class="team-season-ability__body">
-          <view class="team-season-ability__chart">
-            <TeamAbilityHexagon :values="abilityValues" :size="200" show-labels />
-          </view>
-          <view class="team-season-ability__legend">
-            <view
-              v-for="(axis, index) in abilityAxes"
-              :key="axis"
-              class="team-season-ability__legend-item"
-            >
-              <text class="team-season-ability__legend-dot" :class="`team-season-ability__legend-dot--${index + 1}`"></text>
-              <text class="team-season-ability__legend-label">{{ axis }}</text>
-              <text class="team-season-ability__legend-value">{{ formatAbilityScore(abilityValues[index]) }}</text>
-            </view>
-          </view>
-        </view>
-      </view>
+      <RankingsAbilityPanel :ability-values="abilityValues" caption="按全联盟最大值折算，满分 100" />
 
       <view v-if="loading" class="team-season-sheet__loading">
         <FiLoading
@@ -127,13 +108,13 @@
   </view>
 </template>
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import { computed, getCurrentInstance, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import FiBackIntercept from '../../../components/FiBackIntercept.vue'
 import FiLoading from '../../../components/FiLoading.vue'
 import FiResultDots from '../../../components/FiResultDots.vue'
-import TeamAbilityHexagon from './TeamAbilityHexagon.vue'
+import RankingsAbilityPanel from './RankingsAbilityPanel.vue'
 import type { TeamRankingEntry } from '../../../types/insight'
-import { TEAM_ABILITY_AXES } from '../ability'
 import { padUpcomingDots, type ResultDotItem } from '../../../utils/resultDots'
 import { buildTeamSeasonMatchRowId, formatTeamSeasonRecord, type TeamSeasonMatch } from '../../../utils/teamSeasonMatches'
 const props = defineProps<{
@@ -147,10 +128,6 @@ const props = defineProps<{
   loading: boolean
   errorMessage: string
 }>()
-const abilityAxes = TEAM_ABILITY_AXES
-function formatAbilityScore(value: number | undefined): string {
-  return `${Math.round((value ?? 0) * 100)}`
-}
 const emit = defineEmits<{ (e: 'close'): void }>()
 
 const instance = getCurrentInstance()
@@ -288,7 +265,7 @@ async function centerMatch(matchId: number): Promise<void> {
 <style scoped lang="css">
 .state-card--error text {
   font-size: var(--fi-font-28);
-  color: #c03a2b;
+  color: var(--fi-color-state-card-error-text-color);
 }
 
 .standings-sheet-mask {
@@ -299,7 +276,7 @@ async function centerMatch(matchId: number): Promise<void> {
   align-items: flex-end;
   justify-content: center;
   padding: var(--fi-space-28);
-  background: rgba(21, 22, 27, 0.32);
+  background: var(--fi-color-overlay);
   animation: fi-overlay-fade-in 180ms ease both;
 }
 
@@ -308,8 +285,8 @@ async function centerMatch(matchId: number): Promise<void> {
   max-height: 76vh;
   overflow-y: auto;
   padding: var(--fi-space-28);
-  border-radius: 32rpx;
-  background: var(--fi-primitive-white);
+  border-radius: var(--fi-radius-lg);
+  background: var(--fi-color-surface);
   animation: fi-sheet-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -331,26 +308,20 @@ async function centerMatch(matchId: number): Promise<void> {
   margin: 0 0 0 auto;
 }
 
-.section-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--fi-space-12);
-}
-
 .section-kicker {
   margin: 0;
   color: var(--fi-component-kicker-text);
   font-size: var(--fi-component-kicker-size);
   font-weight: var(--fi-weight-bold);
-  letter-spacing: 3rpx;
+  letter-spacing: var(--fi-component-kicker-tracking);
 }
 
 .section-title {
   display: block;
+  transform: var(--fi-component-sport-tilt);
   color: var(--fi-color-text-strong);
   font-size: var(--fi-font-44);
-  line-height: 1.08;
+  line-height: var(--fi-component-title-leading);
   font-weight: var(--fi-weight-extrabold);
 }
 
@@ -380,8 +351,8 @@ async function centerMatch(matchId: number): Promise<void> {
   margin-top: var(--fi-space-18);
   padding: var(--fi-space-22) var(--fi-space-24);
   border-radius: var(--fi-radius-md);
-  border: var(--fi-primitive-border-width) solid var(--fi-color-border-chip);
-  background: var(--fi-primitive-white);
+  border: var(--fi-border-width) solid var(--fi-color-border-chip);
+  background: var(--fi-color-surface);
   display: block;
 }
 
@@ -403,7 +374,7 @@ async function centerMatch(matchId: number): Promise<void> {
   display: grid;
   gap: var(--fi-space-6);
   padding-left: var(--fi-space-14);
-  border-left: var(--fi-primitive-border-width) solid rgba(235, 236, 241, 0.95);
+  border-left: var(--fi-border-width) solid var(--fi-color-border-chip);
 }
 
 .team-season-sheet__summary-metric:first-child {
@@ -430,92 +401,6 @@ async function centerMatch(matchId: number): Promise<void> {
   text-overflow: ellipsis;
 }
 
-.team-season-ability {
-  margin-top: var(--fi-space-18);
-  padding: var(--fi-space-22) var(--fi-space-24);
-  border-radius: var(--fi-radius-md);
-  border: var(--fi-primitive-border-width) solid var(--fi-color-border-chip);
-  background: linear-gradient(160deg, rgba(250, 247, 240, 0.9), rgba(255, 255, 255, 0.98));
-  display: grid;
-  gap: var(--fi-space-18);
-}
-
-.team-season-ability__heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--fi-space-12);
-}
-
-.team-season-ability__title {
-  color: var(--fi-color-text-strong);
-  font-size: var(--fi-font-28);
-  font-weight: var(--fi-weight-extrabold);
-  line-height: var(--fi-leading-none);
-}
-
-.team-season-ability__caption {
-  color: var(--fi-color-text-muted);
-  font-size: var(--fi-font-20);
-  line-height: var(--fi-leading-none);
-}
-
-.team-season-ability__body {
-  display: flex;
-  align-items: center;
-  gap: var(--fi-space-24);
-}
-
-/* 给顶点标注预留空间，避免左右两侧文字被裁切 */
-.team-season-ability__chart {
-  padding: var(--fi-space-34) 62rpx;
-  flex-shrink: 0;
-}
-
-.team-season-ability__legend {
-  flex: 1;
-  min-width: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--fi-space-14) var(--fi-space-16);
-}
-
-.team-season-ability__legend-item {
-  display: flex;
-  align-items: center;
-  gap: var(--fi-space-8);
-  min-width: 0;
-}
-
-.team-season-ability__legend-dot {
-  width: 12rpx;
-  height: 12rpx;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: rgba(var(--fi-primitive-red-rgb, 214, 48, 49), 0.85);
-}
-
-.team-season-ability__legend-dot--2 { background: #e89b0c; }
-.team-season-ability__legend-dot--3 { background: #2563eb; }
-.team-season-ability__legend-dot--4 { background: #16a34a; }
-.team-season-ability__legend-dot--5 { background: #7c5cbf; }
-.team-season-ability__legend-dot--6 { background: #0e9aa7; }
-
-.team-season-ability__legend-label {
-  color: var(--fi-color-text-muted);
-  font-size: var(--fi-font-22);
-  line-height: var(--fi-leading-none);
-  white-space: nowrap;
-}
-
-.team-season-ability__legend-value {
-  margin-left: auto;
-  color: var(--fi-color-text-strong);
-  font-size: var(--fi-font-24);
-  font-weight: var(--fi-weight-extrabold);
-  line-height: var(--fi-leading-none);
-}
-
 .team-season-form {
   margin-top: var(--fi-space-18);
 }
@@ -529,7 +414,7 @@ async function centerMatch(matchId: number): Promise<void> {
 }
 
 .team-season-match-row--located {
-  box-shadow: 0 14rpx 30rpx rgba(17, 24, 39, 0.22), inset 0 0 0 5rpx rgba(255, 255, 255, 0.72);
+  box-shadow: var(--fi-shadow-card), inset 0 0 0 var(--fi-space-3) var(--fi-color-light-glass);
 }
 
 /* 加载态预留与赛程列表相同的高度，避免数据到达时弹框高度突变造成抖动 */
@@ -562,7 +447,7 @@ async function centerMatch(matchId: number): Promise<void> {
   position: relative;
   margin-top: var(--fi-space-10);
   padding: var(--fi-space-20) var(--fi-space-18);
-  border-top: var(--fi-primitive-border-width) solid transparent;
+  border-top: var(--fi-border-width) solid transparent;
   border-radius: var(--fi-radius-sm);
   display: grid;
   gap: var(--fi-space-14);
@@ -577,18 +462,18 @@ async function centerMatch(matchId: number): Promise<void> {
 }
 
 .team-season-match-row--home {
-  background: linear-gradient(135deg, #7f1d1d, #b91c1c);
-  box-shadow: 0 12rpx 26rpx rgba(127, 29, 29, 0.18);
+  background: var(--fi-gradient-arena);
+  box-shadow: var(--fi-shadow-soft);
 }
 
 .team-season-match-row--away {
-  background: linear-gradient(135deg, #14532d, #16a34a);
-  box-shadow: 0 12rpx 26rpx rgba(20, 83, 45, 0.18);
+  background: linear-gradient(135deg, var(--fi-color-primary-darker), var(--fi-color-pitch));
+  box-shadow: var(--fi-shadow-soft);
 }
 
 .team-season-match-row--latest-finished,
 .team-season-match-row--next-scheduled {
-  box-shadow: 0 14rpx 30rpx rgba(17, 24, 39, 0.22), inset 0 0 0 3rpx rgba(255, 255, 255, 0.28);
+  box-shadow: var(--fi-shadow-card), inset 0 0 0 var(--fi-space-3) var(--fi-color-light-glass);
 }
 
 .team-season-match-row__meta {
@@ -596,7 +481,7 @@ async function centerMatch(matchId: number): Promise<void> {
   align-items: center;
   justify-content: space-between;
   gap: var(--fi-space-16);
-  color: #fff;
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-22);
 }
 
@@ -605,7 +490,7 @@ async function centerMatch(matchId: number): Promise<void> {
   display: flex;
   align-items: center;
   gap: var(--fi-space-10);
-  padding-right: 128rpx;
+  padding-right: calc(2 * var(--fi-space-64));
   overflow: hidden;
   white-space: nowrap;
 }
@@ -617,22 +502,22 @@ async function centerMatch(matchId: number): Promise<void> {
   z-index: 1;
   min-width: 108rpx;
   padding: var(--fi-space-8) var(--fi-space-18) var(--fi-space-8) var(--fi-space-16);
-  border-radius: 0 0 16rpx 16rpx;
+  border-radius: 0 0 var(--fi-radius-sm) var(--fi-radius-sm);
   font-size: var(--fi-font-20);
   line-height: 1.1;
   font-weight: var(--fi-weight-black);
   text-align: center;
-  box-shadow: 0 8rpx 18rpx rgba(17, 24, 39, 0.2);
+  box-shadow: var(--fi-shadow-soft);
 }
 
 .team-season-match-row__focus--latest-finished {
-  background: #2563eb;
-  color: #fff;
+  background: var(--fi-color-blue);
+  color: var(--fi-color-on-night);
 }
 
 .team-season-match-row__focus--next-scheduled {
-  background: #fff;
-  color: #14532d;
+  background: var(--fi-color-on-night);
+  color: var(--fi-color-primary-deep);
 }
 
 .team-season-match-row__body {
@@ -663,7 +548,7 @@ async function centerMatch(matchId: number): Promise<void> {
 }
 
 .team-season-match-row__team {
-  color: #fff;
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-28);
   font-weight: var(--fi-weight-bold);
   white-space: nowrap;
@@ -672,11 +557,11 @@ async function centerMatch(matchId: number): Promise<void> {
 }
 
 .team-season-match-row__team--active {
-  color: #fff;
+  color: var(--fi-color-on-night);
 }
 
 .team-season-match-row__score {
-  color: #fff;
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-40);
   line-height: var(--fi-leading-none);
   font-weight: var(--fi-weight-extrabold);

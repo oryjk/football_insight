@@ -13,7 +13,7 @@
 <script setup lang="ts">
 /**
  * 区块标题：小标题（kicker）+ 主标题，右侧 meta 插槽放徽标/按钮。
- * 主标题字号三档：md（默认 44）、lg（50，榜单类）、xl（56，页面 hero）。
+ * 主标题字号三档：md（默认 36）、lg（40，榜单类）、xl（48，页面 hero）。
  * 标题需要富文本（高亮、拼接）时用 heading 插槽整体替换左侧内容。
  */
 withDefaults(defineProps<{
@@ -58,7 +58,9 @@ withDefaults(defineProps<{
 }
 
 .fi-section-heading__title {
-  display: block;
+  display: inline-block;
+  transform: var(--fi-component-sport-tilt);
+  background: var(--fi-component-title-mark);
   color: var(--fi-component-title-text);
   font-size: var(--fi-component-title-size);
   line-height: var(--fi-component-title-leading);

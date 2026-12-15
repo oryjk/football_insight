@@ -8,8 +8,7 @@
         <template v-for="block in visibleBlocks" :key="block.key">
           <FiLayoutBlock v-if="block.key === 'intro'" :background-image-url="block.background_image_url">
             <view class="intro">
-              <text class="eyebrow">学员服务</text>
-              <text class="page-title">学员功能</text>
+              <FiSectionHeading title="学员功能" size="lg" />
               <text class="muted">在线付款后，请联系负责人办理证书续期或工具升级。</text>
             </view>
           </FiLayoutBlock>
@@ -36,16 +35,16 @@
               <text v-if="loading && !config" class="muted">服务信息加载中…</text>
               <view v-if="loadError" class="panel">
                 <text class="muted">{{ loadError }}</text>
-                <button class="secondary-action" :disabled="loading" @tap="enter">重新加载</button>
+                <button class="secondary-action" :class="{ 'action--disabled': loading }" :disabled="loading" @tap="enter">重新加载</button>
               </view>
-              <view v-for="service in config?.services || []" :key="service.code" class="panel service-card">
+              <view v-for="service in services" :key="service.code" class="panel service-card">
                 <view class="section-heading">
                   <text class="section-title">{{ service.title }}</text>
                   <view class="price"><text class="price-value">¥{{ formatStudentPrice(service.price_cents) }}</text><text class="muted">/{{ service.unit }}</text></view>
                 </view>
                 <text class="description">{{ service.description || '服务说明暂未发布' }}</text>
-                <button class="primary-action" :disabled="paymentBusy || !service.enabled || !service.description.trim() || !contactQrUrl || !paymentSupported" @tap="purchase(service.code)">
-                  {{ payingCode === service.code ? '付款处理中…' : !service.enabled || !service.description.trim() || !contactQrUrl ? '暂未开放购买' : !paymentSupported ? '请在微信小程序内购买' : '立即购买' }}
+                <button class="primary-action" :class="{ 'action--disabled': service.disabled }" :disabled="service.disabled" @tap="purchase(service.code)">
+                  {{ payingCode === service.code ? '付款处理中…' : !service.available ? '暂未开放购买' : !paymentSupported ? '请在微信小程序内购买' : '立即购买' }}
                 </button>
               </view>
               <text v-if="config && !config.services.length" class="muted">暂无开放的服务</text>
@@ -68,9 +67,9 @@
                 </view>
                 <text class="muted">¥{{ formatStudentPrice(order.amount_cents) }} · {{ formatStudentOrderDate(order.created_at) }}</text>
                 <text class="order-number" selectable>订单号 {{ order.order_no }}</text>
-                <button v-if="order.status === 'pending'" class="secondary-action" :disabled="!!checkingOrder || paymentBusy" @tap="checkOrder(order.order_no)">{{ checkingOrder === order.order_no ? '查询中…' : '查询付款结果' }}</button>
+                <button v-if="order.status === 'pending'" class="secondary-action" :class="{ 'action--disabled': !!checkingOrder || paymentBusy }" :disabled="!!checkingOrder || paymentBusy" @tap="checkOrder(order.order_no)">{{ checkingOrder === order.order_no ? '查询中…' : '查询付款结果' }}</button>
               </view>
-              <button v-if="orders.length < orderTotal" class="secondary-action" :disabled="ordersLoading" @tap="loadOrders(true)">{{ ordersLoading ? '加载中…' : '查看更多记录' }}</button>
+              <button v-if="orders.length < orderTotal" class="secondary-action" :class="{ 'action--disabled': ordersLoading }" :disabled="ordersLoading" @tap="loadOrders(true)">{{ ordersLoading ? '加载中…' : '查看更多记录' }}</button>
             </view>
           </FiLayoutBlock>
 
@@ -95,6 +94,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../components/FiSectionHeading.vue'
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { onHide, onShow } from '@dcloudio/uni-app'
 import FiLayoutBlock from '../../components/FiLayoutBlock.vue'
@@ -119,6 +119,10 @@ const { accessible, loading, config, loadError, contactQrUrl, orders, orderTotal
 const { navigationPageStyle } = useNavigationLayout()
 const { visibleBlocks, pageBackgroundImageUrl, refreshLayout } = usePageLayout('student')
 const pageStyle = computed(() => `${navigationPageStyle.value};${emailVisible.value ? 'overflow: hidden;' : ''}`)
+const services = computed(() => (config.value?.services ?? []).map(service => {
+  const available = service.enabled && !!service.description.trim() && !!contactQrUrl.value
+  return { ...service, available, disabled: paymentBusy.value || !available || !paymentSupported }
+}))
 const qrFailed = ref(false)
 watch(contactQrUrl, () => { qrFailed.value = false })
 let active = false
@@ -144,9 +148,7 @@ onUnmounted(student.dispose)
 .student-page { position: relative; min-height: 100vh; box-sizing: border-box; padding: calc(var(--fi-brand-nav-height) + var(--fi-space-24)) var(--fi-space-24) calc(var(--fi-space-40) + env(safe-area-inset-bottom)); background: var(--fi-color-page-soft); }
 .student-content { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--fi-space-20); }
 .services-stack, .intro, .panel { display: flex; flex-direction: column; gap: var(--fi-space-16); }
-.panel { padding: var(--fi-space-24); background: var(--fi-color-surface-panel); border: var(--fi-border-card); border-radius: var(--fi-component-panel-radius); box-shadow: var(--fi-shadow-soft); }
-.eyebrow { color: var(--fi-color-primary); font-size: var(--fi-font-22); font-weight: var(--fi-weight-bold); }
-.page-title { color: var(--fi-color-text-primary); font-size: var(--fi-font-44); font-weight: var(--fi-weight-extrabold); line-height: var(--fi-leading-heading); }
+.panel { padding: var(--fi-component-panel-padding); background: var(--fi-component-panel-bg); border: var(--fi-component-panel-border); border-radius: var(--fi-component-panel-radius); box-shadow: var(--fi-component-panel-shadow); }
 .section-title { color: var(--fi-color-text-primary); font-size: var(--fi-font-30); font-weight: var(--fi-weight-bold); }
 .muted, .order-number { color: var(--fi-color-text-caption); font-size: var(--fi-font-24); line-height: var(--fi-leading-normal); }
 .contact-panel { align-items: center; text-align: center; }
@@ -156,11 +158,11 @@ onUnmounted(student.dispose)
 .price-value { color: var(--fi-color-primary); font-size: var(--fi-font-36); font-weight: var(--fi-weight-extrabold); }
 .description { white-space: pre-wrap; word-break: break-word; color: var(--fi-color-text-secondary); font-size: var(--fi-font-26); line-height: var(--fi-leading-relaxed); }
 .primary-action, .secondary-action, .text-action { margin: 0; border-radius: var(--fi-radius-round); font-size: var(--fi-font-26); font-weight: var(--fi-weight-bold); line-height: var(--fi-leading-normal); }
-.primary-action { padding: var(--fi-space-20) var(--fi-space-24); background: var(--fi-color-primary); color: var(--fi-color-surface); }
+.primary-action { font-weight: var(--fi-weight-extrabold); padding: var(--fi-space-20) var(--fi-space-24); background: var(--fi-color-lime); color: var(--fi-color-night); }
 .secondary-action { padding: var(--fi-space-12) var(--fi-space-20); background: var(--fi-color-page); color: var(--fi-color-text-primary); }
 .text-action { padding: 0; background: transparent; color: var(--fi-color-primary); }
 .primary-action::after, .secondary-action::after, .text-action::after { border: 0; }
-.primary-action[disabled], .secondary-action[disabled] { opacity: var(--fi-opacity-pressed); }
+.action--disabled { opacity: var(--fi-opacity-pressed); }
 .order-item { display: flex; flex-direction: column; align-items: stretch; gap: var(--fi-space-10); padding-top: var(--fi-space-20); border-top: var(--fi-border-divider); }
 .order-title { color: var(--fi-color-text-primary); font-size: var(--fi-font-26); font-weight: var(--fi-weight-bold); }
 .order-status { color: var(--fi-color-text-caption); font-size: var(--fi-font-22); }

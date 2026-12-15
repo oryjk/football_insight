@@ -66,9 +66,9 @@ const emit = defineEmits<{
   height: 88rpx;
   line-height: 88rpx;
   border-radius: var(--fi-radius-round);
-  background: var(--fi-color-primary);
-  color: var(--fi-color-surface);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-30);
-  font-weight: var(--fi-weight-bold);
+  font-weight: var(--fi-weight-extrabold);
 }
 </style>

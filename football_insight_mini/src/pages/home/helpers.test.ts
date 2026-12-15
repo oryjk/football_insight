@@ -1,27 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import { ApiRequestError } from '../../utils/apiError'
-import type {
-  MatchCard,
-  OverviewMatch,
-  OverviewPlayer,
-  OverviewStanding,
-  RankingsViewResponse,
-  RoundReference,
-} from '../../types/insight'
+import type { MatchCard, OverviewMatch } from '../../types/insight'
 import {
-  buildHomeBriefingItems,
-  buildHomeHeadlineBody,
-  buildHomeHeroGuide,
-  buildHomeWatchPoints,
   formatHomeTeamSeasonRecord,
   formatHomePulseCornerText,
   resolveHomePulseTechStats,
   resolveHomeTeamSeasonMatches,
-  resolveHomeGuideNote,
-  resolveHomeGuideLeaders,
   resolveHomePulseLeadMatch,
   resolveHomePulseMatches,
-  resolveHomeHasAuthToken,
   resolveHomeSupportNextMatchLabel,
   resolveHomeSupportMatchCountdownClock,
   resolveHomeSupportMatchDaysRemaining,
@@ -30,9 +16,7 @@ import {
   resolveHomeSupportTeamRankLabel,
   resolveHomeSupportMatchWeekdayLabel,
   resolveHomeSupportWindowShortLabel,
-  shouldShowHomeSupportLoading,
   isHomeAuthExpiredError,
-  resolveHomeLoadPlan,
 } from './helpers'
 
 function createLiveMatch(overrides: Partial<MatchCard> = {}): MatchCard {
@@ -75,133 +59,6 @@ function createRecentMatch(overrides: Partial<OverviewMatch> = {}): OverviewMatc
     ...overrides,
   }
 }
-
-function createRoundReference(overrides: Partial<RoundReference> = {}): RoundReference {
-  return {
-    season: 2026,
-    round_number: 5,
-    finalized_at: null,
-    status: 'current',
-    total_matches: 8,
-    completed_matches: 4,
-    ...overrides,
-  }
-}
-
-function createStanding(overrides: Partial<OverviewStanding> = {}): OverviewStanding {
-  return {
-    rank_no: 1,
-    team_id: 1,
-    team_name: '河南队',
-    points: 12,
-    avatar_storage_url: null,
-    ...overrides,
-  }
-}
-
-function createScorer(overrides: Partial<OverviewPlayer> = {}): OverviewPlayer {
-  return {
-    rank_no: 1,
-    player_id: 1,
-    player_name: '卡多索',
-    team_name: '河南队',
-    score_value: '5',
-    avatar_storage_url: null,
-    ...overrides,
-  }
-}
-
-function createReferenceRankings(): RankingsViewResponse {
-  return {
-    view_kind: 'round',
-    round_number: 4,
-    current_season: 2026,
-    standings_tables: [{
-      slug: 'standings',
-      label: '积分榜',
-      note: '',
-      entries: [{
-        rank_no: 1,
-        team_id: 9,
-        team_name: '成都蓉城',
-        played: 4,
-        wins: 4,
-        draws: 0,
-        losses: 0,
-        goals_for: 10,
-        goals_against: 2,
-        goal_difference: 8,
-        points: 12,
-        points_without_penalty: 12,
-        points_adjustment: 0,
-        avatar_storage_url: null,
-      }],
-    }],
-    team_categories: [],
-    player_categories: [{
-      slug: 'goals',
-      label: '射手榜',
-      item_id: 1,
-      entries: [{
-        rank_no: 1,
-        player_id: 99,
-        player_name: '费利佩',
-        team_id: 9,
-        team_name: '成都蓉城',
-        score_value: '6',
-        penalty_value: null,
-        avatar_storage_url: null,
-      }],
-    }],
-  }
-}
-
-describe('resolveHomeHasAuthToken', () => {
-  test('treats non-empty access tokens as logged in', () => {
-    expect(resolveHomeHasAuthToken('token')).toBe(true)
-    expect(resolveHomeHasAuthToken(' token ')).toBe(true)
-  })
-
-  test('treats empty access tokens as logged out', () => {
-    expect(resolveHomeHasAuthToken('')).toBe(false)
-    expect(resolveHomeHasAuthToken('   ')).toBe(false)
-    expect(resolveHomeHasAuthToken(null)).toBe(false)
-  })
-})
-
-describe('shouldShowHomeSupportLoading', () => {
-  test('shows the blocking support loader only before any profile is available', () => {
-    expect(shouldShowHomeSupportLoading({
-      loading: true,
-      hasCachedProfile: false,
-    })).toBe(true)
-  })
-
-  test('keeps the current support panel visible while refreshing cached data', () => {
-    expect(shouldShowHomeSupportLoading({
-      loading: true,
-      hasCachedProfile: true,
-    })).toBe(false)
-  })
-})
-
-describe('resolveHomeLoadPlan', () => {
-  test('keeps only overview on the first-paint critical path for logged-out users', () => {
-    expect(resolveHomeLoadPlan(false)).toEqual({
-      critical: ['overview'],
-      deferred: ['rankings', 'matches', 'rounds', 'public-config'],
-      onDemand: ['auth-me', 'support-teams'],
-    })
-  })
-
-  test('loads the favorite-team profile after first paint for logged-in users', () => {
-    expect(resolveHomeLoadPlan(true)).toEqual({
-      critical: ['overview'],
-      deferred: ['rankings', 'matches', 'rounds', 'public-config', 'support-profile', 'support-teams'],
-      onDemand: ['auth-me'],
-    })
-  })
-})
 
 describe('resolveHomeSupportWindowShortLabel', () => {
   test('does not expose voting window restrictions for upcoming matches on the home card', () => {
@@ -479,50 +336,6 @@ describe('resolveHomePulseTechStats', () => {
   })
 })
 
-describe('resolveHomeGuideLeaders', () => {
-  test('uses the latest completed round leaders when the current round is still in progress', () => {
-    const leaders = resolveHomeGuideLeaders({
-      rounds: [
-        createRoundReference({ round_number: 4, status: 'completed', completed_matches: 8, total_matches: 8 }),
-        createRoundReference({ round_number: 5, status: 'current', completed_matches: 4, total_matches: 8 }),
-      ],
-      liveStandings: [createStanding({ team_name: '上海申花', points: 15 })],
-      liveScorers: [createScorer({ player_name: '路易斯', score_value: '7' })],
-      referenceRankings: createReferenceRankings(),
-    })
-
-    expect(leaders.topTeamNames).toEqual(['成都蓉城'])
-    expect(leaders.topScorerNames).toEqual(['费利佩'])
-    expect(leaders.source).toBe('previous_round')
-  })
-
-  test('uses live leaders when there is no in-progress current round', () => {
-    const leaders = resolveHomeGuideLeaders({
-      rounds: [
-        createRoundReference({ round_number: 4, status: 'completed', completed_matches: 8, total_matches: 8 }),
-        createRoundReference({ round_number: 5, status: 'completed', completed_matches: 8, total_matches: 8 }),
-      ],
-      liveStandings: [createStanding({ team_name: '上海申花', points: 15 })],
-      liveScorers: [createScorer({ player_name: '路易斯', score_value: '7' })],
-      referenceRankings: createReferenceRankings(),
-    })
-
-    expect(leaders.topTeamNames).toEqual(['上海申花'])
-    expect(leaders.topScorerNames).toEqual(['路易斯'])
-    expect(leaders.source).toBe('live')
-  })
-})
-
-describe('resolveHomeGuideNote', () => {
-  test('shows the previous-round note when the current round is still in progress', () => {
-    expect(resolveHomeGuideNote('previous_round')).toBe('当前轮次尚未全部结束，榜首和射手判断先按上一轮结清结果来看。')
-  })
-
-  test('hides the note once the current round has finished', () => {
-    expect(resolveHomeGuideNote('live')).toBe('')
-  })
-})
-
 describe('resolveHomeTeamSeasonMatches', () => {
   test('shows finished matches first and sorts each group by kickoff ascending', () => {
     const matches = resolveHomeTeamSeasonMatches(
@@ -670,102 +483,6 @@ describe('resolveHomeTeamSeasonMatches', () => {
       resultLabel: '平',
       resultTone: 'draw',
     })
-  })
-})
-
-describe('buildHomeHeroGuide', () => {
-  const leaders = { topTeamNames: ['上海海港'], topScorerNames: ['武磊'], source: 'live' as const }
-
-  test('combines team, scorer and finished lead match', () => {
-    const guide = buildHomeHeroGuide({
-      guideLeaders: leaders,
-      leadMatch: { status: 'finished' },
-    })
-
-    expect(guide).toEqual({
-      mode: 'team-and-scorer-with-match',
-      topTeamName: '上海海港',
-      topScorerName: '武磊',
-    })
-  })
-
-  test('marks live lead match explicitly', () => {
-    const guide = buildHomeHeroGuide({
-      guideLeaders: leaders,
-      leadMatch: { status: 'live' },
-    })
-
-    expect(guide.mode).toBe('team-and-scorer-with-live-match')
-  })
-
-  test('falls back to team-and-scorer without lead match', () => {
-    const guide = buildHomeHeroGuide({ guideLeaders: leaders, leadMatch: null })
-
-    expect(guide.mode).toBe('team-and-scorer')
-  })
-
-  test('falls back to generic copy when leaders missing', () => {
-    const guide = buildHomeHeroGuide({
-      guideLeaders: { topTeamNames: [], topScorerNames: [], source: 'live' },
-      leadMatch: { status: 'finished' },
-    })
-
-    expect(guide.mode).toBe('fallback')
-  })
-})
-
-describe('buildHomeBriefingItems', () => {
-  test('builds leader/scorer/assist items and skips missing ones', () => {
-    const items = buildHomeBriefingItems({
-      topTeam: { team_name: '上海海港', points: 30 },
-      leadingTeams: [{ team_name: '上海海港', points: 30, avatar_storage_url: 'a.png' }],
-      topScorer: { player_name: '武磊', score_value: '12' },
-      leadingScorers: [
-        { player_name: '武磊', team_name: '上海海港', score_value: '12', avatar_storage_url: 'b.png' },
-        { player_name: '队友', team_name: '上海海港', score_value: '12', avatar_storage_url: 'c.png' },
-      ],
-      topAssist: null,
-      leadingAssists: [],
-    })
-
-    expect(items.map(item => item.accent)).toEqual(['leader', 'scorer'])
-    expect(items[0].metricLabel).toBe('分领跑')
-    expect(items[1].metricLabel).toBe('球并列头名')
-    expect(items[1].entities.length).toBe(2)
-  })
-})
-
-describe('buildHomeHeadlineBody', () => {
-  test('prefers backend summary', () => {
-    expect(buildHomeHeadlineBody({ summary: '后端摘要', topScorer: null })).toBe('后端摘要')
-  })
-
-  test('derives copy from top scorer', () => {
-    expect(buildHomeHeadlineBody({ summary: null, topScorer: { player_name: '武磊' } }).includes('武磊')).toBe(true)
-  })
-
-  test('falls back to generic copy', () => {
-    expect(buildHomeHeadlineBody({ summary: null, topScorer: null }).includes('积分榜头部')).toBe(true)
-  })
-})
-
-describe('buildHomeWatchPoints', () => {
-  test('prefers backend bullets', () => {
-    expect(buildHomeWatchPoints({ bullets: ['a'], leadMatch: null, topTeam: null, topScorer: null, secondScorer: null }))
-      .toEqual(['a'])
-  })
-
-  test('derives points from lead match and standings', () => {
-    const items = buildHomeWatchPoints({
-      bullets: [],
-      leadMatch: { status: 'live', home_team_name: '甲', away_team_name: '乙' },
-      topTeam: { team_name: '上海海港' },
-      topScorer: { player_name: '武磊' },
-      secondScorer: { player_name: '对手' },
-    })
-
-    expect(items.length).toBe(3)
-    expect(items[0].includes('进行中焦点')).toBe(true)
   })
 })
 

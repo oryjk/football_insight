@@ -100,8 +100,8 @@ function copyValue(item: { label: string; value: string }): void {
   gap: var(--fi-space-18);
   padding: var(--fi-space-18);
   border-radius: var(--fi-radius-md);
-  background: var(--fi-primitive-green);
-  border: var(--fi-border-width) solid var(--fi-primitive-green-deep);
+  background: var(--fi-color-success-accent);
+  border: var(--fi-border-width) solid var(--fi-color-seat-desired);
 }
 
 .matched__seats-info {
@@ -116,7 +116,7 @@ function copyValue(item: { label: string; value: string }): void {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-surface);
   font-size: var(--fi-font-30);
   font-weight: var(--fi-weight-extrabold);
 }
@@ -128,14 +128,14 @@ function copyValue(item: { label: string; value: string }): void {
   max-width: 100%;
   overflow: hidden;
   border-radius: var(--fi-radius-sm);
-  background: rgba(var(--fi-primitive-white-rgb), 0.16);
-  color: var(--fi-primitive-white);
+  background: var(--fi-color-light-glass);
+  color: var(--fi-color-surface);
 }
 
 .matched__seat-label {
   flex-shrink: 0;
   padding: var(--fi-space-6) var(--fi-space-10) var(--fi-space-6) var(--fi-space-12);
-  background: rgba(var(--fi-primitive-white-rgb), 0.14);
+  background: var(--fi-color-light-glass);
   font-size: var(--fi-font-20);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-none);
@@ -197,8 +197,8 @@ function copyValue(item: { label: string; value: string }): void {
   margin: 0;
   padding: var(--fi-space-10) var(--fi-space-24);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-primitive-green-soft);
-  color: var(--fi-primitive-green-deep);
+  background: var(--fi-color-seat-desired-bg);
+  color: var(--fi-color-seat-desired);
   font-size: var(--fi-font-24);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-none);
@@ -209,7 +209,7 @@ function copyValue(item: { label: string; value: string }): void {
 }
 
 .matched__copy--pressed {
-  opacity: var(--fi-primitive-opacity-pressed);
+  opacity: var(--fi-opacity-pressed);
 }
 
 .matched__empty {
@@ -227,9 +227,9 @@ function copyValue(item: { label: string; value: string }): void {
   width: 100%;
   padding: var(--fi-space-20) var(--fi-space-28);
   border-radius: var(--fi-radius-round);
-  background: rgba(var(--fi-primitive-red-rgb), 0.06);
-  border: var(--fi-border-width) solid rgba(var(--fi-primitive-red-rgb), 0.3);
-  color: var(--fi-color-primary-deep);
+  background: var(--fi-color-danger-soft);
+  border: var(--fi-border-width) solid var(--fi-color-danger-soft);
+  color: var(--fi-color-danger);
   font-size: var(--fi-font-26);
   font-weight: var(--fi-weight-bold);
 }

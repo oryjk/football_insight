@@ -42,7 +42,7 @@ const emit = defineEmits<{ (e: 'action'): void }>()
   padding: var(--fi-space-10) var(--fi-space-20);
   border-radius: var(--fi-radius-round);
   background: var(--fi-component-btn-bg);
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-surface);
   font-size: var(--fi-font-22);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-snug);
@@ -53,6 +53,6 @@ const emit = defineEmits<{ (e: 'action'): void }>()
 }
 
 .notice__action--pressed {
-  opacity: var(--fi-primitive-opacity-pressed);
+  opacity: var(--fi-opacity-pressed);
 }
 </style>

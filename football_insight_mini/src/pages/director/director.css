@@ -21,6 +21,9 @@
 }
 
 .director-header {
+  padding: var(--fi-component-panel-padding);
+  background: var(--fi-gradient-arena);
+  border-radius: var(--fi-component-panel-radius);
   display: flex;
   flex-direction: column;
   gap: var(--fi-space-12);
@@ -34,7 +37,8 @@
 }
 
 .director-header__title {
-  color: var(--fi-color-text-strong);
+  color: var(--fi-color-on-night);
+  transform: var(--fi-component-sport-tilt);
   font-size: var(--fi-font-40);
   font-weight: var(--fi-weight-extrabold);
   line-height: var(--fi-leading-tight);
@@ -45,15 +49,15 @@
   align-items: center;
   padding: var(--fi-space-6) var(--fi-space-14);
   border-radius: var(--fi-radius-2xs);
-  background: var(--fi-color-primary-soft);
-  color: var(--fi-color-primary);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-22);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-none);
 }
 
 .director-header__sub {
-  color: var(--fi-color-text-muted);
+  color: var(--fi-color-night-muted);
   font-size: var(--fi-font-24);
   line-height: var(--fi-leading-normal);
 }
@@ -81,17 +85,17 @@
   flex-direction: column;
   gap: var(--fi-space-16);
   padding: var(--fi-space-24);
-  border-radius: var(--fi-radius-sm);
-  background: var(--fi-color-surface);
-  border: var(--fi-border-card);
-  box-shadow: var(--fi-shadow-card);
+  border-radius: var(--fi-component-panel-radius);
+  background: var(--fi-component-panel-bg);
+  border: var(--fi-component-panel-border);
+  box-shadow: var(--fi-component-panel-shadow);
 }
 
 .director-error {
   padding: var(--fi-space-24);
-  border-radius: var(--fi-radius-sm);
-  background: var(--fi-color-surface);
-  border: var(--fi-border-card);
+  border-radius: var(--fi-component-panel-radius);
+  background: var(--fi-component-panel-bg);
+  border: var(--fi-component-panel-border);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -126,15 +130,15 @@
 }
 
 .director-btn--primary {
-  background: var(--fi-color-primary);
-  color: var(--fi-color-surface);
-  border-color: var(--fi-color-primary);
+  background: var(--fi-gradient-sprint);
+  color: var(--fi-color-night);
+  border-color: transparent;
 }
 
 .director-btn--dark {
-  background: var(--fi-color-text-primary);
-  color: var(--fi-color-surface);
-  border-color: var(--fi-color-text-primary);
+  background: var(--fi-color-night);
+  color: var(--fi-color-on-night);
+  border-color: var(--fi-color-night);
 }
 
 .director-btn--disabled {

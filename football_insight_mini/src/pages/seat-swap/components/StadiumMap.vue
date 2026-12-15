@@ -262,7 +262,7 @@ function handleTap(key: string, disabled: boolean, unmapped: boolean) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 7rpx var(--fi-space-8);
+  gap: var(--fi-space-8);
   pointer-events: none;
 }
 
@@ -273,8 +273,8 @@ function handleTap(key: string, disabled: boolean, unmapped: boolean) {
   height: 34rpx;
   min-width: 106rpx;
   overflow: hidden;
-  border-radius: 7rpx;
-  color: var(--fi-primitive-white);
+  border-radius: var(--fi-radius-2xs);
+  color: var(--fi-color-surface);
   box-shadow: var(--fi-shadow-soft);
 }
 
@@ -304,14 +304,14 @@ function handleTap(key: string, disabled: boolean, unmapped: boolean) {
   height: 100%;
   align-items: center;
   justify-content: center;
-  border-right: 1rpx solid rgba(var(--fi-primitive-white-rgb), 0.38);
+  border-right: var(--fi-border-width) solid var(--fi-color-light-glass);
   font-size: var(--fi-font-18);
   font-weight: var(--fi-weight-black);
 }
 
 .stadium-price-legend__price {
   flex: 1;
-  padding: 0 11rpx;
+  padding: 0 var(--fi-space-10);
   font-size: var(--fi-font-18);
   font-weight: var(--fi-weight-extrabold);
   text-align: center;
@@ -375,7 +375,7 @@ function handleTap(key: string, disabled: boolean, unmapped: boolean) {
 .stadium-map--review .stadium-region--review-current,
 .stadium-map--review .stadium-region--review-desired {
   z-index: 5;
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-surface);
   opacity: 1;
   box-shadow: var(--fi-shadow-card-strong);
   transform: scale(1.12);
@@ -396,7 +396,7 @@ function handleTap(key: string, disabled: boolean, unmapped: boolean) {
   z-index: 1;
   overflow: hidden;
   border-radius: var(--fi-radius-sm);
-  background: var(--fi-color-pitch);
+  background: var(--fi-color-pitch-field);
   pointer-events: none;
 }
 

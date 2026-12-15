@@ -67,10 +67,8 @@ onHide(() => {
 
 page {
   min-height: 100%;
-  background:
-    linear-gradient(180deg, rgba(233, 234, 241, 0.95) 0, rgba(244, 243, 246, 0.6) 180rpx),
-    #f6f5f2;
-  color: #15161b;
+  background: var(--fi-color-page-soft);
+  color: var(--fi-color-text-primary);
   font-family: "PingFang SC", "Helvetica Neue", sans-serif;
 }
 
@@ -109,7 +107,7 @@ button:active {
 .standings-launcher-card,
 .match-card,
 .team-board-launcher__card {
-  animation: fi-fade-up 240ms ease both;
+  animation: fi-fade-up 240ms ease backwards;
 }
 
 .ranking-row__avatar,

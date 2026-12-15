@@ -55,11 +55,10 @@ const emit = defineEmits<{
   box-sizing: border-box;
   padding: var(--fi-space-24) var(--fi-space-28);
   border-radius: var(--fi-radius-md);
-  /* 整页唯一的主操作用品牌红；卡片内操作为描边胶囊、球场图浮窗为白底，层级逐级减弱。 */
-  background: var(--fi-color-primary);
-  color: var(--fi-primitive-white);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-28);
-  font-weight: var(--fi-weight-bold);
+  font-weight: var(--fi-weight-extrabold);
   box-shadow: var(--fi-shadow-floating);
   transition: transform var(--fi-motion-duration-fast) var(--fi-motion-ease-out);
 }
@@ -73,6 +72,7 @@ const emit = defineEmits<{
 }
 
 .dock-cta__icon {
+  color: var(--fi-color-lime);
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -80,7 +80,7 @@ const emit = defineEmits<{
   width: var(--fi-space-36);
   height: var(--fi-space-36);
   border-radius: var(--fi-radius-round);
-  background: rgba(var(--fi-primitive-white-rgb), 0.22);
+  background: var(--fi-color-night);
   font-size: var(--fi-font-26);
   line-height: var(--fi-leading-none);
 }
@@ -97,7 +97,6 @@ const emit = defineEmits<{
   box-sizing: border-box;
   padding: var(--fi-space-12) var(--fi-space-22);
   border-radius: var(--fi-radius-md);
-  /* 已发布后是状态条而非主操作：白底承载红/绿座位块；唯一的操作「管理」用品牌红。 */
   background: var(--fi-color-surface);
   border: var(--fi-border-width) solid var(--fi-color-border-chip);
   color: var(--fi-color-text-strong);
@@ -157,9 +156,9 @@ const emit = defineEmits<{
   padding: 0 var(--fi-space-8);
   box-sizing: border-box;
   border-radius: var(--fi-radius-round);
-  border: 3rpx solid var(--fi-primitive-white);
-  background: var(--fi-color-primary);
-  color: var(--fi-primitive-white);
+  border: 3rpx solid var(--fi-color-surface);
+  background: var(--fi-color-danger);
+  color: var(--fi-color-surface);
   font-size: var(--fi-font-20);
   font-weight: var(--fi-weight-bold);
   line-height: 30rpx;
@@ -173,8 +172,8 @@ const emit = defineEmits<{
   padding: var(--fi-space-10) var(--fi-space-18);
   border-radius: var(--fi-radius-xs);
   line-height: var(--fi-leading-none);
-  background: var(--fi-component-btn-bg);
-  color: var(--fi-primitive-white);
+  background: var(--fi-color-night);
+  color: var(--fi-color-lime);
   font-size: var(--fi-font-26);
   font-weight: var(--fi-weight-bold);
 }

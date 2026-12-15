@@ -3,7 +3,6 @@
   <view class="page-root" :class="{ 'page-root--guest': isGuestPage }">
     <FiBrandNav :transparent="isGuestPage" />
     <FiPageBackdrop :image-url="pageBackgroundImageUrl" full-page />
-    <view v-if="isGuestPage && !pageBackgroundImageUrl" class="page-bg-fade"></view>
     <view class="page-scroll">
       <view class="page">
         <UserSkeleton v-if="!systemConfigUnderReview && loading" />
@@ -479,7 +478,7 @@ onShow(() => {
 }
 
 .page-root--guest {
-  background: #11170f;
+  background: var(--fi-gradient-arena);
 }
 
 .page-scroll {
@@ -496,9 +495,6 @@ onShow(() => {
 }
 
 .page {
-  --page-border: rgba(231, 234, 240, 0.95);
-  --page-border-soft: rgba(238, 240, 245, 0.96);
-  --page-border-warm: rgba(234, 226, 209, 0.92);
   position: relative;
   padding: var(--fi-space-24) var(--fi-space-16) var(--fi-space-40);
   display: flex;
@@ -508,45 +504,24 @@ onShow(() => {
   box-sizing: border-box;
 }
 
-.page-bg-fade {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(247, 248, 250, 0.58) 22%, rgba(20, 20, 18, 0.12) 48%, rgba(0, 0, 0, 0.34) 100%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.04));
-  pointer-events: none;
-  z-index: 0;
-}
-
 .page-root--guest .page {
   justify-content: flex-end;
   padding: var(--fi-space-24) var(--fi-space-28) calc(var(--fi-space-32) + env(safe-area-inset-bottom) + var(--fi-space-100));
 }
 
-.panel {
-  position: relative;
-  z-index: 1;
-  background: var(--fi-color-surface-frosted);
+.panel,
+.account-actions {
   border-radius: var(--fi-component-panel-radius);
-  padding: var(--fi-space-20);
-  border: 2rpx solid rgba(255,255,255,0.55);
-  box-shadow: 0 20rpx 48rpx rgba(26,28,36,0.06);
-  backdrop-filter: blur(18rpx);
-  -webkit-backdrop-filter: blur(18rpx);
+  padding: var(--fi-component-panel-padding);
+  background: var(--fi-component-panel-bg);
+  box-shadow: var(--fi-component-panel-shadow);
 }
 
 .account-actions {
-  border-radius: var(--fi-component-panel-radius);
-  padding: var(--fi-space-22) var(--fi-space-24);
-  border: 1rpx solid rgba(229, 232, 238, 0.96);
-  background: rgba(255, 255, 255, 0.94);
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: var(--fi-space-18);
+  animation: fi-fade-in-up var(--fi-motion-duration-slow) var(--fi-motion-ease-out) both;
 }
 
 .account-actions__body {
@@ -555,17 +530,17 @@ onShow(() => {
 }
 
 .account-actions__label {
-  color: var(--fi-primitive-ink);
-  font-size: var(--fi-font-26);
-  font-weight: 700;
+  color: var(--fi-color-text-strong);
+  font-size: var(--fi-font-30);
+  font-weight: var(--fi-weight-extrabold);
 }
 
 .account-actions__caption {
   display: block;
   margin-top: var(--fi-space-8);
-  color: #7a808d;
-  font-size: var(--fi-font-23);
-  line-height: 1.55;
+  color: var(--fi-color-text-muted);
+  font-size: var(--fi-font-24);
+  line-height: var(--fi-leading-normal);
 }
 
 .settings-entry-panel {
@@ -577,7 +552,7 @@ onShow(() => {
 
 .settings-entry-panel--pressed {
   transform: scale(0.99);
-  background: rgba(var(--fi-primitive-red-rgb), 0.04);
+  background: var(--fi-color-pitch-soft);
 }
 
 .settings-entry-panel__body {
@@ -589,7 +564,7 @@ onShow(() => {
 .settings-entry-panel__title {
   color: var(--fi-color-text-strong);
   font-size: var(--fi-font-30);
-  font-weight: 700;
+  font-weight: var(--fi-weight-extrabold);
 }
 
 .settings-entry-panel__caption {
@@ -601,19 +576,19 @@ onShow(() => {
   color: var(--fi-color-text-muted);
   font-size: var(--fi-font-40);
   line-height: 1;
-  font-weight: 700;
+  font-weight: var(--fi-weight-extrabold);
 }
 
 .logout-action {
   width: 100%;
   height: 78rpx;
-  padding: 0 26rpx;
+  padding: 0 var(--fi-space-24);
   border-radius: var(--fi-radius-round);
   border: 0;
-  background: var(--fi-primitive-ink);
-  color: var(--fi-primitive-white);
+  background: var(--fi-color-page-soft);
+  color: var(--fi-color-text-secondary);
   font-size: var(--fi-font-26);
-  font-weight: 800;
+  font-weight: var(--fi-weight-bold);
   line-height: 78rpx;
   text-align: center;
   box-sizing: border-box;
@@ -622,31 +597,5 @@ onShow(() => {
 
 .logout-action::after {
   border: none;
-}
-
-.page-root--guest .account-hero::before,
-.page-root--guest .account-hero--guest::before {
-  display: none;
-}
-
-.page-root:not(.page-root--guest) .account-hero--guest {
-  border-color: rgba(229, 232, 238, 0.96);
-  box-shadow: 0 18rpx 40rpx rgba(25, 28, 36, 0.06);
-}
-
-.page-root:not(.page-root--guest) .account-hero--guest::before {
-  display: none;
-}
-
-.hero-card__top--member {
-  position: relative;
-  z-index: 1;
-  justify-content: flex-start;
-}
-
-.account-actions {
-  border-radius: var(--fi-component-panel-radius);
-  padding: var(--fi-space-18) var(--fi-space-20);
-  animation: fi-fade-in-up 520ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
 }
 </style>

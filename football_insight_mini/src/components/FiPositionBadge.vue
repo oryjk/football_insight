@@ -3,8 +3,8 @@
 </template>
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { DirectorPosition } from '../../../types/director'
-import { resolvePesPositionBadge } from '../../../utils/positionBadge'
+import type { DirectorPosition } from '../types/director'
+import { resolvePesPositionBadge } from '../utils/positionBadge'
 const props = defineProps<{ position: DirectorPosition | null }>()
 const badge = computed(() => props.position ? resolvePesPositionBadge(props.position) : null)
 </script>

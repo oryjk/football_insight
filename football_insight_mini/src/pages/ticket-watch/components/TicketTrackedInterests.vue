@@ -1,19 +1,17 @@
 <template>
   <view class="panel tracked-interest-panel">
-    <view class="section-heading section-heading--compact">
-      <view>
-        <text class="section-kicker">My Tracking</text>
-        <text class="section-title">我的钓区追踪</text>
-      </view>
-      <view class="section-heading__actions">
-        <text class="meta-pill">
-          {{ summary.hitCount }}/{{ summary.total }} 已等到
-        </text>
-        <button class="collapse-pill" @tap="emit('toggle')">
-          {{ collapsed ? '展开' : '收起' }}
-        </button>
-      </view>
-    </view>
+    <FiSectionHeading kicker="My Tracking" title="我的钓区追踪" align="center">
+      <template #meta>
+        <view class="section-heading__actions">
+          <text class="meta-pill">
+            {{ summary.hitCount }}/{{ summary.total }} 已等到
+          </text>
+          <button class="collapse-pill" @tap="emit('toggle')">
+            {{ collapsed ? '展开' : '收起' }}
+          </button>
+        </view>
+      </template>
+    </FiSectionHeading>
 
     <FiCollapse :open="!collapsed">
       <text v-if="summary.total" class="tracked-interest-summary">
@@ -76,6 +74,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import FiCollapse from '../../../components/FiCollapse.vue'
 import type { TicketWatchTrackedInterest } from '../../../types/ticketWatch'
 import type { TicketWatchTrackedInterestSummary } from '../helpers'

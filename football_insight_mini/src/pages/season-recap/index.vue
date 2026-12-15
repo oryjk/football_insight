@@ -16,12 +16,12 @@
    <template v-for="block in visibleBlocks" :key="block.key">
     <FiLayoutBlock v-if="block.key === 'heading'" :background-image-url="block.background_image_url">
      <view class="recap-heading">
-      <text class="recap-title">{{season}} 我的赛季足迹</text>
+      <FiSectionHeading :title="season + ' 我的赛季足迹'" size="lg" />
       <text class="recap-caption">勾选去过的蓉城比赛，生成你的里程海报</text>
      </view>
     </FiLayoutBlock>
     <FiLayoutBlock v-else-if="block.key === 'summary' && view" :background-image-url="block.background_image_url">
-     <FiPanel>
+     <FiPanel flush clip>
       <SeasonRecapSummary :summary="summaryPreview" :season="season" :dirty="dirty" />
      </FiPanel>
     </FiLayoutBlock>
@@ -63,6 +63,7 @@
  <SeasonRecapPosterSheet v-model:visible="posterSheetVisible" :poster-path="posterPath" @save="saveImage" @preview="preview" @copy="copyPageShareLink(sharePath)" />
 </template>
 <script setup lang="ts">
+import FiSectionHeading from '../../components/FiSectionHeading.vue'
 import { computed, ref } from 'vue'
 import { onLoad,onShow,onUnload,onShareAppMessage,onShareTimeline } from '@dcloudio/uni-app'
 import FiSecondaryNav from '../../components/FiSecondaryNav.vue'
@@ -134,14 +135,13 @@ onShareTimeline(()=>({title:`我的 ${season.value} 蓉城赛季足迹`,query:`s
 .recap-page {position:relative;min-height:100vh;box-sizing:border-box;padding:calc(var(--fi-brand-nav-height) + var(--fi-space-24)) var(--fi-space-24) calc(var(--fi-space-64) + var(--fi-space-64) + var(--fi-space-40) + env(safe-area-inset-bottom));background:var(--fi-color-page);color:var(--fi-color-text-primary);}
 .recap-content {position:relative;z-index:1;display:flex;flex-direction:column;gap:var(--fi-space-card-gap);}
 .recap-heading {margin-bottom:var(--fi-space-12);}
-.recap-title {display:block;color:var(--fi-color-text-primary);font-size:var(--fi-font-36);font-weight:var(--fi-weight-extrabold);}
 .recap-caption {display:block;margin-top:var(--fi-space-12);color:var(--fi-color-text-secondary);font-size:var(--fi-font-24);}
 .caption {display:block;margin-top:var(--fi-space-4);color:var(--fi-color-text-secondary);font-size:var(--fi-font-24);line-height:var(--fi-leading-normal);}
 .recap-error {display:flex;flex-direction:column;gap:var(--fi-space-8);}
-.recap-error__text {color:var(--fi-color-primary);font-size:var(--fi-font-28);line-height:var(--fi-leading-normal);}
+.recap-error__text {color: var(--fi-color-danger);font-size:var(--fi-font-28);line-height:var(--fi-leading-normal);}
 .recap-error__retry {align-self:flex-start;margin:0;padding:var(--fi-space-12) var(--fi-space-28);background:var(--fi-color-surface);color:var(--fi-color-primary);border:0;border-radius:var(--fi-radius-round);font-size:var(--fi-font-26);font-weight:var(--fi-weight-bold);line-height:var(--fi-leading-normal);}
 .recap-error__retry::after {border:0;}
-.action {margin:var(--fi-space-20) 0 0;padding:var(--fi-space-20) var(--fi-space-24);background:var(--fi-color-primary);color:var(--fi-color-surface);border:0;border-radius:var(--fi-radius-round);font-size:var(--fi-font-28);font-weight:var(--fi-weight-bold);line-height:var(--fi-leading-normal);}
+.action {margin:var(--fi-space-20) 0 0;padding:var(--fi-space-20) var(--fi-space-24);background: var(--fi-color-lime);color: var(--fi-color-night);border:0;border-radius:var(--fi-radius-round);font-size:var(--fi-font-28);font-weight: var(--fi-weight-extrabold);line-height:var(--fi-leading-normal);}
 .action::after {border:0;}
 .pressed {opacity:var(--fi-opacity-pressed);}
 .distance {margin-top:var(--fi-space-16);padding-top:var(--fi-space-16);border-top:var(--fi-border-width) solid var(--fi-color-divider-soft);}

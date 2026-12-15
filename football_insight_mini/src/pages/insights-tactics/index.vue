@@ -7,7 +7,7 @@
       <template v-for="block in visibleBlocks" :key="block.key">
         <FiLayoutBlock v-if="block.key === 'heading'" :background-image-url="block.background_image_url">
           <view class="tactics-heading">
-            <text class="tactics-title">排阵容</text>
+            <FiSectionHeading title="排阵容" size="lg" />
             <text class="tactics-caption">看看大家怎么排，也排一套你的阵容</text>
           </view>
         </FiLayoutBlock>
@@ -49,6 +49,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { onHide, onLoad, onReachBottom, onShareAppMessage, onShow, onUnload } from '@dcloudio/uni-app'
+import FiSectionHeading from '../../components/FiSectionHeading.vue'
 import FiLayoutBlock from '../../components/FiLayoutBlock.vue'
 import FiPageBackdrop from '../../components/FiPageBackdrop.vue'
 import FiSecondaryNav from '../../components/FiSecondaryNav.vue'
@@ -131,7 +132,6 @@ onShow(() => {
 .tactics-page { position: relative; min-height: 100vh; box-sizing: border-box; padding: calc(var(--fi-brand-nav-height) + var(--fi-space-24)) var(--fi-space-16) calc(var(--fi-space-64) + env(safe-area-inset-bottom)); background: var(--fi-color-page-soft); }
 .tactics-content { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--fi-space-card-gap); }
 .tactics-heading { padding: 0 var(--fi-space-8); }
-.tactics-title { display: block; color: var(--fi-color-text-primary); font-size: var(--fi-font-36); font-weight: var(--fi-weight-extrabold); }
 .tactics-caption { display: block; margin-top: var(--fi-space-12); color: var(--fi-color-text-secondary); font-size: var(--fi-font-24); }
 .state-card { padding: var(--fi-space-16) 0; color: var(--fi-color-text-caption); font-size: var(--fi-font-24); }
 </style>

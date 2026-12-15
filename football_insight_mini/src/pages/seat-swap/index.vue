@@ -492,7 +492,7 @@ onShow(() => {
   min-height: calc(100vh - var(--fi-brand-nav-height));
   padding-top: calc(var(--fi-brand-nav-height) + var(--fi-space-28));
   padding-right: var(--fi-space-24);
-  padding-bottom: 240rpx;
+  padding-bottom: var(--fi-space-dock-clearance);
   padding-left: var(--fi-space-24);
   box-sizing: border-box;
 }
@@ -511,15 +511,15 @@ onShow(() => {
 
 .state-card {
   padding: var(--fi-space-28);
-  border: var(--fi-border-card);
-  border-radius: var(--fi-radius-md);
-  background: var(--fi-color-surface-frosted);
-  box-shadow: var(--fi-shadow-soft);
+  border: var(--fi-component-panel-border);
+  border-radius: var(--fi-component-panel-radius);
+  background: var(--fi-component-panel-bg);
+  box-shadow: var(--fi-component-panel-shadow);
   text-align: center;
 }
 
 .state-card--error {
-  color: var(--fi-color-primary-deep);
+  color: var(--fi-color-danger);
 }
 
 .ghost-action {

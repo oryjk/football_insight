@@ -1,13 +1,11 @@
 <template>
   <view class="team-board-composer" @click.self="emit('close')">
     <view class="team-board-composer__dialog">
-      <view class="section-heading section-heading--compact">
-        <view>
-          <text class="section-kicker">发布观点</text>
-          <text class="section-title">{{ selectedPreset.label }}</text>
-        </view>
-        <button class="team-board-composer__close" @click="emit('close')">关闭</button>
-      </view>
+      <FiSectionHeading kicker="发布观点" :title="selectedPreset.label">
+        <template #meta>
+          <button class="team-board-composer__close" @click="emit('close')">关闭</button>
+        </template>
+      </FiSectionHeading>
 
       <TeamBoardSnapshot :snapshot="selectedPreset.snapshot" composer />
 
@@ -33,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import { computed } from 'vue'
 import type { TeamBoardComposerPreset } from '../../../types/teamBoard'
 import TeamBoardSnapshot from './TeamBoardSnapshot.vue'
@@ -73,14 +72,14 @@ const commentary = computed({
   align-items: flex-end;
   justify-content: center;
   padding: var(--fi-space-28);
-  background: rgba(21, 22, 27, 0.32);
-  animation: fi-overlay-fade-in 180ms ease both;
+  background: var(--fi-color-overlay);
+  animation: fi-overlay-fade-in var(--fi-motion-duration-fast) var(--fi-motion-ease-out) both;
 }
 .team-board-composer__dialog {
   width: 100%;
   max-height: 84vh;
   overflow-y: auto;
-  animation: fi-sheet-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fi-sheet-up var(--fi-motion-duration-base) var(--fi-motion-ease-out) both;
 }
 .team-board-composer__textarea {
   min-height: 180rpx;
@@ -88,7 +87,7 @@ const commentary = computed({
 .team-board-composer__error {
   display: block;
   margin-top: var(--fi-space-12);
-  color: #c03a2b;
+  color: var(--fi-color-state-card-error-text-color);
   font-size: var(--fi-font-24);
 }
 </style>

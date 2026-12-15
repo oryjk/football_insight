@@ -25,7 +25,7 @@ const match = { home_team_name: '成都蓉城', away_team_name: '客队', match_
 
 test('all public page share callbacks retain their target and correct attribution', () => {
   const cases: [string, string, string, Record<string, unknown>][] = [
-    ['home', 'home', '/pages/home/index', { supportFavoriteTeam: ref(null) }],
+    ['home', 'home', '/pages/home/index', { fanEntriesTeam: ref({teamName:'成都蓉城'}), offSeason: ref(false) }],
     ['matches', 'matches', '/pages/matches/index', {}],
     ['rankings', 'rankings', '/pages/rankings/index', { rankingsContentRef: ref(null) }],
     ...(['data', 'tactics'] as const).map(tab => ['insights', 'insights', '/pages/insights/index', {
@@ -49,7 +49,7 @@ test('all public page share callbacks retain their target and correct attributio
 })
 
 test('only the intended pages offer timeline sharing and preserve their content context', () => {
-  expect(pageShare('home', 'onShareTimeline', { supportFavoriteTeam: ref(null) }).query).toBe('src=share&cid=home')
+  expect(pageShare('home', 'onShareTimeline', { fanEntriesTeam: ref({teamName:'成都蓉城'}), offSeason: ref(false) }).query).toBe('src=share&cid=home')
   for (const tab of ['current', 'history']) {
     const state = { activeTab: ref(tab), displayedHistoryMatch: ref(match), currentMatch: ref(match) }
     expect(pageShare('ticket-watch', 'onShareTimeline', state)).toEqual({
@@ -79,4 +79,11 @@ test('standings poster sharing preserves its target, cover and any existing camp
     const state = { rankingsContentRef: ref({ getStandingsPosterSharePayload: () => payload }) }
     expect(pageShare('rankings', 'onShareAppMessage', state)).toEqual({ ...payload, path: buildSharePath(path, 'rankings') })
   }
+})
+
+test('home shares the selected team and season context', () => {
+  const context = { fanEntriesTeam: ref({ teamName: '山东泰山' }), offSeason: ref(true) }
+  expect(pageShare('home', 'onShareAppMessage', context).title).toContain('山东泰山 · 中超赛季回顾')
+  context.offSeason.value = false
+  expect(pageShare('home', 'onShareTimeline', context).title).toContain('山东泰山主队赛况')
 })

@@ -1,27 +1,25 @@
 <template>
   <view class="ranking-list">
-    <view class="section-heading" :class="{ 'section-heading--standings': isStandingsTeamCategory }">
-      <view>
-        <text class="section-kicker">{{ teamKicker }}</text>
-        <text class="section-title">{{ activeTeamCategory.label }}</text>
-      </view>
-      <view v-if="isStandingsTeamCategory" class="standings-mode-toggle">
-        <view
-          class="standings-mode-toggle__item"
-          :class="{ active: standingsRankingMode === 'with_penalty' }"
-          @click.stop="emit('update:standingsRankingMode', 'with_penalty')"
-        >
-          <text>含罚分</text>
+    <FiSectionHeading :kicker="teamKicker" :title="activeTeamCategory.label" align="center">
+      <template #meta>
+        <view v-if="isStandingsTeamCategory" class="standings-mode-toggle">
+          <view
+            class="standings-mode-toggle__item"
+            :class="{ active: standingsRankingMode === 'with_penalty' }"
+            @click.stop="emit('update:standingsRankingMode', 'with_penalty')"
+          >
+            <text>含罚分</text>
+          </view>
+          <view
+            class="standings-mode-toggle__item"
+            :class="{ active: standingsRankingMode === 'without_penalty' }"
+            @click.stop="emit('update:standingsRankingMode', 'without_penalty')"
+          >
+            <text>无罚分</text>
+          </view>
         </view>
-        <view
-          class="standings-mode-toggle__item"
-          :class="{ active: standingsRankingMode === 'without_penalty' }"
-          @click.stop="emit('update:standingsRankingMode', 'without_penalty')"
-        >
-          <text>无罚分</text>
-        </view>
-      </view>
-    </view>
+      </template>
+    </FiSectionHeading>
 
     <FiStandingsTable
       v-if="isStandingsTeamCategory"
@@ -59,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import { computed } from 'vue'
 import type { StandingsTable, TeamRankingCategory, TeamRankingEntry } from '../../../types/insight'
 import { buildStandingsRankingEntries, type StandingsRankingMode } from '../poster'
@@ -121,19 +120,6 @@ function resolveTeamAbilityValues(teamId: number): number[] {
 <style scoped>
 @import "./rankings-shared.css";
 
-.section-heading--standings .section-kicker {
-  font-size: var(--fi-font-22);
-  font-weight: var(--fi-weight-medium);
-  color: var(--fi-color-primary);
-  letter-spacing: var(--fi-space-2);
-}
-
-.section-heading--standings .section-title {
-  font-size: var(--fi-font-40);
-  font-weight: var(--fi-weight-bold);
-  line-height: var(--fi-leading-snug);
-}
-
 .standings-mode-toggle {
   display: inline-grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -141,7 +127,7 @@ function resolveTeamAbilityValues(teamId: number): number[] {
   flex: 0 0 auto;
   padding: var(--fi-space-3);
   border-radius: var(--fi-radius-round);
-  background: rgba(242, 243, 247, 0.92);
+  background: var(--fi-color-page);
 }
 
 .standings-mode-toggle__item {
@@ -151,7 +137,7 @@ function resolveTeamAbilityValues(teamId: number): number[] {
   min-width: 96rpx;
   padding: var(--fi-space-12) var(--fi-space-16);
   border-radius: var(--fi-radius-round);
-  color: #7b818d;
+  color: var(--fi-color-text-muted);
   font-size: var(--fi-font-22);
   line-height: var(--fi-leading-none);
   white-space: nowrap;
@@ -160,7 +146,7 @@ function resolveTeamAbilityValues(teamId: number): number[] {
 .standings-mode-toggle__item.active {
   color: var(--fi-color-text-strong);
   font-weight: var(--fi-weight-bold);
-  background: var(--fi-primitive-white);
-  box-shadow: 0 6rpx 14rpx rgba(18, 18, 18, 0.05);
+  background: var(--fi-color-lime);
+  box-shadow: var(--fi-shadow-soft);
 }
 </style>

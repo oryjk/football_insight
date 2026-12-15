@@ -83,13 +83,13 @@ const emit = defineEmits<{
   gap: var(--fi-space-16);
   padding: var(--fi-space-20) var(--fi-space-22);
   border-radius: var(--fi-radius-md);
-  border: var(--fi-primitive-border-width) solid var(--fi-color-divider);
+  border: var(--fi-border-divider);
   background: var(--fi-color-surface);
 }
 
 .tier-row--active {
   border-color: var(--fi-color-primary);
-  background: rgba(var(--fi-primitive-red-rgb), 0.04);
+  background: var(--fi-color-pitch-soft);
 }
 
 .tier-row__radio {

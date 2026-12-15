@@ -34,7 +34,7 @@
             v-else-if="block.key === 'scoreboard' && !loading && !errorMessage && detail"
             :background-image-url="block.background_image_url"
           >
-            <FiPanel>
+            <view class="support-scoreboard">
               <view class="support-scoreboard__meta">
                 <text>第 {{ detail.round_number }} 轮</text>
                 <text>{{ detail.match_date }} {{ detail.match_time }}</text>
@@ -53,7 +53,7 @@
                   <text class="support-scoreboard__vs-state">{{ supportWindowLabel }}</text>
                 </view>
 
-                <view class="support-team-card support-team-card--away" :class="{ 'support-team-card--favorite': favoriteTeamId === detail.away_team.team_id }">
+                <view class="support-team-card" :class="{ 'support-team-card--favorite': favoriteTeamId === detail.away_team.team_id }">
                   <image :src="detail.away_team.avatar_storage_url || ''" mode="aspectFit" class="support-team-card__avatar" />
                   <text class="support-team-card__name">{{ detail.away_team.team_name }}</text>
                   <text class="support-team-card__count">{{ formatSupportCount(detail.away_team.support_count) }}</text>
@@ -70,7 +70,7 @@
                 <text>总助力值 {{ formatSupportCount(detail.total_support_count) }}</text>
                 <text>{{ countdownLabel }}</text>
               </view>
-            </FiPanel>
+            </view>
           </FiLayoutBlock>
 
           <FiLayoutBlock
@@ -93,7 +93,7 @@
                 <button
                   v-for="team in matchTeams"
                   :key="team.team_id"
-                  class="primary-action support-actions__primary"
+                  class="primary-action"
                   :class="{ 'primary-action--disabled': !canTakeVoteAction(team.team_id) }"
                   :disabled="!canTakeVoteAction(team.team_id)"
                   @click="handleVote(team.team_id)"
@@ -367,7 +367,7 @@ function formatSupportCount(value: number): string {
 .page-root {
   position: relative;
   min-height: 100vh;
-  background: #f7f8fa;
+  background: var(--fi-color-page-soft);
 }
 .page-scroll { position: relative; z-index: 1; height: 100vh; padding-top: var(--fi-brand-nav-height); }
 .page {
@@ -377,6 +377,11 @@ function formatSupportCount(value: number): string {
   display: flex;
   flex-direction: column;
   gap: var(--fi-space-card-gap);
+}
+.support-scoreboard {
+  padding: var(--fi-component-panel-padding);
+  border-radius: var(--fi-component-panel-radius);
+  background: var(--fi-gradient-arena);
 }
 .support-scoreboard__meta,
 .support-scoreboard__footer,
@@ -391,9 +396,9 @@ function formatSupportCount(value: number): string {
   justify-content: center;
   padding: var(--fi-space-14) var(--fi-space-24);
   border-radius: var(--fi-radius-round);
-  border: 2rpx solid rgba(232, 233, 238, 0.95);
-  background: #f6f7fb;
-  color: #6d7280;
+  background: var(--fi-color-pitch-soft);
+  color: var(--fi-color-pitch);
+  font-weight: var(--fi-weight-bold);
   font-size: var(--fi-font-24);
   white-space: nowrap;
 }
@@ -402,13 +407,13 @@ function formatSupportCount(value: number): string {
 .support-state-card__rule {
   display: block;
   margin-top: var(--fi-space-18);
-  color: #6b707b;
+  color: var(--fi-color-text-secondary);
   font-size: var(--fi-font-28);
-  line-height: 1.7;
+  line-height: var(--fi-leading-relaxed);
 }
 .support-scoreboard__meta,
 .support-scoreboard__footer {
-  color: #8f9198;
+  color: var(--fi-color-night-muted);
   font-size: var(--fi-font-24);
 }
 .support-scoreboard__teams {
@@ -421,35 +426,33 @@ function formatSupportCount(value: number): string {
 .support-team-card {
   padding: var(--fi-space-20);
   border-radius: var(--fi-component-panel-radius);
-  border: 2rpx solid #ececf1;
-  background: #ffffff;
+  border: var(--fi-border-width) solid transparent;
+  background: var(--fi-color-light-glass);
   display: grid;
   justify-items: center;
   gap: var(--fi-space-8);
 }
-.support-team-card--away { background: #ffffff; }
 .support-team-card--favorite {
-  border-color: rgba(255, 140, 43, 0.96);
-  box-shadow: 0 18rpx 36rpx rgba(255, 140, 43, 0.14);
+  border-color: var(--fi-color-lime);
 }
 .support-team-card__avatar {
   width: 88rpx;
   height: 88rpx;
 }
 .support-team-card__name {
-  color: #121212;
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-28);
-  font-weight: 700;
+  font-weight: var(--fi-weight-bold);
   text-align: center;
 }
 .support-team-card__count {
-  color: #121212;
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-48);
-  font-weight: 800;
-  line-height: 1;
+  font-weight: var(--fi-weight-black);
+  line-height: var(--fi-leading-none);
 }
 .support-team-card__share {
-  color: #8f9198;
+  color: var(--fi-color-night-muted);
   font-size: var(--fi-font-22);
 }
 .support-scoreboard__vs {
@@ -459,29 +462,30 @@ function formatSupportCount(value: number): string {
   gap: var(--fi-space-8);
 }
 .support-scoreboard__vs-mark {
-  color: #121212;
-  font-size: var(--fi-font-28);
-  font-weight: 800;
+  color: var(--fi-color-lime);
+  transform: var(--fi-component-sport-tilt);
+  font-size: var(--fi-font-36);
+  font-weight: var(--fi-weight-black);
 }
 .support-scoreboard__vs-state {
-  color: #8f9198;
+  color: var(--fi-color-night-muted);
   font-size: var(--fi-font-22);
 }
 .support-bar {
-  margin-top: var(--fi-space-20);
-  height: 18rpx;
+  margin: var(--fi-space-20) 0;
+  height: var(--fi-space-12);
   border-radius: var(--fi-radius-round);
   overflow: hidden;
-  background: #ececf1;
+  background: var(--fi-color-light-glass);
   display: flex;
 }
 .support-bar__home {
   height: 100%;
-  background: #15161b;
+  background: var(--fi-color-lime);
 }
 .support-bar__away {
   height: 100%;
-  background: #8f96a3;
+  background: var(--fi-color-on-night);
 }
 .support-state-card__notes {
   margin-top: var(--fi-space-18);
@@ -502,22 +506,20 @@ function formatSupportCount(value: number): string {
   padding: var(--fi-space-18) var(--fi-space-28);
   border-radius: var(--fi-radius-round);
   font-size: var(--fi-font-26);
-  line-height: 1;
+  line-height: var(--fi-leading-none);
   white-space: nowrap;
 }
 .primary-action {
-  background: #15161b;
-  color: #ffffff;
+  background: var(--fi-gradient-sprint);
+  color: var(--fi-color-night);
+  font-weight: var(--fi-weight-extrabold);
 }
 .primary-action--disabled {
-  opacity: 0.48;
-}
-.support-actions__primary {
-  background: var(--fi-color-primary);
+  opacity: var(--fi-opacity-pressed);
 }
 .secondary-action {
-  color: #5f6673;
-  background: #f5f6fa;
+  color: var(--fi-color-text-secondary);
+  background: var(--fi-color-page-soft);
 }
 .poster-panel__image {
   margin-top: var(--fi-space-18);
@@ -528,7 +530,7 @@ function formatSupportCount(value: number): string {
   margin-top: var(--fi-space-18);
 }
 .state-error {
-  color: #c03a2b;
+  color: var(--fi-color-state-card-error-text-color);
   font-size: var(--fi-font-28);
 }
 .support-poster-canvas {

@@ -86,18 +86,19 @@ const meterBars = [18, 34, 24, 48, 30, 62, 38, 74, 44, 58, 32, 46, 26, 36]
 
 .guest-chant-wall__kicker {
   display: block;
-  color: rgba(255, 255, 255, 0.54);
+  color: var(--fi-color-lime);
   font-size: var(--fi-font-20);
-  font-weight: 800;
+  font-weight: var(--fi-weight-extrabold);
   letter-spacing: 4rpx;
 }
 
 .guest-chant-wall__title {
+  transform: var(--fi-component-sport-tilt);
   display: block;
   margin-top: 10rpx;
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 42rpx;
-  font-weight: 900;
+  color: var(--fi-color-on-night);
+  font-size: var(--fi-font-44);
+  font-weight: var(--fi-weight-black);
   line-height: 1.15;
 }
 
@@ -115,21 +116,23 @@ const meterBars = [18, 34, 24, 48, 30, 62, 38, 74, 44, 58, 32, 46, 26, 36]
 }
 
 .guest-chant-wall__line {
+  opacity: 0.6;
   display: block;
   width: 100%;
   height: 68rpx;
-  color: rgba(255, 255, 255, 0.42);
-  font-size: 31rpx;
-  font-weight: 700;
+  color: var(--fi-color-night-muted);
+  font-size: var(--fi-font-30);
+  font-weight: var(--fi-weight-bold);
   line-height: 68rpx;
   text-align: center;
   text-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.42);
 }
 
 .guest-chant-wall__line--focus {
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 39rpx;
-  font-weight: 900;
+  opacity: 1;
+  color: var(--fi-color-lime);
+  font-size: var(--fi-font-40);
+  font-weight: var(--fi-weight-black);
 }
 
 .guest-chant-wall__fade {
@@ -143,12 +146,12 @@ const meterBars = [18, 34, 24, 48, 30, 62, 38, 74, 44, 58, 32, 46, 26, 36]
 
 .guest-chant-wall__fade--top {
   top: 0;
-  background: linear-gradient(180deg, rgba(17, 23, 15, 0.84), rgba(17, 23, 15, 0));
+  background: linear-gradient(180deg, var(--fi-color-night-glass), transparent);
 }
 
 .guest-chant-wall__fade--bottom {
   bottom: 0;
-  background: linear-gradient(0deg, rgba(17, 23, 15, 0.72), rgba(17, 23, 15, 0));
+  background: linear-gradient(0deg, var(--fi-color-night-glass), transparent);
 }
 
 .guest-chant-wall__meter {
@@ -164,7 +167,7 @@ const meterBars = [18, 34, 24, 48, 30, 62, 38, 74, 44, 58, 32, 46, 26, 36]
 .guest-chant-wall__bar {
   width: 8rpx;
   border-radius: var(--fi-radius-round);
-  background: rgba(255, 255, 255, 0.64);
+  background: var(--fi-color-lime);
   box-shadow: 0 0 18rpx rgba(255, 255, 255, 0.18);
   transform-origin: bottom center;
   animation: guest-chant-pulse 1.45s ease-in-out infinite;

@@ -1,11 +1,6 @@
 <template>
   <view class="ranking-list">
-    <view class="section-heading">
-      <view>
-        <text class="section-kicker">实时球员累计榜</text>
-        <text class="section-title">{{ activePlayerCategory.label }}</text>
-      </view>
-    </view>
+    <FiSectionHeading kicker="实时球员累计榜" :title="activePlayerCategory.label" align="center" />
 
     <FiPlayerGoalsTable
       v-if="activePlayerCategory.slug === 'goals'"
@@ -43,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import { computed } from 'vue'
 import type { PlayerMatchGoals, PlayerRankingCategory, PlayerRankingEntry } from '../../../types/insight'
 import { buildPlayerAbilityValues, TEAM_ABILITY_FALLBACK } from '../ability'

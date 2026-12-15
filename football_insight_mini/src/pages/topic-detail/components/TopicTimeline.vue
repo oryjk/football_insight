@@ -1,6 +1,6 @@
 <template>
   <view class="topic-timeline">
-    <text class="topic-timeline__heading">话题追踪</text>
+    <FiSectionHeading title="话题追踪" />
     <view class="topic-timeline__tags"><FiTopicTeamTags :tags="tags" :selected-team-id="selectedTeamId" @select="selectTeam" /></view>
     <view class="topic-timeline__body" :style="{ minHeight: `${minimumHeight}rpx` }">
       <view class="topic-timeline__list">
@@ -24,6 +24,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import { getCurrentInstance, onScopeDispose, ref, watch } from 'vue'
 import type { DailyTopicItem, DailyTopicTag } from '../../../types/dailyTopic'
 import FiTopicTeamTags from '../../../components/topics/FiTopicTeamTags.vue'
@@ -70,7 +71,6 @@ onScopeDispose(() => { disposed = true; selection += 1 })
 </script>
 <style scoped>
 .topic-timeline { border-top: var(--fi-border-divider); padding-top: var(--fi-space-24); }
-.topic-timeline__heading { display: block; color: var(--fi-color-text-primary); font-size: var(--fi-font-28); font-weight: var(--fi-weight-bold); }
 .topic-timeline__tags { margin: var(--fi-space-20) 0 var(--fi-space-28); }
 .topic-timeline__row { display: flex; align-items: stretch; }
 .topic-timeline__date { flex-shrink: 0; width: calc(var(--fi-space-64) + var(--fi-space-64) + var(--fi-space-32)); color: var(--fi-color-text-caption); font-size: var(--fi-font-22); line-height: var(--fi-leading-normal); padding-top: var(--fi-space-4); }

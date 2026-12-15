@@ -115,10 +115,10 @@ function formatOverviewMeta(item: PlanPlayerItem): string {
   flex-direction: column;
   gap: var(--fi-space-18);
   padding: var(--fi-space-24);
-  border-radius: var(--fi-radius-sm);
-  background: var(--fi-color-surface);
-  border: var(--fi-border-card);
-  box-shadow: var(--fi-shadow-card);
+  border-radius: var(--fi-component-panel-radius);
+  background: var(--fi-component-panel-bg);
+  border: var(--fi-component-panel-border);
+  box-shadow: var(--fi-component-panel-shadow);
 }
 
 .author-row {

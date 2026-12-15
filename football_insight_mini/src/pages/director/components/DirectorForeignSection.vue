@@ -175,10 +175,10 @@ function formatSigningMeta(item: PlanPlayerItem): string {
   flex-direction: column;
   gap: var(--fi-space-16);
   padding: var(--fi-space-24);
-  border-radius: var(--fi-radius-sm);
-  background: var(--fi-color-surface);
-  border: var(--fi-border-card);
-  box-shadow: var(--fi-shadow-card);
+  border-radius: var(--fi-component-panel-radius);
+  background: var(--fi-component-panel-bg);
+  border: var(--fi-component-panel-border);
+  box-shadow: var(--fi-component-panel-shadow);
 }
 
 .foreign-card__head {
@@ -199,8 +199,9 @@ function formatSigningMeta(item: PlanPlayerItem): string {
   align-items: center;
   padding: var(--fi-space-4) var(--fi-space-10);
   border-radius: var(--fi-radius-2xs);
-  background: var(--fi-color-text-primary);
-  color: var(--fi-color-surface);
+  background: var(--fi-color-night);
+  color: var(--fi-color-lime);
+  transform: var(--fi-component-sport-tilt);
   font-size: var(--fi-font-18);
   font-weight: var(--fi-weight-extrabold);
   line-height: var(--fi-leading-none);

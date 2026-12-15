@@ -1,6 +1,6 @@
 <template>
   <FiPanel>
-    <FiSectionHeading :kicker="`${code} 专属权益`" />
+    <FiSectionHeading :title="`${code} 专属权益`" />
 
     <view class="privilege-grid">
       <view v-for="item in benefitItems" :key="item.key" class="privilege-card">

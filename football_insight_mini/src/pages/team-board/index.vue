@@ -19,7 +19,7 @@
           <template v-else-if="board">
             <template v-for="block in visibleBlocks" :key="block.key">
               <FiLayoutBlock v-if="block.key === 'hero'" :background-image-url="block.background_image_url">
-                <TeamBoardHero :team="board.team" @back="goBackToInsights" />
+                <TeamBoardHero :team="board.team" />
               </FiLayoutBlock>
 
               <FiLayoutBlock v-else-if="block.key === 'launcher'" :background-image-url="block.background_image_url">
@@ -32,7 +32,7 @@
 
               <FiLayoutBlock v-else-if="block.key === 'posts'" :background-image-url="block.background_image_url">
                 <view class="posts-stack">
-                  <view v-if="!posts.length" class="panel state-card state-card--empty">
+                  <view v-if="!posts.length" class="state-card state-card--empty">
                     <text>这个球队还没有观点帖。先从一张洞察卡开始，发布第一条数据观点。</text>
                   </view>
 
@@ -120,11 +120,11 @@ onShow(() => {
 .page-root {
   position: relative;
   min-height: 100vh;
-  background: #f7f8fa;
+  background: var(--fi-color-page-soft);
 }
 .page-scroll { position: relative; z-index: 1; height: 100vh; padding-top: var(--fi-brand-nav-height); }
 .page { position: relative; z-index: 1; padding: var(--fi-space-28) var(--fi-space-24) var(--fi-space-40); }
-.state-card--error text { font-size: var(--fi-font-28); color: #c03a2b; }
-.state-card--empty text { color: #767a84; font-size: var(--fi-font-26); }
+.state-card--error text { font-size: var(--fi-font-28); color: var(--fi-color-state-card-error-text-color); }
+.state-card--empty text { color: var(--fi-color-text-muted); font-size: var(--fi-font-26); }
 .page-content, .posts-stack { display: flex; flex-direction: column; gap: var(--fi-space-card-gap); }
 </style>

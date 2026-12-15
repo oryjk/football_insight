@@ -91,7 +91,7 @@ const emit = defineEmits<{
   gap: var(--fi-space-16);
   padding: var(--fi-space-20) var(--fi-space-24);
   border-radius: var(--fi-radius-md);
-  background: rgba(var(--fi-primitive-red-rgb), 0.05);
+  background: var(--fi-color-pitch-soft);
 }
 
 .invite-code--empty {

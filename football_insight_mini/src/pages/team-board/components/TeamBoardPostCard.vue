@@ -1,5 +1,5 @@
 <template>
-  <view class="panel team-board-post">
+  <FiPanel>
     <view class="team-board-post__header">
       <view class="team-board-post__author">
         <image :src="post.author.avatar_url || ''" mode="aspectFill" class="team-board-post__author-avatar" />
@@ -52,10 +52,11 @@
         <button class="team-board-comment-form__submit" @click="emit('submit-comment', post.post_id)">评论</button>
       </view>
     </view>
-  </view>
+  </FiPanel>
 </template>
 
 <script setup lang="ts">
+import FiPanel from '../../../components/FiPanel.vue'
 import { computed } from 'vue'
 import type { TeamBoardPost } from '../../../types/teamBoard'
 import { formatPublishedAt } from '../helpers'
@@ -86,7 +87,7 @@ const draft = computed({
   margin-top: var(--fi-space-18);
 }
 .team-board-post__actions text {
-  color: #8f9198;
+  color: var(--fi-color-text-muted);
   font-size: var(--fi-font-24);
 }
 .team-board-post__action {
@@ -94,30 +95,30 @@ const draft = computed({
   align-items: center;
   justify-content: center;
   white-space: nowrap;
-  line-height: 1;
+  line-height: var(--fi-leading-none);
   padding: var(--fi-space-12) var(--fi-space-20);
   border-radius: var(--fi-radius-round);
-  background: #f6f7fb;
-  color: #6d7280;
+  background: var(--fi-color-page-soft);
+  color: var(--fi-color-text-secondary);
   font-size: var(--fi-font-24);
 }
 .team-board-post__action.active {
-  background: rgba(220, 38, 38, 0.12);
-  color: #dc2626;
+  background: var(--fi-color-reaction-like-bg);
+  color: var(--fi-color-reaction-like);
 }
 .team-board-comments {
   margin-top: var(--fi-space-18);
 }
 .team-board-comment {
   padding: var(--fi-space-18) 0;
-  border-bottom: 2rpx solid #eff1f5;
+  border-bottom: var(--fi-border-divider);
 }
 .team-board-comment__body {
   display: block;
   margin-top: var(--fi-space-8);
-  color: #565b67;
+  color: var(--fi-color-text-secondary);
   font-size: var(--fi-font-26);
-  line-height: 1.65;
+  line-height: var(--fi-leading-loose);
 }
 .team-board-comment-form {
   display: grid;

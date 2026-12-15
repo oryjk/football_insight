@@ -28,7 +28,7 @@
         <text class="match-id-card__copy"
           >V6 及以上会员可免费查看，或支付 ¥5 解锁本场比赛 ID。</text
         >
-        <view class="match-id-actions">
+        <view class="match-id-actions" :class="{ 'match-id-actions--paying': paying }">
           <button
             class="match-id-actions__button match-id-actions__button--ghost"
             :disabled="paying"
@@ -302,8 +302,8 @@ function copy(): void {
   justify-content: center;
   padding: 0 var(--fi-space-24);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-color-text-primary);
-  color: var(--fi-color-surface);
+  background: var(--fi-gradient-arena);
+  color: var(--fi-color-lime);
   font-size: var(--fi-font-24);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-none);
@@ -352,11 +352,11 @@ function copy(): void {
 }
 
 .match-id-actions__button--pay {
-  background: var(--fi-color-text-primary);
-  color: var(--fi-color-surface);
+  background: var(--fi-gradient-arena);
+  color: var(--fi-color-lime);
 }
 
-.match-id-actions__button[disabled] {
+.match-id-actions--paying .match-id-actions__button {
   opacity: 0.55;
 }
 </style>

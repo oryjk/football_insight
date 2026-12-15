@@ -62,7 +62,7 @@ watch(() => props.modelValue, () => void centreSelected(), { immediate: true })
   min-width: 0;
   padding: var(--fi-space-6);
   border: var(--fi-border-width) solid var(--fi-color-border-chip);
-  border-radius: var(--fi-radius-round);
+  border-radius: var(--fi-radius-sm);
   background: var(--fi-color-segmented-track);
   overflow: hidden;
   box-sizing: border-box;
@@ -86,7 +86,7 @@ watch(() => props.modelValue, () => void centreSelected(), { immediate: true })
   min-height: var(--fi-space-64);
   margin: 0;
   padding: 0 var(--fi-space-28);
-  border-radius: var(--fi-radius-round);
+  border-radius: var(--fi-radius-xs);
   background: transparent;
   color: var(--fi-color-segmented-idle);
   font-size: var(--fi-font-26);
@@ -102,14 +102,14 @@ watch(() => props.modelValue, () => void centreSelected(), { immediate: true })
 }
 
 .chip--active {
-  background: var(--fi-color-text-primary);
+  background: var(--fi-color-night);
   box-shadow: var(--fi-shadow-segmented-thumb);
-  color: var(--fi-color-surface);
+  color: var(--fi-color-lime);
   font-weight: var(--fi-weight-extrabold);
 }
 
 .chip--pressed {
-  opacity: var(--fi-primitive-opacity-pressed);
+  opacity: var(--fi-opacity-pressed);
 }
 
 @media (prefers-reduced-motion: reduce) {

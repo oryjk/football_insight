@@ -66,23 +66,9 @@
           <PositionBadge :position="pos" /><text v-if="filters.position === pos">✓</text>
         </view>
       </view>
-      <view v-else-if="selected" class="details">
-        <view class="profile">
-          <view class="face"><FiAvatar :src="selected.avatar_url" :name="selected.player_name" :size="240" /></view>
-          <view>
-            <view class="name"><PositionBadge :position="selected.position" />{{ selected.player_name }}</view>
-            <text class="muted club">{{ profile }}</text>
-          </view>
-        </view>
-        <view class="worth">德转身价<view class="amount end">{{ formatValue(selected.market_value_eur) }}<text class="unit">万欧</text></view></view>
-        <view class="ranks">
-          <view v-for="item in ranks" :key="item.label" class="rank">
-            <text class="muted">{{ item.label }}</text><text>第 {{ item.rank }} 名</text>
-          </view>
-        </view>
-        <text class="muted">按全部有估值的中超球员排名，同身价并列。</text>
+      <FiPlayerValueDetails v-else-if="selected" :player="selected" :players="players">
         <view class="primary" @tap="showClub">查看{{ selected.team_name }}身价榜</view>
-      </view>
+      </FiPlayerValueDetails>
     </FiBottomSheet>
   </view>
 </template>
@@ -92,12 +78,12 @@ import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 import { onHide } from '@dcloudio/uni-app'
 import FiAvatar from '../../components/FiAvatar.vue'
 import FiBottomSheet from '../../components/FiBottomSheet.vue'
-import PositionBadge from './components/PositionBadge.vue'
+import PositionBadge from '../../components/FiPositionBadge.vue'
 import { getPlayerValues } from '../../api/playerValues'
 import type { PlayerValue } from '../../types/playerValue'
 import type { StandingsTableEntry } from '../../types/insight'
-import { formatValue } from '../../utils/playerValues'
-import { defaultFilters, groups, playerRanks, positions, rankedValues, type ValueFilters } from './playerValues'
+import FiPlayerValueDetails from '../../components/FiPlayerValueDetails.vue'
+import { defaultFilters, groups, positions, rankedValues, type ValueFilters } from './playerValues'
 import arrow from '../../static/rankings/chevron-right.svg'
 import stadium from '../../static/rankings/value-stadium.svg'
 import crown from '../../static/rankings/value-crown.svg'
@@ -126,11 +112,6 @@ const titles = { rules: '排名规则', position: '选择位置', team: '选择�
 const sheet = ref<keyof typeof titles>('rules')
 const visible = ref(false)
 const selected = ref<PlayerValue | null>(null)
-const ranks = computed(() => selected.value ? playerRanks(players.value, selected.value) : [])
-const profile = computed(() => {
-  const p = selected.value
-  return p ? [p.team_name, p.shirt_number ? p.shirt_number+' 号' : '', p.age ? p.age+' 岁' : ''].filter(Boolean).join(' · ') : ''
-})
 
 async function load() {
   loading.value = true
@@ -184,9 +165,9 @@ onHide(close)
 .values { min-width: 0; color: var(--fi-color-text-strong); }
 /* 数据到达前为列表保留一屏，使首页跳转时的锚点不受页面最大滚动距离限制。 */
 .loading { min-height: calc(100vh - var(--fi-brand-nav-height)); }
-.heading,.filters,.labels,.row,.profile,.name,.team,.ranks,.worth,.option,.chip { display: flex; align-items: center; }
+.heading,.filters,.labels,.row,.name,.team,.option,.chip { display: flex; align-items: center; }
 .heading,.name,.team { gap: var(--fi-space-10); }
-.title { font-size: var(--fi-font-36); font-weight: var(--fi-weight-extrabold); }
+.title { background: var(--fi-component-title-mark); transform: var(--fi-component-sport-tilt); font-size: var(--fi-font-36); font-weight: var(--fi-weight-extrabold); }
 .info { text-align: center; color: var(--fi-color-text-muted); border: var(--fi-border-width) solid currentColor; border-radius: var(--fi-radius-round); width: var(--fi-space-30); line-height: var(--fi-space-30); font-size: var(--fi-font-22); }
 .muted,.labels,.number { color: var(--fi-color-text-muted); font-size: var(--fi-font-22); }
 .end { margin-left: auto; }
@@ -196,8 +177,8 @@ onHide(close)
 .picker,.option,.more { background: var(--fi-color-page-soft); }
 .picker { gap: var(--fi-space-12); }
 .caret { width: var(--fi-space-10); height: var(--fi-space-10); transform: rotate(45deg); border-right: 2rpx solid; border-bottom: 2rpx solid; margin-bottom: var(--fi-space-6); }
-.active { color: var(--fi-color-primary); background: var(--fi-color-primary-soft); font-weight: var(--fi-weight-bold); }
-.stage,.worth { background: var(--fi-value-stage); color: var(--fi-color-surface); border-radius: var(--fi-radius-md); }
+.active { color: var(--fi-color-night); background: var(--fi-color-lime); font-weight: var(--fi-weight-bold); }
+.stage { background: var(--fi-value-stage); color: var(--fi-color-surface); border-radius: var(--fi-radius-md); }
 .stage { position: relative; display: flex; align-items: flex-end; padding: var(--fi-space-56) var(--fi-space-6) var(--fi-space-24); overflow: hidden; }
 .stadium { position: absolute; inset: 0; width: 100%; height: 100%; }
 .leader { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; --medal: var(--fi-value-silver); }
@@ -216,7 +197,7 @@ onHide(close)
 .amount,.number { font-weight: var(--fi-weight-extrabold); font-variant-numeric: tabular-nums; }
 .amount { font-size: var(--fi-font-36); white-space: nowrap; }
 .unit { margin-left: var(--fi-space-6); font-size: var(--fi-font-22); font-weight: var(--fi-weight-medium); }
-.place-1 .amount,.worth .amount { color: var(--fi-value-gold); font-size: var(--fi-font-44); }
+.place-1 .amount { color: var(--fi-value-gold); font-size: var(--fi-font-44); }
 .labels,.row { gap: var(--fi-space-16); }
 .labels { padding: var(--fi-space-24) var(--fi-space-48) var(--fi-space-14) 0; }
 .number { width: var(--fi-space-56); text-align: center; flex-shrink: 0; }
@@ -227,15 +208,10 @@ onHide(close)
 .arrow { width: var(--fi-space-32); height: var(--fi-space-32); }
 .more,.notice { text-align: center; padding: var(--fi-space-28) 0; }
 .notice,.rules { color: var(--fi-color-text-secondary); font-size: var(--fi-font-26); }
-.rules,.details { display: grid; gap: var(--fi-space-24); line-height: var(--fi-leading-relaxed); }
+.rules { display: grid; gap: var(--fi-space-24); line-height: var(--fi-leading-relaxed); }
 .choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--fi-space-14); }
 .option { height: var(--fi-space-84); gap: var(--fi-space-10); font-size: var(--fi-font-28); }
 .crest { width: var(--fi-space-40); height: var(--fi-space-40); }
-.profile { gap: var(--fi-space-24); }
-.profile .face { width: 124rpx; height: 124rpx; }
-.profile .name { font-size: var(--fi-font-40); }
-.worth { padding: var(--fi-space-20) var(--fi-space-32); font-weight: var(--fi-weight-bold); }
-.rank { flex: 1; text-align: center; display: grid; font-size: var(--fi-font-32); font-weight: var(--fi-weight-bold); }
-.primary { text-align: center; background: var(--fi-color-primary); color: var(--fi-color-surface); font-size: var(--fi-font-28); border-radius: var(--fi-radius-sm); padding: var(--fi-space-24); }
+.primary { text-align: center; background: var(--fi-gradient-arena); color: var(--fi-color-lime); font-size: var(--fi-font-28); border-radius: var(--fi-radius-sm); padding: var(--fi-space-24); }
 .pressed { opacity: .72; }
 </style>

@@ -276,6 +276,9 @@ function handleSendTap(): void {
 .composer__gate,
 .composer__reply-cancel,
 .composer__send {
+  font-weight: var(--fi-weight-extrabold);
+  color: var(--fi-color-night);
+  background: var(--fi-color-lime);
   margin: 0;
 }
 
@@ -394,10 +397,10 @@ function handleSendTap(): void {
   height: 76rpx;
   padding: 0 var(--fi-space-28);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-color-text-primary);
-  color: var(--fi-color-surface);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-26);
-  font-weight: var(--fi-weight-bold);
+  font-weight: var(--fi-weight-extrabold);
   line-height: 76rpx;
 }
 

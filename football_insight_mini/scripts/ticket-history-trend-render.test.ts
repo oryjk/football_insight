@@ -7,16 +7,22 @@ import { renderToString } from '@vue/server-renderer'
 import ts from 'typescript'
 
 const filename = new URL('../src/pages/ticket-watch/components/TicketHistoryTrend.vue', import.meta.url)
-const descriptor = parse(readFileSync(filename, 'utf8'), { filename: filename.pathname }).descriptor
-const compiled = compileScript(descriptor, {
-  id: 'ticket-history-trend-test', inlineTemplate: true,
-  templateOptions: { compilerOptions: { isCustomElement: tag => ['view', 'text', 'scroll-view'].includes(tag) } },
-})
-const js = ts.transpileModule(compiled.content, {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
-}).outputText
-const componentExports: any = {}
-new Function('require', 'exports', js)(createRequire(filename), componentExports)
+function compileComponent(file:URL) {
+  const descriptor = parse(readFileSync(file, 'utf8'), { filename: file.pathname }).descriptor
+  const compiled = compileScript(descriptor, {
+    id: 'ticket-history-trend-test', inlineTemplate: true,
+    templateOptions: { compilerOptions: { isCustomElement: tag => ['view', 'text', 'scroll-view'].includes(tag) } },
+  })
+  const js = ts.transpileModule(compiled.content, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  }).outputText
+  const require = createRequire(file)
+  const exports: any = {}
+  const load = (path:string):unknown => path.endsWith('.vue') ? compileComponent(new URL(path,file)) : require(path)
+  new Function('require', 'exports', js)(load, exports)
+  return exports
+}
+const componentExports = compileComponent(filename)
 const emptyTrend = { points: [], maxTotal: 0, averageTotal: 0, latestTotal: 0, loadedCount: 0, totalCount: 0 }
 
 async function renderTrend(props: Record<string, unknown>) {

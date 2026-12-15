@@ -7,7 +7,7 @@
       <template v-for="block in visibleBlocks" :key="block.key">
         <FiLayoutBlock v-if="block.key === 'title'" :background-image-url="block.background_image_url">
           <view class="transfer-content">
-            <text class="transfer-title">{{ board?.team.team_name ?? '' }}球迷的转会表态</text>
+            <FiSectionHeading :title="(board?.team.team_name ?? '') + '球迷的转会表态'" size="lg" />
             <text v-if="!teamId" class="transfer-caption">先在首页选择你的主队，再来给转会表态。</text>
             <text v-else-if="board?.window" class="transfer-caption">{{ board.window.name }} · {{ board.window.open ? '表态中，提名一位球员或给大家的提名点赞成 / 反对' : '本期已结束' }}</text>
           </view>
@@ -43,6 +43,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue'
 import { onLoad, onReachBottom, onShareAppMessage, onShow } from '@dcloudio/uni-app'
+import FiSectionHeading from '../../components/FiSectionHeading.vue'
 import FiLayoutBlock from '../../components/FiLayoutBlock.vue'
 import FiPageBackdrop from '../../components/FiPageBackdrop.vue'
 import FiSecondaryNav from '../../components/FiSecondaryNav.vue'

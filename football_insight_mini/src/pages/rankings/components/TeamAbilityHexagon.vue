@@ -78,7 +78,7 @@ const ariaLabel = computed(() =>
 /* 外圈六边形边框：细描边 */
 .ability-hex__grid--outer {
   clip-path: polygon(50% 2%, 91.5% 26%, 91.5% 74%, 50% 98%, 8.5% 74%, 8.5% 26%);
-  background: rgba(21, 22, 27, 0.45);
+  background: var(--fi-color-overlay);
 }
 
 /* 用略小的面板色六边形盖住外圈中心，形成细描边效果 */
@@ -87,17 +87,18 @@ const ariaLabel = computed(() =>
   position: absolute;
   inset: 0;
   clip-path: polygon(50% 4.5%, 89.2% 27.1%, 89.2% 72.9%, 50% 95.5%, 10.8% 72.9%, 10.8% 27.1%);
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--fi-color-surface);
 }
 
 /* 半圈中位线 */
 .ability-hex__grid--mid {
   clip-path: polygon(50% 27.5%, 69.3% 38.7%, 69.3% 61.3%, 50% 72.5%, 30.7% 61.3%, 30.7% 38.7%);
-  background: rgba(21, 22, 27, 0.1);
+  background: var(--fi-color-border-chip);
 }
 
 .ability-hex__shape {
-  background: linear-gradient(160deg, rgba(var(--fi-primitive-red-rgb, 214, 48, 49), 0.62) 0%, rgba(var(--fi-primitive-red-rgb, 214, 48, 49), 0.34) 100%);
+  background: var(--fi-gradient-sprint);
+  opacity: .78;
 }
 
 .ability-hex__core {
@@ -108,13 +109,13 @@ const ariaLabel = computed(() =>
   height: 6rpx;
   margin: -3rpx 0 0 -3rpx;
   border-radius: 50%;
-  background: rgba(21, 22, 27, 0.6);
+  background: var(--fi-color-text-muted);
 }
 
 /* 顶点维度名标注：与 AXIS_ANGLES 顺序一致（上、右上、右下、下、左下、左上） */
 .ability-hex__axis-label {
   position: absolute;
-  color: #5c616b;
+  color: var(--fi-color-text-secondary);
   font-size: var(--fi-font-20);
   font-weight: 600;
   line-height: 1;

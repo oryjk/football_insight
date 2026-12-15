@@ -275,6 +275,8 @@ function formatCount(count: number): string {
 }
 
 .x-node__avatar--brand {
+  box-sizing: border-box;
+  border: var(--fi-space-4) solid var(--fi-color-lime);
   background: var(--fi-color-surface);
 }
 
@@ -358,8 +360,8 @@ function formatCount(count: number): string {
   flex-shrink: 0;
   padding: var(--fi-space-2) var(--fi-space-8);
   border-radius: var(--fi-radius-xs);
-  background: var(--fi-color-primary-soft);
-  color: var(--fi-color-primary);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-18);
   font-weight: var(--fi-weight-bold);
   line-height: 1.2;
@@ -406,8 +408,8 @@ function formatCount(count: number): string {
   word-break: break-word;
 }
 .x-node__entry-title {
-  color: var(--fi-color-text-primary);
-  font-weight: var(--fi-weight-bold);
+  color: var(--fi-color-night);
+  font-weight: var(--fi-weight-black);
 }
 .x-node__replying-label {
   color: var(--fi-color-text-caption);
@@ -559,7 +561,7 @@ function formatCount(count: number): string {
 }
 
 .x-timeline__error {
-  color: var(--fi-color-primary);
+  color: var(--fi-color-danger);
 }
 
 .x-timeline__retry,

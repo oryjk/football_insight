@@ -17,7 +17,7 @@ describe('中超身价榜', () => {
     expect(result.leaders.map(p => p.rank)).toEqual([2,1,2])
     expect(result.total).toBe(4)
     expect(result.rows.map(p => [p.rank,p.amount])).toEqual([[4,'37.5']])
-    expect(previewLabel(pool)).toBe('球员1领跑 · 400 万欧')
+    expect(previewLabel(pool)).toBe('球员1领跑')
   })
   test('筛选后重排，详情按未筛选名单排名', () => {
     const result = rankedValues(pool,{ group:'本土', teamId:1, position:'FW' })
@@ -29,6 +29,6 @@ describe('中超身价榜', () => {
   test('不拆散并列榜首或跨第三的并列球员', () => {
     expect(rankedValues(pool.slice(1),defaultFilters()).leaders).toEqual([])
     expect(rankedValues([...pool,player(6,3500000)],defaultFilters()).leaders).toEqual([])
-    expect(previewLabel(pool.slice(1))).toBe('并列榜首 · 350 万欧')
+    expect(previewLabel(pool.slice(1))).toBe('并列榜首')
   })
 })

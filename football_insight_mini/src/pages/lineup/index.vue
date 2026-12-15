@@ -494,7 +494,7 @@ onBeforeUnmount(() => { if (searchTimer) clearTimeout(searchTimer); dispose() })
 .notice {
   padding: var(--fi-space-18) var(--fi-space-22);
   border-radius: var(--fi-radius-md);
-  background: rgba(var(--fi-primitive-red-rgb), 0.06);
+  background: var(--fi-color-pitch-soft);
   color: var(--fi-color-primary-deep);
   font-size: var(--fi-font-24);
   line-height: var(--fi-leading-normal);

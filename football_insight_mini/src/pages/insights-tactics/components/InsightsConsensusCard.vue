@@ -53,8 +53,8 @@ function explain(player: LineupConsensusPlayer): void { emit('explain', consensu
 .consensus__meta, .consensus__progress-text, .consensus__legend { color: var(--fi-color-text-secondary); font-size: var(--fi-font-22); line-height: var(--fi-leading-normal); }
 .consensus__locked { display: flex; flex-direction: column; gap: var(--fi-space-12); }
 .consensus__bar { height: var(--fi-space-10); border-radius: var(--fi-radius-round); background: var(--fi-color-surface); overflow: hidden; }
-.consensus__bar-fill { height: 100%; border-radius: var(--fi-radius-round); background: var(--fi-color-primary); transition: width var(--fi-motion-duration-base, 240ms) var(--fi-motion-ease-out); }
-.consensus__action { align-self: flex-start; margin: 0; padding: var(--fi-space-14) var(--fi-space-32); border-radius: var(--fi-radius-round); background: var(--fi-color-primary); color: var(--fi-color-surface); font-size: var(--fi-font-24); font-weight: var(--fi-weight-bold); line-height: var(--fi-leading-normal); }
+.consensus__bar-fill { height: 100%; border-radius: var(--fi-radius-round); background: var(--fi-color-primary); transition: width var(--fi-motion-duration-base) var(--fi-motion-ease-out); }
+.consensus__action { align-self: flex-start; margin: 0; padding: var(--fi-space-14) var(--fi-space-32); border-radius: var(--fi-radius-round); background: var(--fi-gradient-sprint); color: var(--fi-color-night); font-size: var(--fi-font-24); font-weight: var(--fi-weight-bold); line-height: var(--fi-leading-normal); }
 .consensus__action::after { border: 0; }
 .consensus__action--pressed { opacity: var(--fi-opacity-pressed); }
 .consensus__pitch { position: relative; width: 100%; height: 0; padding-top: var(--fi-component-consensus-pitch-ratio); border-radius: var(--fi-radius-md); background: var(--fi-color-lineup-grass); overflow: hidden; }
@@ -64,7 +64,7 @@ function explain(player: LineupConsensusPlayer): void { emit('explain', consensu
 .consensus__player--other { opacity: var(--fi-opacity-pressed); }
 .consensus__player--pressed { transform: translate(-50%, -50%) scale(0.94); }
 .consensus__avatar { overflow: hidden; width: var(--fi-space-48); height: var(--fi-space-48); border: var(--fi-border-width) solid var(--fi-color-surface); border-radius: var(--fi-radius-round); background: var(--fi-color-surface); font-size: var(--fi-font-22); }
-.consensus__player--mine .consensus__avatar { border-color: var(--fi-color-primary); box-shadow: 0 0 0 var(--fi-border-width) var(--fi-color-primary); }
+.consensus__player--mine .consensus__avatar { border-color: var(--fi-color-danger); box-shadow: 0 0 0 var(--fi-border-width) var(--fi-color-danger); }
 .consensus__name { max-width: 100%; overflow: hidden; color: var(--fi-color-surface); font-size: var(--fi-font-20); font-weight: var(--fi-weight-bold); text-overflow: ellipsis; white-space: nowrap; }
 .consensus__rate { color: var(--fi-color-surface); font-size: var(--fi-font-18); }
 @media (prefers-reduced-motion: reduce) {

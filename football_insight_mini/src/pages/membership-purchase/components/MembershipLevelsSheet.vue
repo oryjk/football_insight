@@ -86,7 +86,7 @@ const emit = defineEmits<{
 }
 
 .levels-table__row--selected {
-  background: rgba(var(--fi-primitive-red-rgb), 0.04);
+  background: var(--fi-color-pitch-soft);
 }
 
 .levels-table__col--tier {

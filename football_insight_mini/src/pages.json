@@ -247,8 +247,8 @@
 		}
 	},
 	"tabBar": {
-		"color": "#8c8f99",
-		"selectedColor": "#eb3f41",
+		"color": "#6b7688",
+		"selectedColor": "#0b1727",
 		"backgroundColor": "#ffffff",
 		"borderStyle": "black",
 		"list": [
@@ -285,9 +285,9 @@
 		]
 	},
 	"globalStyle": {
-		"navigationBarTextStyle": "black",
+		"navigationBarTextStyle": "white",
 		"navigationBarTitleText": "足球洞察",
-		"navigationBarBackgroundColor": "#f6f5f2",
-		"backgroundColor": "#f6f5f2"
+		"navigationBarBackgroundColor": "#06121f",
+		"backgroundColor": "#f4f7f9"
 	}
 }

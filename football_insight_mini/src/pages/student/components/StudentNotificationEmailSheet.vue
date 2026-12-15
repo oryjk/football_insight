@@ -14,8 +14,8 @@
 
     <template #footer>
       <view class="sheet-actions">
-        <button class="primary-action primary-action--ghost" :disabled="saving" @click="close">取消</button>
-        <button class="primary-action" :disabled="saving" @click="submit">
+        <button class="primary-action primary-action--ghost" :class="{ 'primary-action--disabled': saving }" :disabled="saving" @click="close">取消</button>
+        <button class="primary-action" :class="{ 'primary-action--disabled': saving }" :disabled="saving" @click="submit">
           {{ saving ? '保存中...' : '保存邮箱' }}
         </button>
       </view>
@@ -89,14 +89,15 @@ function submit(): void {
 }
 
 .primary-action {
+  font-weight: var(--fi-weight-extrabold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   align-self: flex-start;
   padding: var(--fi-space-20) var(--fi-space-30);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-color-text-primary);
-  color: var(--fi-color-surface);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-28);
   white-space: nowrap;
   line-height: var(--fi-leading-none);
@@ -107,7 +108,7 @@ function submit(): void {
   color: var(--fi-color-text-secondary);
 }
 
-.primary-action[disabled] {
+.primary-action--disabled {
   opacity: 0.5;
 }
 

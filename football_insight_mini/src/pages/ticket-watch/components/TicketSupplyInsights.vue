@@ -1,22 +1,16 @@
 <template>
   <view class="insight-stack">
     <view class="panel">
-      <view class="section-heading section-heading--compact">
-        <view>
-          <text class="section-kicker">{{
-            history ? 'Replay Signal' : 'Supply Signal'
-          }}</text>
-          <text class="section-title">{{
-            history ? '历史供给洞察' : '比赛供给洞察'
-          }}</text>
-        </view>
-        <view class="section-heading__actions">
-          <text class="meta-pill">{{ stats.priceBandCount }} 个价位</text>
-          <button class="collapse-pill" @tap="emit('toggle', 'insight')">
-            {{ insightCollapsed ? '展开' : '收起' }}
-          </button>
-        </view>
-      </view>
+      <FiSectionHeading :kicker="history ? 'Replay Signal' : 'Supply Signal'" :title="history ? '历史供给洞察' : '比赛供给洞察'" align="center">
+        <template #meta>
+          <view class="section-heading__actions">
+            <text class="meta-pill">{{ stats.priceBandCount }} 个价位</text>
+            <button class="collapse-pill" @tap="emit('toggle', 'insight')">
+              {{ insightCollapsed ? '展开' : '收起' }}
+            </button>
+          </view>
+        </template>
+      </FiSectionHeading>
 
       <FiCollapse :open="!insightCollapsed">
         <view class="insight-grid">
@@ -53,22 +47,16 @@
       </FiCollapse>
     </view>
     <view class="panel">
-      <view class="section-heading section-heading--compact">
-        <view>
-          <text class="section-kicker">{{
-            history ? 'Replay Decision' : 'Decision Guide'
-          }}</text>
-          <text class="section-title">{{
-            history ? '历史抢票决策' : '帮用户抢票决策'
-          }}</text>
-        </view>
-        <view class="section-heading__actions">
-          <text class="meta-pill">{{ history ? '复盘' : '实时' }}</text>
-          <button class="collapse-pill" @tap="emit('toggle', 'decision')">
-            {{ decisionCollapsed ? '展开' : '收起' }}
-          </button>
-        </view>
-      </view>
+      <FiSectionHeading :kicker="history ? 'Replay Decision' : 'Decision Guide'" :title="history ? '历史抢票决策' : '帮用户抢票决策'" align="center">
+        <template #meta>
+          <view class="section-heading__actions">
+            <text class="meta-pill">{{ history ? '复盘' : '实时' }}</text>
+            <button class="collapse-pill" @tap="emit('toggle', 'decision')">
+              {{ decisionCollapsed ? '展开' : '收起' }}
+            </button>
+          </view>
+        </template>
+      </FiSectionHeading>
 
       <FiCollapse :open="!decisionCollapsed">
       <view class="decision-list">
@@ -83,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import FiCollapse from '../../../components/FiCollapse.vue'
 import type { TicketWatchBoardStats } from '../helpers'
 import {

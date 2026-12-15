@@ -131,7 +131,7 @@ const isHatTrick = computed(() => props.match.goals === 3)
 }
 
 .goal-card__goals {
-  font-size: 128rpx;
+  font-size: var(--fi-font-128);
   line-height: 1;
   font-weight: var(--fi-weight-black);
   font-style: italic;

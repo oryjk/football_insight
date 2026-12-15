@@ -1,12 +1,10 @@
 <template>
-  <view class="panel team-board-launcher">
-    <view class="section-heading section-heading--compact">
-      <view>
-        <text class="section-kicker">发布观点</text>
-        <text class="section-title">先选一张洞察卡</text>
-      </view>
-      <text class="meta-pill">{{ postCount }} 篇观点</text>
-    </view>
+  <FiPanel>
+    <FiSectionHeading kicker="发布观点" title="先选一张洞察卡">
+      <template #meta>
+        <text class="meta-pill">{{ postCount }} 篇观点</text>
+      </template>
+    </FiSectionHeading>
 
     <view class="team-board-launcher__grid">
       <button
@@ -23,10 +21,12 @@
         <text class="team-board-launcher__note">基于当前洞察卡发布观点</text>
       </button>
     </view>
-  </view>
+  </FiPanel>
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
+import FiPanel from '../../../components/FiPanel.vue'
 import type { TeamBoardComposerPreset, TeamBoardInsightKind } from '../../../types/teamBoard'
 
 defineProps<{ presets: TeamBoardComposerPreset[]; postCount: number }>()
@@ -38,7 +38,7 @@ const emit = defineEmits<{ (e: 'open-composer', kind: TeamBoardInsightKind): voi
 
 .team-board-launcher__grid {
   margin-top: var(--fi-space-18);
-  border-top: 2rpx solid rgba(235, 236, 241, 0.86);
+  border-top: var(--fi-border-divider);
 }
 .team-board-launcher__card {
   display: grid;
@@ -46,7 +46,7 @@ const emit = defineEmits<{ (e: 'open-composer', kind: TeamBoardInsightKind): voi
   padding: var(--fi-space-22) 0;
   border-radius: 0;
   border: 0;
-  border-bottom: 2rpx solid rgba(235, 236, 241, 0.86);
+  border-bottom: var(--fi-border-divider);
   background: transparent;
   text-align: left;
 }
@@ -56,7 +56,7 @@ const emit = defineEmits<{ (e: 'open-composer', kind: TeamBoardInsightKind): voi
   justify-content: space-between;
   gap: var(--fi-space-12);
 }
-.team-board-launcher__meta text { font-size: var(--fi-font-24); color: #121212; font-weight: 700; }
+.team-board-launcher__meta text { font-size: var(--fi-font-24); color: var(--fi-color-text-strong); font-weight: var(--fi-weight-bold); }
 .team-board-launcher__value { font-size: var(--fi-font-34) !important; }
-.team-board-launcher__note { color: #8f9198; font-size: var(--fi-font-22); }
+.team-board-launcher__note { color: var(--fi-color-text-muted); font-size: var(--fi-font-22); }
 </style>

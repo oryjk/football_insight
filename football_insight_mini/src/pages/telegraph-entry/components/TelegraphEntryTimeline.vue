@@ -205,6 +205,8 @@ function formatCount(count: number): string {
 }
 
 .x-node__avatar--brand {
+  box-sizing: border-box;
+  border: var(--fi-space-4) solid var(--fi-color-lime);
   background: var(--fi-color-surface);
 }
 
@@ -311,7 +313,8 @@ function formatCount(count: number): string {
 }
 
 .x-node__entry-title {
-  font-weight: var(--fi-weight-bold);
+  color: var(--fi-color-night);
+  font-weight: var(--fi-weight-black);
 }
 
 .x-node__entry-controls {
@@ -376,7 +379,7 @@ function formatCount(count: number): string {
 }
 
 .x-timeline__error {
-  color: var(--fi-color-primary);
+  color: var(--fi-color-danger);
 }
 
 .x-timeline__retry,

@@ -30,8 +30,8 @@
 
     <template #footer>
       <view class="sheet-actions">
-        <button class="primary-action primary-action--ghost" :disabled="submitting" @click="close">取消</button>
-        <button class="primary-action" :disabled="submitting" @click="submit">
+        <button class="primary-action primary-action--ghost" :class="{ 'primary-action--disabled': submitting }" :disabled="submitting" @click="close">取消</button>
+        <button class="primary-action" :class="{ 'primary-action--disabled': submitting }" :disabled="submitting" @click="submit">
           {{ submitting ? '登录中...' : '登录' }}
         </button>
       </view>
@@ -85,21 +85,22 @@ function submit(): void {
   width: 100%;
   height: 92rpx;
   padding: 0 var(--fi-space-24);
-  border-radius: 22rpx;
-  border: 2rpx solid var(--page-border);
-  background: #f7f8fb;
+  border-radius: var(--fi-radius-md);
+  border: var(--fi-border-divider);
+  background: var(--fi-color-page-soft);
   font-size: var(--fi-font-28);
 }
 
 .primary-action {
+  font-weight: var(--fi-weight-extrabold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   align-self: flex-start;
   padding: var(--fi-space-20) var(--fi-space-30);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-primitive-ink);
-  color: var(--fi-primitive-white);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-28);
   white-space: nowrap;
   line-height: 1;
@@ -110,7 +111,7 @@ function submit(): void {
   color: var(--fi-color-text-secondary);
 }
 
-.primary-action[disabled] {
+.primary-action--disabled {
   opacity: 0.5;
 }
 

@@ -1,5 +1,4 @@
-export * from './homeLoadHelpers'
+export { isUnauthorizedError as isHomeAuthExpiredError } from '../../utils/apiError'
 export * from './homeSupportHelpers'
 export * from './homePulseHelpers'
-export * from './homeGuideHelpers'
 export * from './homeTeamSeasonHelpers'

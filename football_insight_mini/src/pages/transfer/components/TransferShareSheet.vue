@@ -31,6 +31,6 @@ const emit = defineEmits<{ (e: 'update:visible', value: boolean): void; (e: 'gen
 .share-action { margin: 0; padding: var(--fi-space-20); border-radius: var(--fi-radius-round); background: var(--fi-color-page-soft); color: var(--fi-color-text-primary); font-size: var(--fi-font-28); line-height: var(--fi-leading-normal); }
 .share-row > .share-action { flex: 1; }
 .share-action::after { border: 0; }
-.share-action--primary { background: var(--fi-color-primary); color: var(--fi-color-surface); }
+.share-action--primary { background: var(--fi-component-action-bg); color: var(--fi-color-night); }
 .share-preview { width: 100%; border-radius: var(--fi-radius-md); }
 </style>

@@ -20,7 +20,7 @@
           :background-image-url="block.background_image_url"
         >
           <FiPanel>
-            <FiSectionHeading kicker="选择回流看板会员档位" />
+            <FiSectionHeading title="选择回流看板会员档位" />
             <MembershipTierList
               v-if="productOptions.length"
               :options="productOptions"
@@ -85,8 +85,12 @@
         </view>
         <button
           class="purchase-btn"
-          :class="{ 'purchase-btn--loading': loading, 'purchase-btn--pending': !agreementAccepted }"
-          :disabled="loading || !paymentAvailable || !selectedProduct"
+          :class="{
+            'purchase-btn--loading': loading,
+            'purchase-btn--pending': !agreementAccepted,
+            'purchase-btn--disabled': purchaseDisabled,
+          }"
+          :disabled="purchaseDisabled"
           @click="handlePurchase"
         >
           {{ loading ? '处理中...' : '确认开通' }}
@@ -219,6 +223,8 @@ const selectedProduct = computed(() =>
   productOptions.value.find((option) => option.target_tier === resolveSelectedTier(selectedTier.value, productOptions.value))
   ?? null,
 )
+
+const purchaseDisabled = computed(() => loading.value || !paymentAvailable.value || !selectedProduct.value)
 
 const tierSummaries = computed<Record<string, string>>(() => Object.fromEntries(
   productOptions.value.map(option => [
@@ -397,7 +403,7 @@ async function handlePurchase() {
 .page-root {
   position: relative;
   min-height: 100vh;
-  background: #f7f8fa;
+  background: var(--fi-color-page-soft);
   box-sizing: border-box;
 }
 
@@ -408,7 +414,7 @@ async function handlePurchase() {
   flex-direction: column;
   gap: var(--fi-space-card-gap);
   /* 底部留出固定操作栏的高度 */
-  padding: calc(var(--fi-brand-nav-height) + var(--fi-space-24)) var(--fi-space-24) calc(240rpx + env(safe-area-inset-bottom));
+  padding: calc(var(--fi-brand-nav-height) + var(--fi-space-24)) var(--fi-space-24) calc(var(--fi-space-dock-clearance) + env(safe-area-inset-bottom));
   box-sizing: border-box;
 }
 
@@ -475,7 +481,7 @@ async function handlePurchase() {
   padding: var(--fi-space-16) var(--fi-space-24) calc(var(--fi-space-16) + env(safe-area-inset-bottom));
   background: var(--fi-color-surface);
   border-top: var(--fi-border-divider);
-  box-shadow: 0 -12rpx 32rpx rgba(var(--fi-primitive-ink-rgb), 0.04);
+  box-shadow: var(--fi-shadow-dock);
 }
 
 .agreement-line {
@@ -555,20 +561,17 @@ async function handlePurchase() {
   height: 88rpx;
   line-height: 88rpx;
   border-radius: var(--fi-radius-round);
-  background: var(--fi-color-primary);
-  color: var(--fi-color-surface);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-30);
-  font-weight: var(--fi-weight-bold);
+  font-weight: var(--fi-weight-extrabold);
 }
 
-.purchase-btn[disabled] {
-  background: rgba(var(--fi-primitive-red-rgb), 0.36);
-  color: var(--fi-color-surface);
-}
-
-/* 未同意声明：保持灰态提示，但仍可点击以弹出说明。 */
-.purchase-btn--pending {
-  background: rgba(var(--fi-primitive-red-rgb), 0.36);
+/* 未同意声明时仍可点击以弹出说明。 */
+.purchase-btn--pending,
+.purchase-btn--disabled {
+  background: var(--fi-color-divider);
+  color: var(--fi-color-text-secondary);
 }
 
 .purchase-btn--loading {

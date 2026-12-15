@@ -90,9 +90,9 @@ const emit = defineEmits<{
 }
 
 .confirm-card__button--confirm {
-  border: var(--fi-border-width) solid var(--fi-color-primary-deep);
-  background: var(--fi-color-primary);
-  color: var(--fi-color-surface);
+  border: 0;
+  background: var(--fi-component-action-bg);
+  color: var(--fi-color-night);
 }
 
 .confirm-card__button--pressed {

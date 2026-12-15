@@ -1,23 +1,22 @@
 <template>
   <view v-if="visible" class="sheet-mask" :class="{ 'sheet-mask--animated': animated }" @touchmove.stop.prevent @tap="emit('close')">
     <view class="sheet-card" :class="{ 'sheet-card--animated': animated }" @tap.stop @touchmove.stop>
-      <view class="section-heading">
-        <view class="section-heading__copy">
-          <text v-if="kicker" class="section-kicker">{{ kicker }}</text>
-          <slot name="title">
-            <text v-if="title" class="section-title">{{ title }}</text>
-          </slot>
+      <view class="sheet-heading">
+        <image v-if="avatar" :src="avatar" mode="aspectFit" class="sheet-heading__avatar" />
+        <view class="sheet-heading__main">
+          <FiSectionHeading :kicker="kicker" :title="title" size="lg" align="center">
+            <template #meta>
+              <button
+                class="sheet-shell__close"
+                aria-label="关闭"
+                hover-class="sheet-shell__close--pressed"
+                @tap="emit('close')"
+              >
+                <image :src="closeIcon" class="sheet-shell__close-icon" mode="aspectFit" aria-hidden="true" />
+              </button>
+            </template>
+          </FiSectionHeading>
         </view>
-        <button
-          v-if="closable"
-          class="sheet-shell__close"
-          aria-label="关闭"
-          hover-class="sheet-shell__close--pressed"
-          @tap="emit('close')"
-        >
-          <image :src="closeIcon" class="sheet-shell__close-icon" mode="aspectFit" aria-hidden="true" />
-        </button>
-        <slot v-else name="meta" />
       </view>
       <slot />
     </view>
@@ -26,6 +25,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import FiBackIntercept from '../../../components/FiBackIntercept.vue'
 import closeIcon from '../../../static/home/sheet-close.svg'
 
@@ -33,11 +33,11 @@ withDefaults(
   defineProps<{
     kicker?: string
     title?: string
-    closable?: boolean
+    avatar?: string
     animated?: boolean
     visible?: boolean
   }>(),
-  { kicker: '', title: '', closable: true, animated: false, visible: true },
+  { kicker: '', title: '', avatar: '', animated: false, visible: true },
 )
 
 const emit = defineEmits<{
@@ -51,58 +51,43 @@ const emit = defineEmits<{
   inset: 0;
   bottom: var(--window-bottom, 0px);
   z-index: 40;
-  background: rgba(var(--fi-primitive-ink-rgb), 0.36);
-  backdrop-filter: blur(8rpx);
+  background: var(--fi-color-overlay);
   display: flex;
   align-items: flex-end;
 }
 
 .sheet-mask--animated {
-  animation: sheet-shell-mask-fade 220ms ease-out both;
+  animation: sheet-shell-mask-fade var(--fi-motion-duration-fast) var(--fi-motion-ease-out) both;
 }
 
 .sheet-card {
+  box-sizing: border-box;
   width: 100%;
-  max-height: 78vh;
-  border-radius: var(--fi-radius-md) var(--fi-radius-md) 0 0;
-  background: rgba(255, 255, 255, 0.98);
-  padding: var(--fi-space-28) var(--fi-space-24) var(--fi-space-40);
-  box-shadow: 0 -24rpx 56rpx rgba(12, 14, 20, 0.12);
+  max-height: 82vh;
+  border-radius: var(--fi-component-panel-radius) var(--fi-component-panel-radius) 0 0;
+  background: var(--fi-color-surface);
+  padding: var(--fi-space-28) var(--fi-space-24) calc(var(--fi-space-28) + env(safe-area-inset-bottom));
+  box-shadow: var(--fi-shadow-sheet-card-box-shadow);
   overflow-y: auto;
 }
 
 .sheet-card--animated {
-  animation: sheet-shell-card-enter 280ms cubic-bezier(0.2, 0.9, 0.22, 1) both;
+  animation: sheet-shell-card-enter var(--fi-motion-duration-base) var(--fi-motion-ease-out) both;
 }
 
-.section-heading {
+.sheet-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--fi-space-12);
+  gap: var(--fi-space-14);
 }
-
-.section-heading__copy {
-  display: grid;
-  gap: var(--fi-space-8);
+.sheet-heading__avatar {
+  width: var(--fi-space-64);
+  height: var(--fi-space-64);
+  flex-shrink: 0;
+}
+.sheet-heading__main {
+  flex: 1;
   min-width: 0;
-}
-
-.section-kicker {
-  display: block;
-  margin: 0;
-  color: var(--fi-color-text-muted);
-  font-size: var(--fi-font-22);
-  font-weight: 700;
-  letter-spacing: 3rpx;
-}
-
-.section-title {
-  display: block;
-  color: var(--fi-color-text-strong);
-  font-size: var(--fi-font-44);
-  line-height: 1.16;
-  font-weight: 800;
 }
 
 .sheet-shell__close {
@@ -110,14 +95,13 @@ const emit = defineEmits<{
   display: flex;
   align-items: center;
   justify-content: center;
-  align-self: flex-start;
-  width: 64rpx;
-  height: 64rpx;
+  width: var(--fi-space-64);
+  height: var(--fi-space-64);
   margin: 0 0 0 auto;
   padding: 0;
   border-radius: var(--fi-radius-round);
   background: var(--fi-component-close-bg);
-  line-height: 1;
+  line-height: var(--fi-leading-none);
 }
 
 .sheet-shell__close::after {
@@ -125,12 +109,12 @@ const emit = defineEmits<{
 }
 
 .sheet-shell__close--pressed {
-  background: rgba(var(--fi-primitive-ink-rgb), 0.1);
+  opacity: var(--fi-opacity-pressed);
 }
 
 .sheet-shell__close-icon {
-  width: 32rpx;
-  height: 32rpx;
+  width: var(--fi-space-32);
+  height: var(--fi-space-32);
 }
 
 @keyframes sheet-shell-mask-fade {
@@ -145,7 +129,7 @@ const emit = defineEmits<{
 @keyframes sheet-shell-card-enter {
   from {
     opacity: 0;
-    transform: translateY(32rpx) scale(0.98);
+    transform: translateY(var(--fi-space-32)) scale(0.98);
   }
   to {
     opacity: 1;

@@ -1,35 +1,33 @@
 <template>
   <view class="standings-sheet-mask" @click.self="emit('close')" @touchmove.stop.prevent>
     <view class="standings-sheet" @touchmove.stop>
-      <view class="section-heading">
-        <view>
-          <text class="section-kicker">完整积分榜</text>
-          <text class="section-title">{{ table.label }}</text>
-        </view>
-        <view class="standings-sheet__actions">
-          <button
-            class="standings-sheet__icon-btn standings-sheet__icon-btn--share"
-            :class="{ 'standings-sheet__icon-btn--idle': !posterImagePath }"
-            :disabled="!posterImagePath"
-            aria-label="分享榜单图片"
-            open-type="share"
-          >
-            <image :src="shareIcon" class="standings-sheet__icon" mode="aspectFit" />
-          </button>
-          <button
-            class="standings-sheet__icon-btn standings-sheet__icon-btn--save"
-            :class="{ 'standings-sheet__icon-btn--idle': !posterImagePath }"
-            :disabled="!posterImagePath"
-            aria-label="保存榜单图片"
-            @tap="savePosterImage"
-          >
-            <image :src="downloadIcon" class="standings-sheet__icon" mode="aspectFit" />
-          </button>
-          <button class="standings-sheet__icon-btn" aria-label="关闭" @tap="emit('close')">
-            <image :src="closeIcon" class="standings-sheet__icon" mode="aspectFit" />
-          </button>
-        </view>
-      </view>
+      <FiSectionHeading kicker="完整积分榜" :title="table.label" align="center">
+        <template #meta>
+          <view class="standings-sheet__actions">
+            <button
+              class="standings-sheet__icon-btn standings-sheet__icon-btn--share"
+              :class="{ 'standings-sheet__icon-btn--idle': !posterImagePath }"
+              :disabled="!posterImagePath"
+              aria-label="分享榜单图片"
+              open-type="share"
+            >
+              <image :src="shareIcon" class="standings-sheet__icon" mode="aspectFit" />
+            </button>
+            <button
+              class="standings-sheet__icon-btn standings-sheet__icon-btn--save"
+              :class="{ 'standings-sheet__icon-btn--idle': !posterImagePath }"
+              :disabled="!posterImagePath"
+              aria-label="保存榜单图片"
+              @tap="savePosterImage"
+            >
+              <image :src="downloadIcon" class="standings-sheet__icon" mode="aspectFit" />
+            </button>
+            <button class="standings-sheet__icon-btn" aria-label="关闭" @tap="emit('close')">
+              <image :src="closeIcon" class="standings-sheet__icon" mode="aspectFit" />
+            </button>
+          </view>
+        </template>
+      </FiSectionHeading>
 
       <view v-if="errorMessage" class="state-card state-card--error standings-sheet__error">
         <text>{{ errorMessage }}</text>
@@ -67,6 +65,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import FiBackIntercept from '../../../components/FiBackIntercept.vue'
 import FiCrestProgress from '../../../components/FiCrestProgress.vue'
 import { resolveAclQualification } from '../../../utils/aclQualification'
@@ -414,7 +413,7 @@ function savePosterImage(): void {
 <style scoped lang="css">
 .state-card--error text {
   font-size: var(--fi-font-28);
-  color: #c03a2b;
+  color: var(--fi-color-state-card-error-text-color);
 }
 
 .standings-sheet-mask {
@@ -425,7 +424,7 @@ function savePosterImage(): void {
   align-items: flex-end;
   justify-content: center;
   padding: var(--fi-space-28);
-  background: rgba(21, 22, 27, 0.32);
+  background: var(--fi-color-overlay);
   animation: fi-overlay-fade-in 180ms ease both;
 }
 
@@ -436,8 +435,8 @@ function savePosterImage(): void {
   height: 76vh;
   box-sizing: border-box;
   padding: var(--fi-space-28);
-  border-radius: 32rpx;
-  background: var(--fi-primitive-white);
+  border-radius: var(--fi-radius-lg);
+  background: var(--fi-color-surface);
   animation: fi-sheet-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -465,7 +464,7 @@ function savePosterImage(): void {
 }
 
 .standings-sheet__icon-btn--save {
-  background: rgba(var(--fi-primitive-red-rgb), 0.12);
+  background: var(--fi-color-pitch-soft);
 }
 
 /* Reserved from the first frame so the header never reflows when the poster finishes. */
@@ -502,7 +501,7 @@ function savePosterImage(): void {
   gap: var(--fi-space-16);
   align-items: center;
   padding: var(--fi-space-18) 0;
-  border-bottom: var(--fi-primitive-border-width) solid #eff1f5;
+  border-bottom: var(--fi-border-width) solid var(--fi-color-border-chip);
 }
 
 .standings-sheet__row--acl-elite { padding-left: var(--fi-space-12); padding-right: var(--fi-space-12); background: linear-gradient(90deg, rgba(212, 160, 23, 0.14), rgba(212, 160, 23, 0) 70%); box-shadow: inset 6rpx 0 0 #d4a017; }

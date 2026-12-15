@@ -117,14 +117,12 @@
   width: 330rpx;
   max-width: 100%;
   height: 44rpx;
-  border-radius: 22rpx;
 }
 
 .skeleton-line--section {
   width: 220rpx;
   max-width: 100%;
   height: 38rpx;
-  border-radius: 22rpx;
 }
 
 .skeleton-line--label {
@@ -183,7 +181,6 @@
 .skeleton-line--profile-name {
   width: 260rpx;
   height: 46rpx;
-  border-radius: 22rpx;
 }
 
 .skeleton-line--profile-badge {
@@ -195,7 +192,7 @@
 .skeleton-line--medal {
   width: 146rpx;
   height: 146rpx;
-  border-radius: 42rpx;
+  border-radius: var(--fi-radius-xl);
   flex-shrink: 0;
   background: linear-gradient(180deg, rgba(246, 229, 180, 0.98), rgba(220, 181, 91, 0.82));
 }

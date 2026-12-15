@@ -37,32 +37,15 @@
   flex-shrink: 0;
 }
 
-.eyebrow,
-.section-kicker {
-  margin: 0;
-  color: var(--fi-component-kicker-text);
-  font-size: var(--fi-component-kicker-size);
-  font-weight: var(--fi-component-kicker-weight);
-  letter-spacing: var(--fi-component-kicker-tracking);
-}
-
 .section-title {
-  display: block;
+  display: inline-block;
+  background: var(--fi-component-title-mark);
+  transform: var(--fi-component-sport-tilt);
   margin-top: var(--fi-space-6);
   color: var(--fi-component-title-text);
   font-size: var(--fi-font-40);
   line-height: var(--fi-component-title-leading);
   font-weight: var(--fi-component-title-weight);
-}
-
-.section-title--match {
-  margin-top: 0;
-  font-size: var(--fi-font-34);
-  line-height: var(--fi-leading-ticket-1-12);
-  font-weight: var(--fi-weight-normal);
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
 }
 
 .meta-pill {
@@ -74,9 +57,8 @@
   line-height: var(--fi-leading-none);
   padding: var(--fi-space-12) var(--fi-space-20);
   border-radius: var(--fi-radius-round);
-  border: var(--fi-border-card);
-  background: var(--fi-color-page);
-  color: var(--fi-color-text-secondary);
+  background: var(--fi-color-pitch-soft);
+  color: var(--fi-color-pitch);
   font-size: var(--fi-font-22);
 }
 

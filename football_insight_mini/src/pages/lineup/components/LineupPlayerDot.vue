@@ -48,19 +48,19 @@ defineProps<{
   justify-content: center;
   width: var(--fi-component-lineup-dot-size);
   height: var(--fi-component-lineup-dot-size);
-  border: var(--fi-border-width) solid var(--fi-primitive-white);
+  border: var(--fi-border-width) solid var(--fi-color-on-night);
   border-radius: var(--fi-radius-round);
   background: var(--fi-color-surface);
   box-shadow: var(--fi-shadow-soft);
 }
 
 .dot--selected .dot__face {
-  border-color: var(--fi-color-primary);
+  border-color: var(--fi-color-lime);
 }
 
 .dot--empty .dot__face {
   border-style: dashed;
-  background: rgba(var(--fi-primitive-white-rgb), 0.22);
+  background: var(--fi-color-light-glass);
   box-shadow: none;
 }
 
@@ -78,7 +78,7 @@ defineProps<{
 }
 
 .dot__plus {
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-36);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-none);
@@ -91,8 +91,8 @@ defineProps<{
   min-width: var(--fi-space-32);
   padding: var(--fi-space-2) var(--fi-space-6);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-primitive-ink);
-  color: var(--fi-primitive-white);
+  background: var(--fi-color-night);
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-20);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-snug);
@@ -105,8 +105,8 @@ defineProps<{
   left: calc(-1 * var(--fi-space-6));
   padding: var(--fi-space-2) var(--fi-space-8);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-color-primary);
-  color: var(--fi-primitive-white);
+  background: var(--fi-color-danger);
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-20);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-snug);
@@ -119,7 +119,7 @@ defineProps<{
   padding: var(--fi-space-2) var(--fi-space-8);
   border-radius: var(--fi-radius-round);
   background: var(--fi-color-outsider);
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-18);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-snug);
@@ -133,7 +133,7 @@ defineProps<{
   padding: var(--fi-space-2) var(--fi-space-8);
   border-radius: var(--fi-radius-round);
   background: var(--fi-color-text-strong);
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-18);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-snug);
@@ -142,7 +142,7 @@ defineProps<{
 .dot__name {
   max-width: 100%;
   overflow: hidden;
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-on-night);
   font-size: var(--fi-font-22);
   font-weight: var(--fi-weight-bold);
   line-height: var(--fi-leading-snug);
@@ -151,7 +151,7 @@ defineProps<{
 }
 
 .dot--empty .dot__name {
-  color: rgba(var(--fi-primitive-white-rgb), 0.72);
+  color: var(--fi-color-night-muted);
   font-weight: var(--fi-weight-bold);
 }
 </style>

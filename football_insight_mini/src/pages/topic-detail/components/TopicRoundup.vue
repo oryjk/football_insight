@@ -196,11 +196,11 @@ function onTouchEnd(event: TouchEvent) {
 }
 .roundup__day { display: flex; align-items: center; justify-content: space-between; gap: var(--fi-space-16); }
 .roundup__day-copy { display: flex; align-items: baseline; gap: var(--fi-space-16); min-width: 0; }
-.roundup__date { color: var(--fi-color-text-primary); font-size: var(--fi-font-30); font-weight: var(--fi-weight-extrabold); }
+.roundup__date { transform: var(--fi-component-sport-tilt); background: var(--fi-component-title-mark); color: var(--fi-color-text-primary); font-size: var(--fi-font-30); font-weight: var(--fi-weight-black); }
 .roundup__total { color: var(--fi-color-text-secondary); font-size: var(--fi-font-24); }
 .roundup__tabs { display: flex; margin-top: var(--fi-space-20); border-bottom: var(--fi-border-divider); }
 .roundup__tab { flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--fi-space-6); min-height: 88rpx; border-bottom: 6rpx solid transparent; color: var(--fi-color-text-secondary); font-size: var(--fi-font-30); }
-.roundup__tab--active { border-bottom-color: var(--fi-color-primary); color: var(--fi-color-text-primary); font-weight: var(--fi-weight-extrabold); }
+.roundup__tab--active { border-bottom-color: var(--fi-color-lime); color: var(--fi-color-night); font-weight: var(--fi-weight-black); }
 .roundup__tab-count { font-size: var(--fi-font-22); font-weight: var(--fi-weight-bold); color: var(--fi-color-text-caption); }
 .roundup__tab--active .roundup__tab-count { color: var(--fi-color-primary); }
 .roundup__empty { box-sizing: border-box; min-height: calc(100vh - 420rpx); padding: var(--fi-space-40) 0; text-align: center; color: var(--fi-color-text-secondary); font-size: var(--fi-font-26); }

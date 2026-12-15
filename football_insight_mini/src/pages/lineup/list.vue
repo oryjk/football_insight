@@ -6,24 +6,21 @@
     <view class="community-content">
       <!-- #ifdef H5 -->
       <FiLayoutBlock v-if="isBlockVisible('title')" :background-image-url="blockBackground('title')">
-        <text class="community-title">大家排的阵容</text>
+        <FiSectionHeading title="大家排的阵容" size="lg" />
       </FiLayoutBlock>
       <text class="community-caption">请在微信小程序中查看球队战术板。</text>
       <!-- #endif -->
       <!-- #ifndef H5 -->
       <template v-for="block in visibleBlocks" :key="block.key">
         <FiLayoutBlock v-if="block.key === 'title'" :background-image-url="block.background_image_url">
-          <text class="community-title">大家排的阵容</text>
+          <FiSectionHeading title="大家排的阵容" size="lg" />
         </FiLayoutBlock>
         <FiLayoutBlock v-else-if="block.key === 'team_picker'" :background-image-url="block.background_image_url">
           <FiTeamSelector :teams="teams" :model-value="teamId" @update:model-value="switchTeam" />
         </FiLayoutBlock>
         <FiLayoutBlock v-else-if="block.key === 'sort_bar'" :background-image-url="block.background_image_url">
           <view class="community-content">
-            <view class="community-row">
-              <button class="community-action" :class="{ 'community-action--active': sort === 'latest' }" @tap="changeSort('latest')">最新发布</button>
-              <button class="community-action" :class="{ 'community-action--active': sort === 'likes' }" @tap="changeSort('likes')">点赞榜</button>
-            </view>
+            <FiSegmented :items="sortItems" :model-value="sort" aria-label="阵容排序" @update:model-value="changeSort($event as LineupSort)" />
             <text class="community-caption">{{ total }} 套完整阵容 · {{ sort === 'likes' ? '按点赞数排序，同赞按发布时间排序' : '按首次发布时间排序' }}</text>
           </view>
         </FiLayoutBlock>
@@ -47,6 +44,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { onLoad, onReachBottom, onShow } from '@dcloudio/uni-app'
+import FiSegmented from '../../components/FiSegmented.vue'
+import FiSectionHeading from '../../components/FiSectionHeading.vue'
 import FiLayoutBlock from '../../components/FiLayoutBlock.vue'
 import FiPageBackdrop from '../../components/FiPageBackdrop.vue'
 import FiSecondaryNav from '../../components/FiSecondaryNav.vue'
@@ -62,6 +61,7 @@ import { createLineupList } from '../../composables/useLineupCommunity'
 const { navigationPageStyle } = useNavigationLayout()
 const { visibleBlocks, pageBackgroundImageUrl, isBlockVisible, blockBackground, refreshLayout } = usePageLayout('lineup_list')
 const state = createLineupList()
+const sortItems = [{ key: 'latest', label: '最新发布' }, { key: 'likes', label: '点赞榜' }]
 const { teamId, sort, items, total, loading, error, pendingLikes, more, like, dislike } = state
 const teams = ref<Array<SquadResponse['team']>>([])
 const returnUrl = computed(() => buildLineupListUrl(teamId.value, sort.value))

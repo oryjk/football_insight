@@ -1,9 +1,7 @@
 <template>
   <view class="account-info-stack">
-    <view class="panel info-panel">
-      <view class="info-panel__header">
-        <text class="info-panel__title">账户信息</text>
-      </view>
+    <FiPanel>
+      <FiSectionHeading title="账户信息" />
 
       <view class="account-info-list">
         <view v-for="item in items" :key="item.key" class="account-info-item">
@@ -17,9 +15,9 @@
           <text class="account-info-item__value">去绑定 ›</text>
         </view>
       </view>
-    </view>
+    </FiPanel>
 
-    <view class="panel student-entry-panel" hover-class="student-entry-panel--pressed" @tap="emit('open-student')">
+    <view class="student-entry-panel" hover-class="student-entry-panel--pressed" @tap="emit('open-student')">
       <view class="student-entry-panel__body">
         <text class="student-entry-panel__title">学员功能</text>
         <text class="student-entry-panel__value">服务购买、购买记录与提醒邮箱</text>
@@ -30,6 +28,8 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
+import FiPanel from '../../../components/FiPanel.vue'
 import chevronIcon from '../../../static/rankings/chevron-right.svg'
 import type { UserAccountInfoItem } from '../helpers'
 
@@ -52,25 +52,15 @@ const emit = defineEmits<{
   gap: var(--fi-space-card-gap);
 }
 
-.hero-card, .panel {
-  position: relative;
-  z-index: 1;
-  background: var(--fi-color-surface-frosted);
-  border-radius: var(--fi-component-panel-radius);
-  padding: var(--fi-space-20);
-  border: var(--fi-border-card);
-  box-shadow: var(--fi-shadow-card);
-  backdrop-filter: blur(18rpx);
-  -webkit-backdrop-filter: blur(18rpx);
-}
-
 .student-entry-panel {
+  border-radius: var(--fi-component-panel-radius);
+  padding: var(--fi-component-panel-padding);
+  box-shadow: var(--fi-component-panel-shadow);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--fi-space-18);
-  border-color: var(--fi-color-border-card);
-  background: var(--fi-color-surface-panel);
+  background: var(--fi-component-panel-bg);
 }
 
 .student-entry-panel--pressed {
@@ -101,32 +91,6 @@ const emit = defineEmits<{
   flex-shrink: 0;
   width: var(--fi-space-36);
   height: var(--fi-space-36);
-}
-
-.info-panel,
-.privilege-panel,
-.upgrade-panel {
-  padding: var(--fi-space-22);
-  border-radius: var(--fi-radius-xs);
-}
-
-.info-panel,
-.privilege-panel {
-  border-color: var(--fi-color-border-card);
-  background: var(--fi-color-surface-panel);
-}
-
-.info-panel {
-  animation: fi-fade-in-up 520ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
-}
-
-.info-panel__title,
-.privilege-panel__title,
-.upgrade-panel__title {
-  color: var(--fi-color-text-primary);
-  font-size: var(--fi-font-30);
-  font-weight: var(--fi-weight-extrabold);
-  line-height: var(--fi-leading-none);
 }
 
 .account-info-list {

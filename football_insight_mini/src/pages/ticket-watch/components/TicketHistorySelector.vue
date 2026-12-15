@@ -1,12 +1,10 @@
 <template>
   <view class="panel">
-    <view class="section-heading section-heading--compact">
-      <view>
-        <text class="section-kicker">History Matches</text>
-        <text class="section-title">选择一场历史比赛</text>
-      </view>
-      <text class="meta-pill">{{ matches.length }} 场</text>
-    </view>
+    <FiSectionHeading kicker="History Matches" title="选择一场历史比赛" align="center">
+      <template #meta>
+        <text class="meta-pill">{{ matches.length }} 场</text>
+      </template>
+    </FiSectionHeading>
 
     <scroll-view
       scroll-x
@@ -37,6 +35,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import type { TicketWatchMatchSummary } from '../../../types/ticketWatch'
 
 import { getCurrentInstance, nextTick, ref, watch, onMounted } from 'vue'

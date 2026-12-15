@@ -170,11 +170,13 @@ function candidateAction(candidate: SeatSwapCandidate): ReturnType<typeof resolv
 }
 
 .pool-head__title {
+  transform: var(--fi-component-sport-tilt);
+  background: var(--fi-component-title-mark);
   min-width: 0;
   overflow: hidden;
   color: var(--fi-color-text-strong);
   font-size: var(--fi-font-30);
-  font-weight: var(--fi-weight-extrabold);
+  font-weight: var(--fi-weight-black);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -202,7 +204,7 @@ function candidateAction(candidate: SeatSwapCandidate): ReturnType<typeof resolv
 }
 
 .filter-meta__clear--pressed {
-  opacity: var(--fi-primitive-opacity-pressed);
+  opacity: var(--fi-opacity-pressed);
 }
 
 .group-row {

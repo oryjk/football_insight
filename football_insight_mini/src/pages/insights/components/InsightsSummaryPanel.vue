@@ -3,7 +3,6 @@
     <view class="summary-panel__header">
       <text class="summary-panel__name">{{ insight.team_name }}</text>
       <text class="summary-panel__rank">第 {{ insight.rank_no }} 名</text>
-
     </view>
 
     <view class="summary-panel__grid">
@@ -23,14 +22,19 @@
 import type { TeamInsight } from '../../../types/insight'
 
 defineProps<{ insight: TeamInsight }>()
-
 </script>
 
 <style scoped lang="css">
-.summary-panel { min-width: 0; animation: insights-summary-fade 260ms ease both; }
+.summary-panel { min-width: 0;
+  padding: var(--fi-space-24);
+  border-radius: var(--fi-component-panel-radius);
+  background: var(--fi-gradient-arena);
+  animation: insights-summary-fade 260ms ease both;
+}
 .summary-panel__header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--fi-space-10);
   min-width: 0;
 }
@@ -39,17 +43,20 @@ defineProps<{ insight: TeamInsight }>()
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--fi-color-text-strong);
+  color: var(--fi-color-on-night);
+  transform: var(--fi-component-sport-tilt);
   font-size: var(--fi-font-36);
   line-height: var(--fi-leading-snug);
-  font-weight: var(--fi-weight-extrabold);
+  font-weight: var(--fi-weight-black);
 }
 .summary-panel__rank {
   flex-shrink: 0;
   padding: var(--fi-space-8) var(--fi-space-12);
-  border-radius: var(--fi-radius-round);
-  background: var(--fi-color-page);
-  color: var(--fi-color-text-secondary);
+  border-radius: var(--fi-radius-xs);
+  transform: var(--fi-component-sport-tilt);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
+  font-weight: var(--fi-weight-black);
   font-size: var(--fi-font-22);
   line-height: var(--fi-leading-none);
   white-space: nowrap;
@@ -61,19 +68,21 @@ defineProps<{ insight: TeamInsight }>()
   gap: var(--fi-space-12);
 }
 .briefing-card {
-  animation: none;
-  display: grid;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--fi-space-20);
   padding: var(--fi-space-18) var(--fi-space-20);
   border-radius: var(--fi-radius-xs);
-  background: var(--fi-color-page);
+  background: var(--fi-color-light-glass);
 }
-.briefing-card__label { color: var(--fi-color-text-muted); font-size: var(--fi-font-24); line-height: var(--fi-leading-normal); }
+.briefing-card__label { color: var(--fi-color-night-muted); font-size: var(--fi-font-24); line-height: var(--fi-leading-normal); }
 .summary-value {
   display: inline-block;
-  color: var(--fi-color-text-strong);
-  font-size: var(--fi-font-60);
-  font-weight: var(--fi-weight-extrabold);
+  color: var(--fi-color-on-night);
+  transform: var(--fi-component-sport-tilt);
+  font-size: var(--fi-font-48);
+  font-weight: var(--fi-weight-black);
   line-height: var(--fi-leading-insights-value);
 }
 @keyframes insights-summary-fade {

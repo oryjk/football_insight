@@ -1,13 +1,11 @@
 <template>
 <view class="schedule-dialog" @click.self="emit('close')">
   <view class="schedule-dialog__sheet">
-    <view class="section-heading section-heading--compact">
-      <view>
-        <text class="section-kicker">Round Fixtures</text>
-        <text class="section-title">第 {{ roundNumber }} 轮对阵</text>
-      </view>
-      <button class="schedule-dialog__close" @click="emit('close')">关闭</button>
-    </view>
+    <FiSectionHeading kicker="Round Fixtures" :title="`第 ${roundNumber} 轮对阵`" align="center">
+      <template #meta>
+        <button class="schedule-dialog__close" @click="emit('close')">关闭</button>
+      </template>
+    </FiSectionHeading>
     <FiLoading v-if="loading" title="整轮对阵加载中" caption="这轮比赛马上整理好。" />
     <view v-else-if="errorMessage" class="state-card state-card--error"><text>{{ errorMessage }}</text></view>
     <view v-else class="match-stack">
@@ -21,6 +19,7 @@
 </template>
 
 <script setup lang="ts">
+import FiSectionHeading from '../../../components/FiSectionHeading.vue'
 import type { MatchCard } from '../../../types/insight'
 import FiBackIntercept from '../../../components/FiBackIntercept.vue'
 import FiLoading from '../../../components/FiLoading.vue'

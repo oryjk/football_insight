@@ -137,18 +137,21 @@
         <button
           v-if="selectionStep === 'select_current'"
           class="btn-primary"
+          :class="{ 'btn-primary--disabled': !canConfirmCurrentSelection }"
           :disabled="!canConfirmCurrentSelection"
           @tap="confirmCurrentSelection"
         >下一步 →</button>
         <button
           v-else-if="selectionStep === 'select_desired'"
           class="btn-primary"
+          :class="{ 'btn-primary--disabled': !canConfirmDesiredSelection }"
           :disabled="!canConfirmDesiredSelection"
           @tap="confirmDesiredSelection"
         >下一步 →</button>
         <button
           v-else
           class="btn-primary"
+          :class="{ 'btn-primary--disabled': submitting }"
           :disabled="submitting"
           @tap="submit"
         >{{ submitting ? '提交中...' : (presetCandidate ? '确认换座' : (myRequest ? '更新发布' : '发布换座')) }}</button>
@@ -262,9 +265,10 @@ function handleVisibleChange(value: boolean): void {
 }
 
 .steps__item--active {
-  background: var(--fi-primitive-ink);
-  color: var(--fi-primitive-white);
-  border-color: var(--fi-primitive-ink);
+  font-weight: var(--fi-weight-extrabold);
+  background: var(--fi-color-night);
+  color: var(--fi-color-lime);
+  border-color: var(--fi-color-night);
 }
 
 .selected-tags {
@@ -288,7 +292,7 @@ function handleVisibleChange(value: boolean): void {
 .tag--region {
   border-radius: var(--fi-radius-xs);
   border-color: transparent;
-  color: var(--fi-primitive-white);
+  color: var(--fi-color-surface);
   font-weight: var(--fi-weight-black);
   box-shadow: 0 8rpx 18rpx rgba(18, 25, 20, 0.18);
 }
@@ -307,7 +311,7 @@ function handleVisibleChange(value: boolean): void {
 .tag--empty {
   background: var(--fi-color-seat-current-bg);
   color: var(--fi-color-seat-current);
-  border-color: rgba(var(--fi-primitive-red-rgb), 0.42);
+  border-color: var(--fi-color-seat-current);
   border-style: dashed;
 }
 
@@ -391,7 +395,7 @@ function handleVisibleChange(value: boolean): void {
 }
 
 .input-box--error {
-  border-color: var(--fi-color-primary-deep);
+  border-color: var(--fi-color-danger);
 }
 
 .desired-rows {
@@ -432,7 +436,7 @@ function handleVisibleChange(value: boolean): void {
 .field-error {
   display: block;
   margin-top: var(--fi-space-12);
-  color: var(--fi-color-primary-deep);
+  color: var(--fi-color-danger);
   font-size: var(--fi-font-22);
 }
 
@@ -440,15 +444,16 @@ function handleVisibleChange(value: boolean): void {
   flex: 1;
   padding: var(--fi-space-20);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-component-btn-bg);
-  color: var(--fi-primitive-white);
+  background: var(--fi-color-lime);
+  color: var(--fi-color-night);
   font-size: var(--fi-font-28);
-  font-weight: var(--fi-weight-bold);
+  font-weight: var(--fi-weight-extrabold);
   box-shadow: var(--fi-shadow-soft);
 }
 
-.btn-primary[disabled] {
-  background: var(--fi-color-text-caption);
+.btn-primary--disabled {
+  color: var(--fi-color-text-secondary);
+  background: var(--fi-color-divider);
   box-shadow: none;
 }
 
@@ -460,7 +465,7 @@ function handleVisibleChange(value: boolean): void {
   flex-shrink: 0;
   padding: var(--fi-space-20) var(--fi-space-28);
   border-radius: var(--fi-radius-round);
-  background: var(--fi-primitive-white);
+  background: var(--fi-color-surface);
   border: var(--fi-border-width) solid var(--fi-color-border-chip);
   color: var(--fi-color-text-secondary);
   font-size: var(--fi-font-26);

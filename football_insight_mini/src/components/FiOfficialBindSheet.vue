@@ -13,7 +13,7 @@
       <view v-if="code" class="official-bind__code-card">
         <text class="official-bind__code">{{ code }}</text>
         <text class="official-bind__caption">{{ remainingSeconds > 0 ? `剩余 ${countdown}` : '绑定码已过期，请重新获取' }}</text>
-        <button class="official-bind__copy" :disabled="remainingSeconds <= 0 || loading" @tap="emit('copy')">复制绑定指令</button>
+        <button class="official-bind__copy" :class="{ 'official-bind__inactive': remainingSeconds <= 0 || loading }" :disabled="remainingSeconds <= 0 || loading" @tap="emit('copy')">复制绑定指令</button>
       </view>
       <view v-if="code && remainingSeconds > 0" class="official-bind__steps">
         <text>1. 复制绑定指令，打开「<text class="official-bind__account-link" @tap="emit('open-official')">最灵活的胖纸</text>」公众号。</text>
@@ -25,7 +25,7 @@
       <text class="official-bind__warning">非付费会员请保持关注公众号，取关后会员权益会暂停。</text>
     </view>
     <template #footer>
-      <button class="official-bind__action" :disabled="loading" @tap="emit('get-code')">
+      <button class="official-bind__action" :class="{ 'official-bind__inactive': loading }" :disabled="loading" @tap="emit('get-code')">
         {{ loading ? '获取中…' : code ? '重新获取' : '获取绑定码' }}
       </button>
     </template>
@@ -134,8 +134,7 @@ const countdown = computed(() => formatOfficialWechatBindCountdown(props.remaini
   border: none;
 }
 
-.official-bind__copy[disabled],
-.official-bind__action[disabled] {
+.official-bind__inactive {
   background: var(--fi-color-page);
   color: var(--fi-color-text-muted);
 }

@@ -10,7 +10,7 @@
         <template v-for="block in visibleBlocks" :key="block.key">
           <FiLayoutBlock v-if="block.key === 'header'" :background-image-url="block.background_image_url">
             <view class="transfer-content">
-              <text class="transfer-title">{{ view.team.team_name }}球迷希望 {{ view.card.player.name }} {{ transferStance(view.card) }}</text>
+              <FiSectionHeading :title="`${view.team.team_name}球迷希望 ${view.card.player.name} ${transferStance(view.card)}`" />
               <text class="transfer-caption">{{ view.window.name }} · {{ TRANSFER_BOARD_LABELS[view.card.intent] }}{{ view.card.rank ? `第 ${view.card.rank} 名` : '' }}{{ view.window.open ? ' · 你同意吗？' : ' · 本期已结束' }}</text>
             </view>
           </FiLayoutBlock>
@@ -39,6 +39,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { onLoad, onShareAppMessage, onShow } from '@dcloudio/uni-app'
+import FiSectionHeading from '../../components/FiSectionHeading.vue'
 import FiLayoutBlock from '../../components/FiLayoutBlock.vue'
 import FiPageBackdrop from '../../components/FiPageBackdrop.vue'
 import FiSecondaryNav from '../../components/FiSecondaryNav.vue'

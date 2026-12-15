@@ -131,13 +131,13 @@ function handleSelect(user: H5TestLoginUser): void {
   border: 1rpx solid rgba(232, 226, 208, 0.98);
   background: rgba(255, 255, 255, 0.9);
   color: #17181c;
-  font-size: 25rpx;
+  font-size: var(--fi-font-26);
   line-height: 64rpx;
 }
 
 .h5-test-login-panel__search-placeholder {
   color: #969ca8;
-  font-size: 25rpx;
+  font-size: var(--fi-font-26);
 }
 
 .h5-test-login-panel__list {
@@ -162,7 +162,7 @@ function handleSelect(user: H5TestLoginUser): void {
   gap: var(--fi-space-14);
   padding: var(--fi-space-18);
   box-sizing: border-box;
-  border-radius: 22rpx;
+  border-radius: var(--fi-radius-md);
   border: 1rpx solid rgba(232, 226, 208, 0.98);
   background: rgba(255, 255, 255, 0.82);
 }
@@ -185,7 +185,7 @@ function handleSelect(user: H5TestLoginUser): void {
 
 .h5-test-login-panel__item-name {
   color: #17181c;
-  font-size: 25rpx;
+  font-size: var(--fi-font-26);
   font-weight: 800;
   line-height: 1.15;
   word-break: break-word;

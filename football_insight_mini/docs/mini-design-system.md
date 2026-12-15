@@ -1,6 +1,6 @@
 # football_insight_mini 设计系统（mini-design-system）
 
-本文档是足球小程序 H5 / mp-weixin 两端的**现行视觉规范**。视觉身份由本项目决定：红（`#dc2626`）主色、墨色文字、浅色画布、卡片式信息层级。与报名系统的对齐仅限工程方法（三层 token 组织、组件契约、布局责任划分），**不引入其主题皮肤，不把足球改成其他风格**。结构约定见 [`mini-architecture.md`](./mini-architecture.md)。
+小程序与其 H5 构建共用深蓝球场、荧光绿强调、白底内容区的竞技主题。主操作使用深绿或亮绿底深色字，风险提示、赛果和位置徽章保留独立语义色。结构约定见 [mini-architecture.md](./mini-architecture.md)。
 
 `src/styles/fi-tokens.css` 是 token 的唯一事实源（由 `App.vue` 全局导入，兼容 `uni.css` 旧变量）；本文件解释组织规则与组件契约，具体取值以 token 文件为准。
 
@@ -102,12 +102,12 @@ component（--fi-component-*）   组件级复合契约（卡片、kicker/标题
 - 宿主是一个纵向 flex 卡片（`gap`/`padding`/圆角/磨砂白底/浮起阴影），宽度由父级 wrapper 决定；长 title/caption 自然换行，组件不做截断。
 - 样式全部来自 component token：`--fi-component-loading-*`（bg/radius/shadow/gap/padding/title-*/caption-*），取值提取自组件原实现，token 化前后视觉不变。
 
-### 首页话题入口
+### 首页与竞技主题
 
-- `HomeDailyTopicCard` 使用 `--fi-component-topic-hero-*` 契约：深色红晕渐变、大圆角、红色类别标签、白色标题和浅灰摘要；热度、阅读与收听在同一 footer 行中。继续保留下一张卡片的露出、滑动与圆点导航。
-- 文章标签包含成都蓉城稳定 ID 时，卡片右侧展示现有队徽的放大半透明水印，顺时针倾斜 12°；尺寸和透明度归入 `--fi-component-topic-crest-*`。`FiTopicCrest` 由首页与全部话题列表共用：保持浅色列表布局，`history` 变体使用更淡的透明度。图片加载失败隐藏，装饰层不拦截点击。
-- `FiTopicHeat`、`FiTopicReadEntry`、`FiTopicAudioEntry` 提供可选 `variant="hero"`，默认 `default` 保持列表/详情页现有外观；各组件自行持有样式，不依赖父级 scoped 穿透。首页阅读与收听均为纯图标：文档、播放/暂停及准备/加载中的省略点；两个按钮共用 action-width/height token（72rpx × 52rpx），使用块级 flex 避免图标基线引发上下偏移。保留按钮无障碍名称和未就绪禁用，状态变化不挤压相邻热度条。
-- 热度读数仍为原计数及既有万/亿格式；装饰条只表示强弱，0–100 填充、超过 100 填满，不作为百分比或榜单指标。
+- 导航复用 FiWordmark，分区用 FiSectionHeading，分段切换用 FiSegmented。背景与强调色取自 `--fi-gradient-arena`、`--fi-gradient-sprint`，标题斜切角度由 `--fi-component-sport-tilt` 控制。
+- HomeSupportPanel 按赛程显示对阵或收官报告。白色信息区从球场下沿开始，每日电报支持滑动切换和语音，身价榜入口使用无边框渐变。
+- 首页和洞察共享 FiFanTools，阵容与身价榜共享 FiPositionBadge 和 FiPlayerValueDetails。弹层复用 FiBottomSheet。
+- Vue 样式的字号、内边距、间距和圆角依赖设计变量。全局审计禁止直接引用原始变量及使用 disabled 属性选择器。
 
 ### FiBottomSheet（新增均为向后兼容的可选 prop）
 

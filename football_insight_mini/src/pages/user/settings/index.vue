@@ -216,7 +216,7 @@ loadStatus()
   padding: var(--fi-space-24);
   border-radius: var(--fi-radius-md);
   border: 2rpx solid rgba(232, 233, 238, 0.95);
-  background: var(--fi-primitive-white);
+  background: var(--fi-color-surface);
   display: grid;
   gap: var(--fi-space-10);
 }
@@ -268,17 +268,17 @@ loadStatus()
   justify-content: center;
   padding: var(--fi-space-20) var(--fi-space-24);
   border-radius: var(--fi-radius-round);
-  border: 2rpx solid rgba(232, 233, 238, 0.95);
+  border: var(--fi-border-width) solid var(--fi-color-divider);
   background: var(--fi-color-page);
   color: var(--fi-color-text-secondary);
   font-size: var(--fi-font-26);
-  font-weight: 700;
+  font-weight: var(--fi-weight-bold);
   line-height: 1;
 }
 
 .settings-option--active {
-  border-color: rgba(var(--fi-primitive-red-rgb), 0.4);
-  background: rgba(var(--fi-primitive-red-rgb), 0.08);
-  color: var(--fi-color-primary);
+  border-color: var(--fi-color-night);
+  background: var(--fi-color-night);
+  color: var(--fi-color-lime);
 }
 </style>

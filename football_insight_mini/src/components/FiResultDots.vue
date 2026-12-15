@@ -127,7 +127,7 @@ const summary = computed(
 }
 .result-dots__dot--selected {
   box-shadow:
-    0 0 0 3rpx var(--fi-primitive-white),
+    0 0 0 3rpx var(--fi-color-surface),
     0 0 0 7rpx var(--result-dot-color);
 }
 .result-dots__latest {

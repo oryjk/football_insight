@@ -15,7 +15,7 @@
         <template v-for="block in visibleBlocks" :key="block.key">
           <FiLayoutBlock v-if="block.key === 'summary_panel'" :background-image-url="block.background_image_url">
             <view class="community-panel">
-              <text class="community-title">{{ detail.team.team_name }} · {{ detail.formation }}</text>
+              <FiSectionHeading :title="`${detail.team.team_name} · ${detail.formation}`" />
               <view class="community-row">
                 <image v-if="detail.author.avatar_url" :src="detail.author.avatar_url" class="author-avatar" mode="aspectFill" />
                 <text class="community-caption">{{ detail.author.display_name }}心中的最佳阵容</text>
@@ -51,6 +51,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { onLoad, onShareAppMessage, onShow } from '@dcloudio/uni-app'
+import FiSectionHeading from '../../components/FiSectionHeading.vue'
 import FiLayoutBlock from '../../components/FiLayoutBlock.vue'
 import FiPageBackdrop from '../../components/FiPageBackdrop.vue'
 import FiSecondaryNav from '../../components/FiSecondaryNav.vue'

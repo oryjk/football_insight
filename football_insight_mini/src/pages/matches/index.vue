@@ -4,20 +4,6 @@
     <view class="page-bg-fade"></view>
     <scroll-view scroll-y class="page-scroll">
       <view class="page">
-      <view class="hero-card">
-        <view class="hero-card__top">
-          <view>
-            <text class="eyebrow">Matches</text>
-            <text class="hero-card__title">先看赛季进度，再看下一场对阵</text>
-          </view>
-          <text class="meta-note meta-note--hero">赛程 / 赛果</text>
-        </view>
-
-        <text class="hero-card__summary">
-          顶部先给你当前赛季打到哪里了，再把这一轮还没踢的比赛和下一轮赛程放到前面。下面仍然保留最近完赛结果，方便继续复盘。
-        </text>
-      </view>
-
       <FiLoading v-if="loading" title="赛季进度加载中" caption="轮次和即将到来的比赛正在整理。" />
       <view v-else-if="errorMessage" class="state-card state-card--error"><text>{{ errorMessage }}</text>
 
@@ -104,14 +90,4 @@ onShareAppMessage(() => ({
   pointer-events: none;
   z-index: 0;
 }
-
-.hero-card {
-  position: relative; z-index: 1; background: var(--fi-color-ticket-recent-reflux-bucket-lock-body-background-2); border-radius: var(--fi-component-panel-radius);
-  padding: var(--fi-space-20); border: var(--fi-component-matches-match-card-border); box-shadow: var(--fi-shadow-card);
-  backdrop-filter: blur(var(--fi-space-18)); -webkit-backdrop-filter: blur(var(--fi-space-18));
-}
-.hero-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--fi-space-12); }
-.hero-card__title { display: block; margin-top: var(--fi-space-10); color: var(--fi-color-tech-stat-row-label-color); font-size: var(--fi-font-48); line-height: var(--fi-leading-ticket-1-08); font-weight: var(--fi-weight-extrabold); }
-.hero-card__summary { display: block; margin-top: var(--fi-space-18); color: var(--fi-color-ticket-tracked-interest-item-meta-color); font-size: var(--fi-font-28); line-height: var(--fi-leading-relaxed); }
-
 </style>
