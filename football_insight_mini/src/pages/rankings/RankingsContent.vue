@@ -31,7 +31,6 @@
               v-model:active-category-slug="activeCategorySlug"
               :rankings="rankings"
               :value-request="valueRequest"
-              :focus-request="focusRequest"
               @open-team="openRankingTeamSheet"
               @open-player="openRankingPlayerSheet"
               @select-match="showGoalMatchDetail"
@@ -41,7 +40,6 @@
                 :value-request="valueRequest"
                 :teams="standingsTables[0]?.entries ?? []"
                 @lock="emit('value-lock', $event)"
-                @focus="focusRequest++"
               />
             </RankingsSurfacePanel>
           </FiLayoutBlock>
@@ -144,7 +142,6 @@ const emit = defineEmits<{
   (event: 'page-scroll-lock-change', locked: boolean): void
 }>()
 const scope = ref<'team' | 'player'>('team')
-const focusRequest = ref(0)
 const standingsRankingMode = ref<StandingsRankingMode>('with_penalty')
 const loading = ref(true)
 const errorMessage = ref('')

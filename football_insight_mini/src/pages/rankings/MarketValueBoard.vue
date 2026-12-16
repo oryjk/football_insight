@@ -1,7 +1,7 @@
 <template>
   <view class="values">
     <view class="heading" @tap="open('rules')">
-      <text class="title">中超球员身价榜</text><text class="info">i</text>
+      <text class="title">{{ clubId ? teamLabel + '身价榜' : '中超球员身价榜' }}</text><text class="info">i</text>
       <text class="muted end">德转{{ latest ? ' · ' + latest.slice(5).replace('-', '/') + ' 同步' : '' }}</text>
     </view>
     <view v-if="loading && !players.length" class="notice loading">正在加载身价榜…</view>
@@ -12,8 +12,8 @@
       <button class="quiz-entry" @tap="openQuiz">谁的身价更高？　来挑战 ›</button>
       <view class="filters">
         <view v-for="g in groups" :key="g" class="chip" :class="{ active: filters.group === g }" @tap="apply({ group: g })">{{ g }}</view>
-        <view class="chip picker end" :class="{ active: !!filters.teamId }" @tap="open('team')">{{ teamLabel }}<text class="caret" /></view>
-        <view class="chip picker" :class="{ active: !!filters.position }" @tap="open('position')">
+        <view v-if="!clubId" class="chip picker end" :class="{ active: !!filters.teamId }" @tap="open('team')">{{ teamLabel }}<text class="caret" /></view>
+        <view class="chip picker" :class="{ active: !!filters.position, end: !!clubId }" @tap="open('position')">
           <PositionBadge v-if="filters.position" :position="filters.position" /><text v-else>位置</text><text class="caret" />
         </view>
       </view>
@@ -67,9 +67,10 @@
           <PositionBadge :position="pos" /><text v-if="filters.position === pos">✓</text>
         </view>
       </view>
-      <FiPlayerValueDetails v-else-if="selected" :player="selected" :players="players">
-        <view class="primary" @tap="showClub">查看{{ selected.team_name }}身价榜</view>
-      </FiPlayerValueDetails>
+      <view v-else-if="selected">
+        <FiPlayerValueDetails :player="selected" :players="players" />
+        <button v-if="!clubId" class="primary" @tap.stop="showClub">查看{{ selected.team_name }}身价榜</button>
+      </view>
     </FiBottomSheet>
   </view>
 </template>
@@ -89,15 +90,17 @@ import arrow from '../../static/rankings/chevron-right.svg'
 import stadium from '../../static/rankings/value-stadium.svg'
 import crown from '../../static/rankings/value-crown.svg'
 
-const props = defineProps<{ teams: StandingsTableEntry[]; valueRequest?: number }>()
-const emit = defineEmits<{ (event: 'lock', locked: boolean): void; (event: 'focus'): void }>()
+const props = defineProps<{ teams: StandingsTableEntry[]; valueRequest?: number; clubId?: number }>()
+const emit = defineEmits<{ (event: 'lock', locked: boolean): void }>()
 const players = shallowRef<PlayerValue[]>([])
 const loading = ref(true)
 const failed = ref(false)
 const batch = 30
 const limit = ref(batch)
-const filters = ref(defaultFilters())
-const filtered = computed(() => filters.value.group !== '全部' || !!filters.value.teamId || !!filters.value.position)
+const choices = ref(defaultFilters())
+// 球队页的范围来自路由，重置筛选也只恢复本队全部球员。
+const filters = computed(() => props.clubId ? { ...choices.value, teamId: props.clubId } : choices.value)
+const filtered = computed(() => choices.value.group !== '全部' || !!choices.value.teamId || !!choices.value.position)
 function openQuiz() {
   uni.navigateTo({ url: '/pages/value-challenge/index' + (filters.value.teamId ? '?team=' + filters.value.teamId : '') })
 }
@@ -147,15 +150,19 @@ function selectPlayer(player: PlayerValue) {
 }
 
 function apply(change: Partial<ValueFilters>) {
-  filters.value = { ...filters.value, ...change }
+  choices.value = { ...choices.value, ...change }
   limit.value = batch
   close()
 }
 
 function showClub() {
-  if (!selected.value) return
-  apply({ ...defaultFilters(), teamId: selected.value.team_id })
-  emit('focus')
+  if (!visible.value || !selected.value || props.clubId) return
+  const teamId = selected.value.team_id
+  close()
+  uni.navigateTo({
+    url: '/pages/rankings/club-values?team=' + teamId,
+    fail: () => uni.showToast({ title: '打开球队身价榜失败，请重试', icon: 'none' }),
+  })
 }
 
 onMounted(load)
@@ -217,6 +224,6 @@ onHide(close)
 .choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--fi-space-14); }
 .option { height: var(--fi-space-84); gap: var(--fi-space-10); font-size: var(--fi-font-28); }
 .crest { width: var(--fi-space-40); height: var(--fi-space-40); }
-.primary { text-align: center; background: var(--fi-gradient-arena); color: var(--fi-color-lime); font-size: var(--fi-font-28); border-radius: var(--fi-radius-sm); padding: var(--fi-space-24); }
+.primary { margin-top: var(--fi-space-24); text-align: center; background: var(--fi-gradient-arena); color: var(--fi-color-lime); font-size: var(--fi-font-28); line-height: var(--fi-leading-normal); border-radius: var(--fi-radius-sm); padding: var(--fi-space-24); }
 .pressed { opacity: .72; }
 </style>

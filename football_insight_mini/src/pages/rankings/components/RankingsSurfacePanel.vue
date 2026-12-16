@@ -73,7 +73,6 @@ const props = defineProps<{
   standingsRankingMode: StandingsRankingMode
   activeCategorySlug: string
   valueRequest?: number
-  focusRequest?: number
 }>()
 
 const emit = defineEmits<{
@@ -129,7 +128,6 @@ async function focusValues() {
 }
 onMounted(() => { if (props.valueRequest && props.activeCategorySlug === VALUE_SLUG) void focusValues() })
 watch(() => props.valueRequest, request => { if (request) void focusValues() })
-watch(() => props.focusRequest, () => { void focusValues() })
 const effectiveSlug = computed(() => {
   const options = categoryOptions.value
   const selected = selectedSlugs[props.scope]
