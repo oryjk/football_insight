@@ -22,7 +22,7 @@
         />
         <view class="feed" :class="{ overlap:heroBlock, translucent:pageBackgroundImageUrl }">
           <!-- #ifdef MP-WEIXIN -->
-          <HomeGameEntry />
+          <HomeGameEntry @enter="openLongquanGame" />
           <!-- #endif -->
           <view v-if="errorMessage" class="error" @tap="loadPage">{{ errorMessage }} · 点击重试</view>
           <HomeValueEntry :team-id="fanEntriesTeam.teamId" v-if="!isBlockVisible('daily_topics')" :players="leaders" @open="openPlayerValues" />
@@ -115,6 +115,8 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { onHide, onShareAppMessage, onShareTimeline, onShow } from '@dcloudio/uni-app'
 // #ifdef MP-WEIXIN
 import HomeGameEntry from './components/HomeGameEntry.vue'
+import { createWebViewCode } from '../../api/auth'
+import { getAccessToken } from '../../utils/authStorage'
 // #endif
 import HomeValueEntry from './components/HomeValueEntry.vue'
 import { getPlayerValues } from '../../api/playerValues'
@@ -182,6 +184,28 @@ import FiPlayerGoalsTable from '../../components/FiPlayerGoalsTable.vue'
 import FiStandingsTable from '../../components/FiStandingsTable.vue'
 
 const { navigationPageStyle } = useNavigationLayout()
+
+// #ifdef MP-WEIXIN
+let openingLongquan = false
+async function openLongquanGame() {
+  if (openingLongquan) return
+  openingLongquan = true
+  try {
+    let query = 'guest=1'
+    if (getAccessToken()) {
+      try {
+        const { code } = await createWebViewCode()
+        if (code) query = `ticket=${encodeURIComponent(code)}`
+      } catch {
+        // 签发失败仍允许游客态进入
+      }
+    }
+    uni.navigateTo({ url: `/pages/webview/longquan?${query}` })
+  } finally {
+    openingLongquan = false
+  }
+}
+// #endif
 
 let homeLoadRevision = 0
 const sheet = ref<'report'|'squad'|'player'|null>(null)

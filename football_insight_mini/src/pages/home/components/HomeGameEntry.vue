@@ -1,10 +1,14 @@
 <template>
-  <navigator class="game-entry" url="/pages/webview/longquan" hover-class="game-pressed">
+  <view class="game-entry" hover-class="game-pressed" @tap="emit('enter')">
     <text>龙泉在线</text>
     <text class="game-hint">横屏联机</text>
     <text>开始游戏 ›</text>
-  </navigator>
+  </view>
 </template>
+
+<script setup lang="ts">
+const emit = defineEmits<{ enter: [] }>()
+</script>
 
 <style scoped>
 .game-entry {

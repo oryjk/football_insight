@@ -4,8 +4,7 @@
     <text>龙泉在线加载失败，请检查网络连接</text>
     <button @tap="loadTarget">重新加载</button>
   </view>
-  <view v-else-if="!targetUrl" class="retry">正在进入龙泉在线…</view>
-  <web-view v-else :src="targetUrl" @error="failed = true" />
+  <web-view v-if="targetUrl && !failed" :src="targetUrl" @error="failed = true" />
   <!-- #endif -->
 </template>
 
@@ -14,7 +13,7 @@ import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { createWebViewCode } from '../../api/auth'
 import { getAccessToken } from '../../utils/authStorage'
-import { resolveLongquanUrl } from './longquanHelpers'
+import { buildLongquanUrl, resolveLongquanUrl } from './longquanHelpers'
 
 const gameUrl = import.meta.env.DEV ? 'http://172.16.60.233:8787/' : 'https://match.oryjk.cn/gta-lq/'
 const failed = ref(false)
@@ -24,7 +23,24 @@ async function loadTarget() {
   targetUrl.value = ''
   targetUrl.value = await resolveLongquanUrl(gameUrl, Boolean(getAccessToken()), createWebViewCode)
 }
-onLoad(() => { void loadTarget() })
+onLoad((query) => {
+  const rawTicket = typeof query?.ticket === 'string' ? query.ticket : ''
+  if (rawTicket) {
+    let ticket = rawTicket
+    try {
+      ticket = decodeURIComponent(rawTicket)
+    } catch {
+      // keep raw ticket
+    }
+    targetUrl.value = buildLongquanUrl(gameUrl, ticket)
+    return
+  }
+  if (query?.guest === '1') {
+    targetUrl.value = buildLongquanUrl(gameUrl)
+    return
+  }
+  void loadTarget()
+})
 </script>
 
 <style scoped>
