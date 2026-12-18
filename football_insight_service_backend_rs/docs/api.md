@@ -192,3 +192,11 @@ The migration only adds catalog/snapshot fields, backfills new catalog metadata 
 仅在现有 webhook 签名/加密校验成功后处理文本：去空白并忽略大小写，`绑定ABC234`、`绑定 abc234` 均可。缺码给格式提示；错误、过期、已用或非 active 一律回复同一失败文案。按公众号身份限制十分钟内五次失败（包含在途预约），第六次停止校验。码消耗与账号绑定在同一事务完成；相同 openid 仍消耗码并回复已绑定，换微信号可覆盖，同一 openid 可关联多个账号。
 
 每条绑定指令仅记录 `wechat_bind decision=success|already_bound|invalid|rate_limited|missing_code|error`，不记录码、openid、user_id。所有定稿回复及下一场未识别提示见设计第 4.6–4.7 节，保留产品介绍。绑定不授予会员或单场解锁；下一场仍使用既有 fail-closed 门控。绑定后关注状态参与会员权益计算，取关会暂停权益；无主动消息推送。
+
+
+## 龙泉在线一次性换票
+
+- `POST /api/v1/auth/webview-codes`：Bearer 登录，成功返回裸 JSON `{ "code": "<64位小写hex>", "expires_at": "<RFC3339>" }`；未登录/无效用户为 401，存储满或随机源不可用为 503。
+- `POST /api/v1/auth/webview-codes/exchange`：公开，JSON `{ "code": "<64位小写hex>" }`，成功仅返回 `{ "user_id": "<uuid>" }`。缺失、格式不对、不存在、过期、重复消费统一 401。
+- 票据 TTL 60 秒，仅在当前后端进程内保存 SHA-256 哈希、用户 ID、过期时间；原子消费后删除，签发和兑换清理过期项，上限 10,000 条。重启失效，多实例时签发/兑换需落到同一实例。响应禁止缓存，无数据库表或迁移。
+- 小程序仅传 `?app=football&ticket=<code>`；游客或签发失败传 `?app=football`，不传业务 JWT。web-view 加载失败重试会重新取票。

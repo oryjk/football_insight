@@ -6,3 +6,5 @@ pub mod official_bind;
 pub mod registration;
 pub mod user;
 pub mod wechat;
+
+pub mod webview_code;

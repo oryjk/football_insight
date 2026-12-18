@@ -519,7 +519,7 @@ fn localize_auth_error_message(message: &str) -> Option<String> {
     None
 }
 
-fn extract_bearer_token(headers: &HeaderMap) -> Option<&str> {
+pub(super) fn extract_bearer_token(headers: &HeaderMap) -> Option<&str> {
     let header_value = headers.get(AUTHORIZATION)?.to_str().ok()?;
     header_value.strip_prefix("Bearer ")
 }

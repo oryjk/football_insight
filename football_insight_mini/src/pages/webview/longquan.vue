@@ -2,17 +2,29 @@
   <!-- #ifdef MP-WEIXIN -->
   <view v-if="failed" class="retry">
     <text>龙泉在线加载失败，请检查网络连接</text>
-    <button @tap="failed = false">重新加载</button>
+    <button @tap="loadTarget">重新加载</button>
   </view>
-  <web-view v-else :src="gameUrl" @error="failed = true" />
+  <view v-else-if="!targetUrl" class="retry">正在进入龙泉在线…</view>
+  <web-view v-else :src="targetUrl" @error="failed = true" />
   <!-- #endif -->
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { onLoad } from '@dcloudio/uni-app'
+import { createWebViewCode } from '../../api/auth'
+import { getAccessToken } from '../../utils/authStorage'
+import { resolveLongquanUrl } from './longquanHelpers'
 
 const gameUrl = import.meta.env.DEV ? 'http://172.16.60.233:8787/' : 'https://match.oryjk.cn/gta-lq/'
 const failed = ref(false)
+const targetUrl = ref('')
+async function loadTarget() {
+  failed.value = false
+  targetUrl.value = ''
+  targetUrl.value = await resolveLongquanUrl(gameUrl, Boolean(getAccessToken()), createWebViewCode)
+}
+onLoad(() => { void loadTarget() })
 </script>
 
 <style scoped>

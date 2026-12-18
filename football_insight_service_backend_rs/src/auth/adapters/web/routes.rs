@@ -124,3 +124,11 @@ pub fn auth_routes(
         )
         .with_state(wechat_webhook_use_case)
 }
+
+
+pub fn webview_code_routes(current: Arc<GetCurrentUserUseCase>, codes: Arc<crate::auth::application::webview_code::WebviewCodeUseCase>) -> Router {
+    let issue_codes = codes.clone();
+    Router::new()
+        .route("/api/v1/auth/webview-codes", post(move |headers| super::webview_code_handlers::create(headers, current.clone(), issue_codes.clone())))
+        .route("/api/v1/auth/webview-codes/exchange", post(move |payload| super::webview_code_handlers::exchange(payload, codes.clone())))
+}

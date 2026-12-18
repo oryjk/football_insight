@@ -116,3 +116,7 @@ export function updateMyProfile(payload: UpdateProfilePayload): Promise<CurrentU
     data: payload,
   })
 }
+
+export function createWebViewCode(): Promise<{ code: string; expires_at: string }> {
+  return request({ url: '/auth/webview-codes', method: 'POST', auth: true })
+}

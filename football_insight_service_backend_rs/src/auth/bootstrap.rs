@@ -215,6 +215,12 @@ pub fn build_auth(
             wechat_webhook_use_case,
             auth_web_config,
         )
+        .merge(crate::auth::adapters::web::routes::webview_code_routes(
+            get_current_user_use_case.clone(),
+            Arc::new(crate::auth::application::webview_code::WebviewCodeUseCase::new(
+                Arc::new(crate::auth::adapters::persistence::memory_webview_code_store::MemoryWebviewCodeStore::default()),
+            )),
+        ))
         .merge(official_bind_code_routes(
             create_official_bind_code_use_case,
         )),

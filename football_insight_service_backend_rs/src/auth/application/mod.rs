@@ -16,3 +16,5 @@ pub mod update_user_profile;
 mod acquisition_test_support;
 
 pub mod record_acquisition;
+
+pub mod webview_code;
