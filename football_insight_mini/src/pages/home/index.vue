@@ -21,6 +21,9 @@
           @report="sheet='report'" @stats="openPulseMatchTechStats"
         />
         <view class="feed" :class="{ overlap:heroBlock, translucent:pageBackgroundImageUrl }">
+          <!-- #ifdef MP-WEIXIN -->
+          <HomeGameEntry />
+          <!-- #endif -->
           <view v-if="errorMessage" class="error" @tap="loadPage">{{ errorMessage }} · 点击重试</view>
           <HomeValueEntry :team-id="fanEntriesTeam.teamId" v-if="!isBlockVisible('daily_topics')" :players="leaders" @open="openPlayerValues" />
           <template v-for="block in feedBlocks" :key="block.key">
@@ -110,6 +113,9 @@ import { buildSharePath, buildShareQuery } from '../../utils/shareSource'
 import { useNavigationLayout } from '../../composables/useNavigationLayout'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { onHide, onShareAppMessage, onShareTimeline, onShow } from '@dcloudio/uni-app'
+// #ifdef MP-WEIXIN
+import HomeGameEntry from './components/HomeGameEntry.vue'
+// #endif
 import HomeValueEntry from './components/HomeValueEntry.vue'
 import { getPlayerValues } from '../../api/playerValues'
 import { openPlayerValues } from '../../utils/playerValues'

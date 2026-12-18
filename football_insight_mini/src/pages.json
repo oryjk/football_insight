@@ -103,6 +103,19 @@
 	],
 	"subPackages": [
 		{
+			"root": "pages/webview",
+			"pages": [
+				{
+					"path": "longquan",
+					"style": {
+						"navigationBarTitleText": "龙泉在线",
+						"pageOrientation": "landscape",
+						"disableScroll": true
+					}
+				}
+			]
+		},
+		{
 			"root": "pages/value-challenge",
 			"pages": [
 				{
