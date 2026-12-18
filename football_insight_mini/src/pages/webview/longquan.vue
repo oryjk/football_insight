@@ -13,31 +13,43 @@ import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { createWebViewCode } from '../../api/auth'
 import { getAccessToken } from '../../utils/authStorage'
+import { useMiniReviewStatus } from '../../stores/miniReview'
 import { buildLongquanUrl, resolveLongquanUrl } from './longquanHelpers'
 
+const miniReview = useMiniReviewStatus()
 const gameUrl = import.meta.env.DEV ? 'http://172.16.60.233:8787/' : 'https://match.oryjk.cn/gta-lq/'
 const failed = ref(false)
 const targetUrl = ref('')
+
+function isGameEntryAllowed(): boolean {
+  return !miniReview.shouldRestrictFeatures.value && (Boolean(import.meta.env.DEV) || miniReview.available.value)
+}
+
 async function loadTarget() {
+  if (!miniReview.ready.value) await miniReview.ensureMiniReviewReady()
+  if (!isGameEntryAllowed()) return
   failed.value = false
   targetUrl.value = ''
   targetUrl.value = await resolveLongquanUrl(gameUrl, Boolean(getAccessToken()), createWebViewCode)
 }
 onLoad((query) => {
   const rawTicket = typeof query?.ticket === 'string' ? query.ticket : ''
-  if (rawTicket) {
-    let ticket = rawTicket
-    try {
-      ticket = decodeURIComponent(rawTicket)
-    } catch {
-      // keep raw ticket
+  if (miniReview.ready.value) {
+    if (!isGameEntryAllowed()) return
+    if (rawTicket) {
+      let ticket = rawTicket
+      try {
+        ticket = decodeURIComponent(rawTicket)
+      } catch {
+        // keep raw ticket
+      }
+      targetUrl.value = buildLongquanUrl(gameUrl, ticket)
+      return
     }
-    targetUrl.value = buildLongquanUrl(gameUrl, ticket)
-    return
-  }
-  if (query?.guest === '1') {
-    targetUrl.value = buildLongquanUrl(gameUrl)
-    return
+    if (query?.guest === '1') {
+      targetUrl.value = buildLongquanUrl(gameUrl)
+      return
+    }
   }
   void loadTarget()
 })

@@ -22,7 +22,7 @@
         />
         <view class="feed" :class="{ overlap:heroBlock, translucent:pageBackgroundImageUrl }">
           <!-- #ifdef MP-WEIXIN -->
-          <HomeGameEntry @enter="openLongquanGame" />
+          <HomeGameEntry v-if="showLongquanEntry" @enter="openLongquanGame" />
           <!-- #endif -->
           <view v-if="errorMessage" class="error" @tap="loadPage">{{ errorMessage }} · 点击重试</view>
           <HomeValueEntry :team-id="fanEntriesTeam.teamId" v-if="!isBlockVisible('daily_topics')" :players="leaders" @open="openPlayerValues" />
@@ -117,6 +117,7 @@ import { onHide, onShareAppMessage, onShareTimeline, onShow } from '@dcloudio/un
 import HomeGameEntry from './components/HomeGameEntry.vue'
 import { createWebViewCode } from '../../api/auth'
 import { getAccessToken } from '../../utils/authStorage'
+import { useMiniReviewStatus } from '../../stores/miniReview'
 // #endif
 import HomeValueEntry from './components/HomeValueEntry.vue'
 import { getPlayerValues } from '../../api/playerValues'
@@ -186,9 +187,13 @@ import FiStandingsTable from '../../components/FiStandingsTable.vue'
 const { navigationPageStyle } = useNavigationLayout()
 
 // #ifdef MP-WEIXIN
+const miniReview = useMiniReviewStatus()
+const showLongquanEntry = computed(
+  () => !miniReview.shouldRestrictFeatures.value && (Boolean(import.meta.env.DEV) || miniReview.available.value),
+)
 let openingLongquan = false
 async function openLongquanGame() {
-  if (openingLongquan) return
+  if (openingLongquan || !showLongquanEntry.value) return
   openingLongquan = true
   try {
     let query = 'guest=1'
@@ -575,6 +580,9 @@ const feedBlocks = computed(() => visibleBlocks.value.filter(b => {
 
 onShow(() => {
   reportPageActivity('home')
+  // #ifdef MP-WEIXIN
+  void miniReview.ensureMiniReviewReady()
+  // #endif
   void refreshLayout()
   const pending = [loadPage(), loadDailyTopics(), loadSupportData()]
   void loadTicketSaleMatches()
